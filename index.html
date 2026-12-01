@@ -2784,7 +2784,9 @@ function eqNavAlerta(){const e=$('eqNavAl');if(!e)return;let v=false;try{v=(DADO
 function eqMetaHoras(){const R=[],ET=[[PL,'pl'],[EX,'ex'],[CO,'co'],[MO,'mo']],LANT=LISTA;
  DADOS.auditorias.forEach(a=>{if(a.cancelada||ehSimples(a))return;const k=kindOf(a);if(k==='cs')return;
   const {F}=eqFases(a),Q=eqContam(a),n=Q.length;usaLista(k);
-  ET.forEach(([E,f])=>{const T=DOCS.filter(d=>d.fase===E);if(!T.length)return;const fim=doc(a,T[T.length-1].k).exec;if(!fim)return;
+  ET.forEach(([E,f])=>{const T=DOCS.filter(d=>d.fase===E);if(!T.length)return;
+   /* v1.12.1: a etapa só conta como terminada quando TODAS as tarefas dela têm data realizada; fim = a maior delas */
+   if(T.some(d=>!doc(a,d.k).exec))return;const fim=T.map(d=>doc(a,d.k).exec).sort().pop();
    const fz=F.find(x=>x.f===f),h=fz?fz.h:0;
    R.push({id:a.id,sigla:curto(a),titulo:a.titulo||'',ano:a.ano,coord:a.coordenador||'',aux:[a.auxiliar,a.auxiliar2].filter(x=>String(x||'').trim()),para:(()=>{const c=eqMembros(a).filter(m=>m.p==='coord').map(m=>eqNome(eqAud(m.id)));return c.length?c:[a.coordenador].filter(Boolean)})(),/* v1.12.x: o pedido vai só para o coordenador */coordNome:(()=>{const c=eqMembros(a).find(m=>m.p==='coord');return c?eqNome(eqAud(c.id)):(a.coordenador||'')})(),nAux:eqAuxQ(a).length,etapa:E,f,fim,h:Math.round(h*10)/10,
     membros:Q.map(m=>({nome:eqNome(eqAud(m.id)),papel:EQ_PAPEL[m.p],h:n?Math.round(h/n*10)/10:0})).concat(eqAuxQ(a).map(m=>({nome:eqNome(eqAud(m.id)),papel:EQ_PAPEL[m.p],h:Math.round(eqAuxPv(a,h)*10)/10}))),
