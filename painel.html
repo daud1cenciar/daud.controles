@@ -204,6 +204,15 @@ body.drag .app-empty, body.drag .app-main { outline: 3px solid var(--app-accent)
 .pt svg .map-sub { font-size: 12px !important; fill: var(--color-fg-muted); }
 /* ===== Novas telas ===== */
 .g2 { display: grid; gap: 16px; align-items: start; }
+.sit-gr { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; padding-bottom: 2px; border-bottom: 1px solid var(--color-border-line); font-size: 13px; }
+.sit-gr span { color: var(--color-fg-muted); }
+.px-l { display: flex; flex-direction: column; gap: 10px; }
+.px-t { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.px-b { position: relative; height: 10px; background: color-mix(in srgb, var(--color-border-line) 45%, transparent); border-radius: 5px; overflow: hidden; margin: 3px 0 2px; }
+.px-b i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--cds-chart-muted, #9AA8BF); border-radius: 5px; }
+.px-b i.px-a { background: var(--color-bad); }
+.px-s { font-size: 11.5px; color: var(--color-fg-muted); }
+.px-s.px-late { color: var(--color-bad); font-weight: 600; }
 .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
 .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .kpi3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -1322,7 +1331,7 @@ function montarAchados() {
   });
 
   // 3) perfil dos achados
-  const s3 = slide('s-ach-perf', 'Acompanhamento de achados', 'Perfil dos achados catalogados', 'Distribuição por sistema, situação e critérios mais citados.');
+  const s3 = slide('s-ach-perf', 'Acompanhamento de achados', 'Situação dos achados catalogados', 'Situação, próximas ações e critérios mais citados.');
   const k = el('div', 'kpi4');
   [['Achados catalogados', L.length, `em ${nObj} objetos auditados`], ['Assuntos com achados', porAss.length, 'da lista padronizada de assuntos'],
     ['Assunto mais frequente', porAss.slice().sort((a, b) => b.total - a.total)[0].total, porAss.slice().sort((a, b) => b.total - a.total)[0].assunto],
@@ -1332,11 +1341,42 @@ function montarAchados() {
   s3.f.append(k);
   const g3 = el('div', 'g3'); g3.style.marginTop = '16px'; s3.f.append(g3);
   const card = (titulo) => { const cd = el('div', 'pt-card'); cd.append(el('h3', '', titulo)); const ch = el('div', 'pt-chart'); cd.append(ch); g3.append(cd); return ch; };
-  const cSis = card('Por sistema'), cSit = card('Por situação'), cCri = card('Critérios mais citados');
+  /* v1.12.0 (pedido do usuário 01/12): sai "Por sistema"; "Por situação" vai para o 1º quadro, em dois grupos;
+     no 2º quadro, as próximas ações com quantos achados estão em cada uma e quantos estão atrasados */
+  const cSit = card('Por situação'), cPx = card('Próximas ações'), cCri = card('Critérios mais citados');
   const conta = (arr) => [...d3.rollup(arr, (v) => v.length, (d) => d)].sort((a, b) => b[1] - a[1]);
   {
-    hbars(cSis, conta(L.map((d) => d.sistema)).slice(0, 9).map(([l, v]) => ({ label: l, v })), [{ f: 'v', n: 'Achados', c: C[0] }], { fmt: PT.nf.format, tick: PT.nf.format, bh: 16 });
-    hbars(cSit, conta(L.map((d) => d.situacao)).map(([l, v]) => ({ label: l, v })), [{ f: 'v', n: 'Achados', c: C[2] }], { fmt: (v) => `${PT.nf.format(v)} (${pct(v / L.length)})`, tick: PT.nf.format, bh: 18 });
+    const nrm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const grupo = (sit) => { const t = nrm(sit); return /monitor/.test(t) || (/preliminar/.test(t) && !/finaliz/.test(t)) ? 0 : /finaliz|implementad/.test(t) ? 1 : 2; };
+    const GR = ['Em andamento', 'Para avaliar benefícios', 'Outras'];
+    [0, 1, 2].forEach((g) => {
+      const LL = L.filter((d) => grupo(d.situacao) === g); if (!LL.length && g === 2) return;
+      const hd = el('div', 'sit-gr'); hd.append(el('b', '', GR[g]), el('span', '', `${PT.nf.format(LL.length)} (${pct(LL.length / (L.length || 1))})`)); cSit.append(hd);
+      if (!LL.length) { cSit.append(el('p', 'pt-note', 'Nenhum achado.')); return; }
+      const ch = el('div', 'pt-chart'); cSit.append(ch);
+      const rot = (l) => { const t = nrm(l); return /^recomendacao nao implementada/.test(t) ? 'Rec. não Implementada' : /^recomendacao implementada parcial/.test(t) ? 'Rec. Impl. Parcialmente' : /^recomendacao implementada/.test(t) ? 'Rec. Implementada' : l; };
+      hbars(ch, conta(LL.map((d) => d.situacao)).map(([l, v]) => ({ label: rot(l), title: l, v })), [{ f: 'v', n: 'Achados', c: g === 0 ? C[2] : C[1] }], { fmt: (v) => `${PT.nf.format(v)} (${pct(v / L.length)})`, tick: PT.nf.format, bh: 16 });
+    });
+    const ORD = ['Avaliar o Relatório Final', 'Aguardar o Término do monitoramento', 'Ofício à auditada', 'Aguardar o Ofício resposta da auditada', 'Ofício de envio à Comissão', 'Ofício de validação do benefício', 'Registrar o resultado: benefício validado ou não validado'];
+    const CURTO = { 'Aguardar o Ofício resposta da auditada': 'Ofício resposta da auditada', 'Registrar o resultado: benefício validado ou não validado': 'Registrar o resultado do benefício', 'Aguardar o Término do monitoramento': 'Término do monitoramento' };
+    if (!L.some((d) => d.prox)) cPx.append(el('p', 'pt-note', 'Disponível com os dados da base (Catalogação de Achados).'));
+    else {
+      const ab = L.filter((d) => d.prox && d.prox !== 'Concluído'), m = new Map();
+      ab.forEach((d) => { const o = m.get(d.prox) || { n: 0, a: 0 }; o.n++; if (d.atr) o.a++; m.set(d.prox, o); });
+      const ks = ORD.filter((k) => m.has(k)).concat([...m.keys()].filter((k) => !ORD.includes(k)));
+      const mx = Math.max(1, ...ks.map((k) => m.get(k).n)), tA = ab.filter((d) => d.atr).length;
+      const tb = el('div', 'px-l');
+      ks.forEach((k) => {
+        const o = m.get(k), li = el('div', 'px-i');
+        const top = el('div', 'px-t'); top.append(el('span', 'px-n', CURTO[k] || k), el('b', '', PT.nf.format(o.n)));
+        const bar = el('div', 'px-b'); const f1 = el('i'); f1.style.width = (100 * o.n / mx) + '%'; const f2 = el('i', 'px-a'); f2.style.width = (100 * o.a / mx) + '%'; bar.append(f1, f2);
+        li.append(top, bar, el('span', 'px-s' + (o.a ? ' px-late' : ''), o.a ? `${PT.nf.format(o.a)} atrasado${o.a > 1 ? 's' : ''}` : 'nenhum atrasado'));
+        tb.append(li);
+      });
+      cPx.append(tb);
+      const nC = L.filter((d) => d.prox === 'Concluído').length;
+      cPx.append(el('p', 'pt-note', `${PT.nf.format(ab.length)} achados com próxima ação, ${PT.nf.format(tA)} atrasado${tA === 1 ? '' : 's'}${nC ? ` · ${PT.nf.format(nC)} concluído${nC > 1 ? 's' : ''}` : ''}.`));
+    }
     hbars(cCri, conta(L.flatMap((d) => [...new Set(normCriterio(d.criterio))])).slice(0, 8).map(([l, v]) => ({ label: l.length > 30 ? l.slice(0, 29) + '…' : l, v })), [{ f: 'v', n: 'Achados', c: C[3] }], { fmt: PT.nf.format, tick: PT.nf.format, bh: 14 });
   }
   return true;
@@ -1959,7 +1999,7 @@ function deBase(P) {
   function fase_passou(a, f) { const o = GANTT_FASES.indexOf(f), e = GANTT_FASES.indexOf(a.etapa); return a.concluida || (e >= 0 && e > o); }
   window.__HHTOT = { prev: hhPrev, real: hhReal };
   // achados cadastrados na base (aba Catalogação de Achados) no formato da planilha de catalogação
-  const AL = (P.achados || []).filter((x) => SIG.has(x.aud)).map((x) => ({ objeto: SIG.get(x.aud), sistema: x.sistema || '—', n: String(x.n), assunto: x.assunto, sintese: x.sintese, criterio: x.criterio || '', situacao: x.situacao || '—', ano: String(x.ano || '') }));
+  const AL = (P.achados || []).filter((x) => SIG.has(x.aud)).map((x) => ({ objeto: SIG.get(x.aud), sistema: x.sistema || '—', n: String(x.n), assunto: x.assunto, sintese: x.sintese, criterio: x.criterio || '', situacao: x.situacao || '—', ano: String(x.ano || ''), prox: x.prox || '', atr: !!x.atr }));
   window.__ACH_BASE = AL.length ? { linhas: AL, oficios: P.nOficios || null } : null;
   return { ref, hora: P.hora || '', ano, aba: 'base', data: { auditorias: A, marcos: M, cronograma: C, hh: [...hh].map(([atividade, v]) => ({ atividade, hh: v })) } };
 }
