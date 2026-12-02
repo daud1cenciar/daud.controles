@@ -508,7 +508,7 @@ select.in.pb{max-width:330px;font-size:13px;padding:4px 6px}select.in.pb.alt{bor
 .eq-sgb{display:flex;gap:6px}.eq-sgb .btn{padding:4px 8px;font-size:12px}
 .eq-aux{font-size:13px;margin:8px 0 0}.eq-aux select{width:auto;display:inline-block}
 .eq-mx{overflow:auto;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
-.eq-tt{margin:18px 0 6px}.eq-est .eq-est-e th{text-align:left;background:rgba(127,127,127,.08)}.eq-est{width:auto}.eq-est input.pp{width:72px}.eq-daudr td{border-top:2px solid var(--ln)}.eq-sub td{font-weight:600;background:rgba(127,127,127,.06)}.eq-sub td.n{font-size:13px}.eq-tot td{font-weight:700;border-top:2px solid var(--ln)}.eq-hrh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.eq-hrh label.btn{cursor:pointer}.eq-imp-p{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:8px 0;background:rgba(127,127,127,.05)}.eq-imp-p .dtab{width:auto}.eq-axr td{background:rgba(127,127,127,.06)}
+.eq-tt{margin:18px 0 6px}.eq-est .eq-est-e th{text-align:left;background:rgba(127,127,127,.08)}.eq-est{width:auto}.eq-est input.pp{width:72px}.eq-daudr td{border-top:2px solid var(--ln)}.eq-sub td{font-weight:600;background:rgba(127,127,127,.06)}.eq-sub td.n,.eq-sub td.eq-sc{font-size:13px}.eq-hr td.eq-sc{text-align:center}.eq-hr td input.pp{display:block;margin:0 auto;text-align:center}.eq-tot td{font-weight:700;border-top:2px solid var(--ln)}.eq-hrh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.eq-hrh label.btn{cursor:pointer}.eq-imp-p{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:8px 0;background:rgba(127,127,127,.05)}.eq-imp-p .dtab{width:auto}.eq-axr td{background:rgba(127,127,127,.06)}
 .eq-tab{border-collapse:collapse;font-size:13px}.eq-tab th,.eq-tab td{padding:6px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}.eq-tab tfoot td{font-weight:600;border-bottom:0}
 td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;border-left:2px solid var(--sf)}
 .eq-0{background:transparent}.eq-b{background:#e6eef9}.eq-v{background:#d6eedf}.eq-a{background:#fbe6c4}.eq-x{background:#f6c9c3;color:#7a1d14;font-weight:700}
@@ -575,6 +575,7 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 .eq-addb{margin:10px 0 4px}.eq-addp{border:1px solid var(--g);border-radius:12px;padding:10px 14px 14px;margin:12px 0;background:var(--sf)}.eq-addh{display:flex;align-items:center;justify-content:space-between;gap:10px}.eq-addh .btn{padding:4px 10px;font-size:12.5px}.eq-addp h3{margin-top:12px}
 .eq-lastb{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.eq-last{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu)}.eq-last input{width:90px}
 @media print{#siteNav,#stBar{display:none!important}body{padding:0}}
+.ad-av{display:block;margin-top:4px;font-size:12.5px;font-weight:500;color:#B3261E}
 .incl-l{margin-top:3px;line-height:1}.incl{font-size:11px;color:var(--mu);border:1px solid var(--ln);border-radius:6px;padding:0 4px;white-space:nowrap}.tf-retro{margin-top:14px;border-top:1px solid var(--n);padding-top:10px}.tf-rl{max-height:220px;overflow:auto;margin:6px 0;padding-left:18px;font-size:13px}
 .cu-lk{margin:8px 0 0}.cu-lk a{display:inline-flex;align-items:center;gap:6px;color:var(--g);font-weight:600}.cu-lk svg{width:18px;height:18px}
 .la-pz{max-width:900px}.la-pz input.pp{width:80px;text-align:right}
@@ -782,7 +783,7 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
     <label>Nome curto<input class="in" data-f="sigla" maxlength="40" placeholder="Ex.: sigla da unidade"></label>
     <label>Vertente<select class="in" data-f="vertente" id="eVert"><option>Avaliação</option><option>Consultoria</option><option>Apuração</option></select></label>
     <label id="eTipoL">Tipo<select class="in" data-f="tipo" id="eTipo"></select></label>
-    <label>Nº da AD<input class="in" data-f="ad" placeholder="AD 01/CENCIAR/SCAIG"></label>
+    <label>Nº da AD<input class="in" data-f="ad" placeholder="AD 01/CENCIAR/SCAIG"><span class="ad-av" id="edAdAv" hidden></span></label>
     <label>Unidade auditada<input class="in" data-f="unidade"></label>
     <label class="s2">Coordenador<input class="in" data-f="coordenador" list="coordList" placeholder="Ex.: CEL FULANO"><datalist id="coordList"></datalist></label>
     <label class="s2">Auxiliar Técnico<input class="in" data-f="auxiliar" list="auxList" placeholder="Ex.: SO FULANO"><datalist id="auxList"></datalist></label>
@@ -837,7 +838,7 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
  <form id="ctF" method="dialog" novalidate autocomplete="off">
   <div class="ed-h"><h2 id="ctT">Configurações</h2><span class="sub cfg-so">Só o e-mail principal vê e altera estas configurações.</span><button type="button" class="ed-x" id="ctX" aria-label="Fechar">×</button></div>
   <div class="cfg-tabs" role="tablist" id="cfgG"><button type="button" role="tab" data-grp="ge" aria-selected="true">Geral</button><button type="button" role="tab" data-grp="dp" aria-selected="false">Datas e Prazos</button><button type="button" role="tab" data-grp="ca" aria-selected="false">Catalogação de Achados</button><button type="button" role="tab" data-grp="ra" aria-selected="false">RAE</button></div>
-  <div class="cfg-sub" id="cfgS"><button type="button" data-tab="ac" id="acTabB">Usuários</button><button type="button" data-tab="av">Avisos e contatos</button><button type="button" data-tab="pz">Prazos padrão – Avaliação</button><button type="button" data-tab="pa">Prazos padrão – Assessoramento</button><button type="button" data-tab="hh" hidden>HH padrão</button></div>
+  <div class="cfg-sub" id="cfgS"><button type="button" data-tab="ac" id="acTabB">Usuários</button><button type="button" data-tab="av">Avisos e contatos</button><button type="button" data-tab="pz">Prazos padrão – Avaliação</button><button type="button" data-tab="pa">Prazos padrão – Assessoramento</button><button type="button" data-tab="pt">Prazos padrão – Treinamento</button><button type="button" data-tab="hh" hidden>HH padrão</button></div>
   <div class="ed-c">
    <div data-pane="pz" hidden>
     <p class="pz-qual" id="pzQual"></p>
@@ -965,7 +966,7 @@ const XL= {
 
 
 /* ===== Identidade do app ===== */
-const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 1.12.1 - 01/12/2026'};
+const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 1.13.0 - 02/12/2026'};
 document.title=APP.nome;document.getElementById('appNome').textContent=APP.nome;document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Regras dos avisos por e-mail (o mesmo código roda na página e no Google Apps Script) =====
@@ -1247,7 +1248,7 @@ const VERTENTES=['Avaliação','Consultoria','Apuração'];  /* 24/11: Apuraçã
 const vertDe=a=>(a&&a.vertente)||'Avaliação';
 const TIPOS_CONS=['Assessoramento','Orientação','Treinamento','Facilitação'];
 const ehCons=a=>!!a&&(a.vertente==='Consultoria'||a.vertente==='Apuração');  /* = não é avaliação */
-const kindOf=a=>ehCons(a)?(a.tipo==='Assessoramento'?'as':'cs'):'av';   /* av = avaliação; as = assessoramento; cs = consultoria simples */
+const kindOf=a=>ehCons(a)?(a.tipo==='Assessoramento'?'as':a.tipo==='Treinamento'?'tr':'cs'):'av';   /* av = avaliação; as = assessoramento; cs = consultoria simples */
 const ehSimples=a=>kindOf(a)==='cs';
 const tipoTxt=a=>a&&a.vertente==='Apuração'?'Apuração':ehCons(a)?'Consultoria'+(a.tipo?' – '+a.tipo:''):((a&&a.tipo)||'');
 const pctCons=a=>{const n=parseInt(a&&a.cPct,10);return Number.isFinite(n)?Math.max(0,Math.min(100,n)):0};
@@ -1311,6 +1312,15 @@ const DOCS_AS=[
  {k:'arq_sig',nome:'Arquivamento no SIGADAER',fase:CO,padrao:30}];
 DOCS_AS.forEach((d,i)=>{if(i&&!d.base)d.base=DOCS_AS[i-1].k});
 const PROT_AS={inicio:'é a data inicial',exec_ini:'é a data da RAE',arq_sig:'marca a consultoria como arquivada'};
+/* v1.13.0 (pedido do usuário 02/12): Treinamento passa a ser controlado por tarefas, com lista e prazos padrão próprios (DADOS.treina) */
+const DOCS_TR=[
+ {k:'inicio',nome:'Início do treinamento',fase:PL,padrao:null},
+ {k:'termo_comp',nome:'Termo de Compromisso',fase:PL,padrao:30},
+ {k:'planej',nome:'Planejamento',fase:PL,padrao:30},
+ {k:'exec_ini',nome:'Execução',fase:EX,padrao:2},
+ {k:'result',nome:'Resultados',fase:CO,padrao:15}];
+DOCS_TR.forEach((d,i)=>{if(i&&!d.base)d.base=DOCS_TR[i-1].k});
+const PROT_TR={inicio:'é a data inicial',exec_ini:'é a data da RAE'};
 const PROTEGIDAS={inicio:'é a data inicial',ap_eq:'liga com o e-CGU',def_campo:'liga com o e-CGU e a RAE',prog_trab:'liga com o e-CGU',ini_campo:'é a data da RAE',fim_campo:'liga com o e-CGU',rp_envio:'conta o prazo dos achados e liga com o e-CGU',rf_envio:'conta o prazo dos achados e liga com o e-CGU',mon_fim:'conta o prazo dos achados e liga com o e-CGU',arq_sig:'marca a auditoria como arquivada'};
 function listaTarefas(C){C=C||{};const oc=C.ocultas||{},ex=(C.extras||[]).filter(x=>x&&x.k&&x.nome);
  const ed=C.edicoes||{};const fixos=LST[LISTA].fixos.map(d=>{const o=Object.assign({},d),e=ed[d.k];if(e){if(e.nome)o.nome=e.nome;if(FASES.includes(e.fase))o.fase=e.fase}return o});
@@ -1333,11 +1343,12 @@ const todasChaves=()=>{const C=cfgL().tarefasCfg||{};return LST[LISTA].fixos.map
 /* lista ativa: as funções de datas usam DOCS/IDX/BASE0 da lista em uso; usaLista(kindOf(a)) troca conforme a auditoria */
 let LISTA='av';
 const LST={av:{fixos:DOCS_FIXOS,prot:PROTEGIDAS,cfg:()=>typeof DADOS!=='undefined'?DADOS:{}},
- as:{fixos:DOCS_AS,prot:PROT_AS,cfg:()=>{if(typeof DADOS==='undefined')return{};DADOS.assess=DADOS.assess||{};return DADOS.assess}}};
+ as:{fixos:DOCS_AS,prot:PROT_AS,cfg:()=>{if(typeof DADOS==='undefined')return{};DADOS.assess=DADOS.assess||{};return DADOS.assess}},
+ tr:{fixos:DOCS_TR,prot:PROT_TR,cfg:()=>{if(typeof DADOS==='undefined')return{};DADOS.treina=DADOS.treina||{};return DADOS.treina}}};
 const cfgL=()=>LST[LISTA].cfg();
 const protL=()=>LST[LISTA].prot;
 const LCACHE={};
-function usaLista(k){if(k!=='as')k='av';if(k===LISTA&&LCACHE[k])return;if(!LCACHE[k]){LISTA=k;aplicaBases();return}
+function usaLista(k){if(!LST[k])k='av';if(k===LISTA&&LCACHE[k])return;if(!LCACHE[k]){LISTA=k;aplicaBases();return}
  LISTA=k;const c=LCACHE[k];DOCS.splice(0,DOCS.length,...c.docs);Object.keys(IDX).forEach(x=>delete IDX[x]);DOCS.forEach((d,i)=>IDX[d.k]=i);
  Object.keys(BASE0).forEach(x=>delete BASE0[x]);Object.assign(BASE0,c.base0)}
 function montaDocs(){const L=listaTarefas(cfgL().tarefasCfg||{});
@@ -1347,7 +1358,7 @@ function montaDocs(){const L=listaTarefas(cfgL().tarefasCfg||{});
    DADOS.basesPadrao = {tarefa: tarefa-base} (só as que diferem da lista original); só vale base ANTERIOR na lista. */
 const BASE0={};DOCS.forEach(d=>{BASE0[d.k]=d.base});
 const baseValida=(k,b)=>!!b&&IDX[b]!==undefined&&IDX[b]<IDX[k];
-function aplicaBases(){const v=LISTA;['as','av'].forEach(k=>{LISTA=k;montaDocs();const B=cfgL().basesPadrao||{};DOCS.forEach((d,i)=>{if(i)d.base=baseValida(d.k,B[d.k])?B[d.k]:BASE0[d.k]});
+function aplicaBases(){const v=LISTA;['as','tr','av'].forEach(k=>{LISTA=k;montaDocs();const B=cfgL().basesPadrao||{};DOCS.forEach((d,i)=>{if(i)d.base=baseValida(d.k,B[d.k])?B[d.k]:BASE0[d.k]});
   LCACHE[k]={docs:DOCS.slice(),base0:Object.assign({},BASE0)}});LISTA='';usaLista(v)}
 /* documentos cuja data depende (direta ou indiretamente) do documento k */
 const dependeDe=(j,k)=>{while(j>0){j=baseI(j);if(DOCS[j].k===k)return true}return false};
@@ -1406,7 +1417,11 @@ function mesclar(L,R,B){
  const asL=L.assess||{},asR=R.assess||{},asp=String(asL.prazosPadraoEm||'')>=String(asR.prazosPadraoEm||'')?asL:asR,
   ast=String((asL.tarefasCfg||{}).em||'')>=String((asR.tarefasCfg||{}).em||'')?asL.tarefasCfg:asR.tarefasCfg;
  const assess={prazosPadrao:asp.prazosPadrao||{},prazosPadraoEm:asp.prazosPadraoEm||'',basesPadrao:asp.basesPadrao||{},tarefasCfg:ast};
- return Object.assign({},R,L,{pedidosHoras:Object.assign({},R.pedidosHoras||{},L.pedidosHoras||{}),/* v1.12.0: gravado pelo script do e-mail */auditorias:aud,excluidas:exc,prazosPadrao:pp.prazosPadrao||{},prazosPadraoEm:pp.prazosPadraoEm||'',basesPadrao:pp.basesPadrao||{},contatos:ct,avisos:av,hhPadrao:hp.hhPadrao||{},hhPadraoEm:hp.hhPadraoEm||'',achados:junta(L.achados,R.achados,B&&B.achados),oficios:junta(L.oficios,R.oficios,B&&B.oficios),listasAch:la,raeCfg:rc,tarefasCfg:tc,assess,equipe:(()=>{const El=L.equipe||{},Er=R.equipe||{},m={};(Er.auditores||[]).concat(El.auditores||[]).forEach(x=>{const o=m[x.id];if(!o||String(x.alterado||'')>=String(o.alterado||''))m[x.id]=x});const cl=El.cfg||{},cr=Er.cfg||{};return{auditores:Object.values(m),cfg:String(cl.em||'')>=String(cr.em||'')?cl:cr}})(),paints:(()=>{const o=Object.assign({},R.paints||{});for(const[k,v] of Object.entries(L.paints||{}))if(!o[k]||String((v||{}).em||'')>=String((o[k]||{}).em||''))o[k]=v;return o})()});
+ /* v1.13.0: Treinamento, pela mesma regra */
+ const trL=L.treina||{},trR=R.treina||{},trp=String(trL.prazosPadraoEm||'')>=String(trR.prazosPadraoEm||'')?trL:trR,
+  trt=String((trL.tarefasCfg||{}).em||'')>=String((trR.tarefasCfg||{}).em||'')?trL.tarefasCfg:trR.tarefasCfg;
+ const treina={prazosPadrao:trp.prazosPadrao||{},prazosPadraoEm:trp.prazosPadraoEm||'',basesPadrao:trp.basesPadrao||{},tarefasCfg:trt};
+ return Object.assign({},R,L,{pedidosHoras:Object.assign({},R.pedidosHoras||{},L.pedidosHoras||{}),/* v1.12.0: gravado pelo script do e-mail */auditorias:aud,excluidas:exc,prazosPadrao:pp.prazosPadrao||{},prazosPadraoEm:pp.prazosPadraoEm||'',basesPadrao:pp.basesPadrao||{},contatos:ct,avisos:av,hhPadrao:hp.hhPadrao||{},hhPadraoEm:hp.hhPadraoEm||'',achados:junta(L.achados,R.achados,B&&B.achados),oficios:junta(L.oficios,R.oficios,B&&B.oficios),listasAch:la,raeCfg:rc,tarefasCfg:tc,assess,treina,equipe:(()=>{const El=L.equipe||{},Er=R.equipe||{},m={};(Er.auditores||[]).concat(El.auditores||[]).forEach(x=>{const o=m[x.id];if(!o||String(x.alterado||'')>=String(o.alterado||''))m[x.id]=x});const cl=El.cfg||{},cr=Er.cfg||{};return{auditores:Object.values(m),cfg:String(cl.em||'')>=String(cr.em||'')?cl:cr}})(),paints:(()=>{const o=Object.assign({},R.paints||{});for(const[k,v] of Object.entries(L.paints||{}))if(!o[k]||String((v||{}).em||'')>=String((o[k]||{}).em||''))o[k]=v;return o})()});
 }
 const $=id=>document.getElementById(id);
 /* Rodapé: data e hora da última gravação da base (por qualquer usuário) */
@@ -1505,6 +1520,8 @@ function recalcular(a){
  if(ehSimples(a)){a.docs=a.docs||{};return}
  const kd=kindOf(a);usaLista(kd);
  a.docs=a.docs||{};todasChaves().forEach(k=>{a.docs[k]=a.docs[k]||{}});
+ /* v1.13.0: treinamento antigo (sem tarefas) — o início previsto vira a data do Início do treinamento */
+ if(kd==='tr'&&!a.docs.inicio.plan&&a.cIni)a.docs.inicio.plan=a.cIni;
  /* Arquivamento no SIGADAER realizado ⇒ processo arquivado (caixa marcada sozinha; pedido do usuário 06/11) */
  if(a.docs.arq_sig&&a.docs.arq_sig.exec)a.arquivado=true;
  /* 7 tarefas concluídas na importação do e-CGU ⇒ tarefa concluída */ if(a.ecguT&&typeof ecguTudo==='function'&&ecguTudo(a.ecguT.tar))a.concluidaEcgu=true;
@@ -1682,7 +1699,7 @@ function render(){
 <td class="cv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></td>
 <td>${esc(a.ano)}</td>
 <td class="ti">${esc(a.titulo)}${a.coordenador||a.auxiliar||a.auxiliar2||a.unidade?`<div class="sub">${esc([a.coordenador,a.auxiliar,a.auxiliar2,a.unidade].filter(Boolean).join(' · '))}</div>`:''}</td>
-<td>${p.nome?esc(p.nome):`<span class="sub">${p.canc?'—':p.cs?'100% executado':'Todos realizados'}</span>`}</td><td class="d">${dt(p.plan)||'—'}</td><td><span class="${p.t.c}">${esc(p.nome||p.canc?p.t.t:(p.t.c==='late'?'Terminou com '+p.t.t:p.t.t))}</span></td>
+<td>${p.nome?esc(p.nome):`<span class="sub">${p.canc?'—':p.cs?'100% executado':'Todas realizadas'}</span>`}</td><td class="d">${dt(p.plan)||'—'}</td><td><span class="${p.t.c}">${esc(p.nome||p.canc?p.t.t:(p.t.c==='late'?'Terminou com '+p.t.t:p.t.t))}</span></td>
 <td><span class="sit${sit==='Concluída'?' fim':sit==='Início atrasado'?' atr':sit==='Aguardando início'||sit==='Cancelada'?' agu':''}">${esc(sit)}</span></td>
 <td class="c">${lnk(a.link,'Abrir a auditoria no e-CGU')||'<span class="sub">—</span>'}</td></tr>`+(ab?`<tr class="det"><td colspan="${COLS}">${detalhe(a)}</td></tr>`:'')}).join('')
   ||`<tr><td class="vazio" colspan="${COLS}">${A.length?'Nenhuma auditoria encontrada com esses filtros.':'Nenhuma auditoria cadastrada ainda. Clique em “Nova auditoria”.'}</td></tr>`;
@@ -1811,9 +1828,12 @@ function abrir(id){
  editando=a?a.id:null;
  /* Nº da AD: em auditoria nova, o próximo número do ano (maior nº já usado no ano + 1); acompanha a troca do ano até ser digitado à mão */
  {const fA=$('edC').querySelector('[data-f="ad"]'),fY=$('edC').querySelector('[data-f="ano"]');delete fA.dataset.mao;
-  /* 14/11 (pedido do usuário, impositivo): na nova auditoria o Nº da AD é o próximo da sequência do ano e não pode ser editado */
-  fA.readOnly=!a;fA.classList.toggle('ro-ad',!a);fA.title=a?'':'Número definido pela sequência do ano (não editável na nova auditoria)';
-  if(!a){const sug=()=>{fA.value=proximoAD(fY.value)};fA.sugAD=sug;setTimeout(sug,0);fY.oninput=sug;fA.oninput=null}else{fY.oninput=null;fA.oninput=null}}
+  /* v1.12.1 (pedido do usuário 02/12): o Nº da AD continua sugerido (próximo livre do ano), mas pode ser mudado; número repetido no ano gera aviso */
+  fA.readOnly=false;fA.classList.remove('ro-ad');fA.title=a?'':'Sugerido: próximo número livre do ano. Pode ser alterado.';
+  const avisa=()=>{const el=$('edAdAv');if(!el)return;const y=fY.value,k=chaveAD(fA.value),dup=k&&DADOS.auditorias.find(x=>x.id!==editando&&String(x.ano)===String(y)&&chaveAD(x.ad)===k);
+   el.hidden=!dup;el.textContent=dup?`⚠ Este número já é usado em ${y} por "${dup.sigla||dup.titulo}". Próximo livre: ${proximoAD(y)}`:''};fA.avisaAD=avisa;
+  if(!a){const sug=()=>{if(!fA.dataset.mao)fA.value=proximoAD(fY.value);avisa()};fA.sugAD=sug;setTimeout(sug,0);fY.oninput=sug}else{fY.oninput=avisa;setTimeout(avisa,0)}
+  fA.oninput=()=>{fA.dataset.mao=fA.value.trim()?'1':'';avisa()}}
  $('edT').textContent=a?'Editar auditoria':'Nova auditoria';$('edDel').hidden=!a;$('edC').querySelectorAll('.so-ed').forEach(x=>x.hidden=!a);delete $('edDel').dataset.armado;$('edDel').textContent='Excluir auditoria';
  const v=a||{ano:new Date().getFullYear(),vertente:'Avaliação'};
  tipoOpts(vertDe(v));
@@ -1843,10 +1863,11 @@ $('edF').onsubmit=e=>{
  const ano=$('edC').querySelector('[data-f="ano"]'),tit=$('edC').querySelector('[data-f="titulo"]');
  if(!tit.value.trim()){tit.focus();tit.setCustomValidity('Informe o título/objeto.');tit.reportValidity();tit.setCustomValidity('');return}
  const y=parseInt(ano.value,10);if(!(y>=2000&&y<=2100)){ano.focus();ano.setCustomValidity('Informe um ano entre 2000 e 2100.');ano.reportValidity();ano.setCustomValidity('');return}
- {const adI=$('edC').querySelector('[data-f="ad"]');if(!editando)adI.value=proximoAD(y);  /* nova: sempre o próximo livre no momento de salvar */
-  const k=chaveAD(adI.value);
-  const dup=k&&DADOS.auditorias.find(x=>x.id!==editando&&String(x.ano)===String(y)&&chaveAD(x.ad)===k);
-  if(dup){adI.focus();adI.setCustomValidity(`Este número já é usado em ${y} por "${dup.sigla||dup.titulo}". Sugestão: ${proximoAD(y)}`);adI.reportValidity();adI.setCustomValidity('');return}}
+ {const adI=$('edC').querySelector('[data-f="ad"]');if(!editando&&!adI.dataset.mao)adI.value=proximoAD(y);  /* nova sem número digitado: o próximo livre no momento de salvar */
+  /* v1.12.1 (02/12): número repetido no ano continua impedindo salvar; o aviso aparece no campo */
+  const k=chaveAD(adI.value),dup=k&&DADOS.auditorias.find(x=>x.id!==editando&&String(x.ano)===String(y)&&chaveAD(x.ad)===k);
+  if(adI.avisaAD)adI.avisaAD();
+  if(dup){adI.focus();adI.scrollIntoView({block:'center'});adI.setCustomValidity(`Este número já é usado em ${y} por "${dup.sigla||dup.titulo}". Próximo livre: ${proximoAD(y)}`);adI.reportValidity();adI.setCustomValidity('');return}}
  const kv=edKind(),cons=$('eVert').value!=='Avaliação',erroE=(i,m)=>{i.focus();i.setCustomValidity(m);i.reportValidity();i.setCustomValidity('')};
  if(cons&&!$('eTipo').value){erroE($('eTipo'),'Escolha o tipo da consultoria.');return}
  if(kv==='cs'){const ci=$('edC').querySelector('[data-f="cIni"]'),cf=$('edC').querySelector('[data-f="cFim"]'),cp=$('edC').querySelector('[data-f="cPct"]');
@@ -1984,7 +2005,7 @@ const RO_FORA=['auditorias','achados','analise','equipe'];
 (()=>{const ir=irPara;irPara=function(p){if(window.BASE_RO&&RO_FORA.includes(p))p='dashboard';return ir(p)}})();
 window.aoMudarAcesso=()=>{pintaCtBtn();if(!window.BASE_RO)return;document.querySelectorAll('dialog[open]').forEach(d=>{if(['ed','ach','ct','cfa','mat','ptd','raee','rac'].includes(d.id))d.close()});
  const at=document.querySelector('main[data-pg]:not([hidden])');if(!at||RO_FORA.includes(at.dataset.pg))setTimeout(()=>{const b=document.querySelector('.pg-tabs [data-page="dashboard"]');if(b)b.click()},0)};
-const CFG_GRP={ge:['ac'],dp:['av','pz','pa','hh'],ca:['la'],ra:['rae']};
+const CFG_GRP={ge:['ac'],dp:['av','pz','pa','pt','hh'],ca:['la'],ra:['rae']};
 const cfgGrpDe=t=>Object.keys(CFG_GRP).find(g=>CFG_GRP[g].includes(t));
 function cfgTab(t){if(t in CFG_GRP)t=CFG_GRP[t][0]
  const g=cfgGrpDe(t),C=$('ct');
@@ -1992,7 +2013,7 @@ function cfgTab(t){if(t in CFG_GRP)t=CFG_GRP[t][0]
  const sub=CFG_GRP[g];
  C.querySelectorAll('#cfgS [data-tab]').forEach(b=>{b.style.display=sub.includes(b.dataset.tab)?'':'none';b.setAttribute('aria-selected',b.dataset.tab===t)});
  $('cfgS').hidden=sub.length<2;
- C.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==(t==='pa'?'pz':t));if(t==='pz'||t==='pa')ppTroca(t==='pa'?'as':'av');C.querySelector('.ed-c').scrollTop=0}
+ C.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==(t==='pa'||t==='pt'?'pz':t));if(t==='pz'||t==='pa'||t==='pt')ppTroca(t==='pa'?'as':t==='pt'?'tr':'av');C.querySelector('.ed-c').scrollTop=0}
 $('cfgG').onclick=e=>{const b=e.target.closest('[data-grp]');if(b)cfgTab(b.dataset.grp)};
 $('cfgS').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)cfgTab(b.dataset.tab)};
 /* v8.5: tabela de Prazos padrão com inclusão/exclusão de tarefas (cópia de trabalho TC; só vale ao Salvar) */
@@ -2052,8 +2073,8 @@ $('tfAdd').onclick=()=>{usaLista(PZL);const n=$('tfNome').value.trim(),pz=parseI
 function stGuarda(){guardaPP();STL[PZL]={TC,PZ,PB,MOV}}
 function stCarrega(k){PZL=k;usaLista(k);const s=STL[k];
  if(s)({TC,PZ,PB,MOV}=s);else{TC=JSON.parse(JSON.stringify(normTC(cfgL().tarefasCfg)));TC.ocultas=Object.fromEntries(TC.ocultas.map(x=>[x,true]));PZ={};PB={};MOV=new Set()}
- const as=k==='as';$('pzQual').innerHTML=as?'Estes prazos valem para as consultorias de <b>Assessoramento</b>.':'Estes prazos valem para as auditorias de <b>Avaliação</b>.';$('pzQual').classList.toggle('as',as);
- $('tfInicio').textContent=as?'Início da consultoria':'Início da auditoria';
+ const as=k!=='av';$('pzQual').innerHTML=k==='as'?'Estes prazos valem para as consultorias de <b>Assessoramento</b>.':k==='tr'?'Estes prazos valem para as consultorias de <b>Treinamento</b>.':'Estes prazos valem para as auditorias de <b>Avaliação</b>.';$('pzQual').classList.toggle('as',as);
+ $('tfInicio').textContent=k==='as'?'Início da consultoria':k==='tr'?'Início do treinamento':'Início da auditoria';
  tfModo('');ppTela()}
 function ppTroca(k){if(k===PZL&&STL[k])return;if(STL[PZL]||$('ppTb').children.length)stGuarda();stCarrega(k)}
 function tabelasPadrao(){Object.keys(STL).forEach(k=>delete STL[k]);PZL='av';$('ppTb').innerHTML='';stCarrega('av');
@@ -2105,7 +2126,7 @@ $('ctF').onsubmit=e=>{e.preventDefault();guardaCT();
  /* prazos padrão: confere as duas listas (Avaliação e Assessoramento) que foram abertas */
  stGuarda();
  for(const k of Object.keys(STL)){const st=STL[k];usaLista(k);const L=listaTarefas(st.TC);
-  for(const d of L.slice(1)){const v=parseInt(st.PZ[d.k],10);if(st.PZ[d.k]===undefined)continue;if(String(st.PZ[d.k]).trim()===''||!Number.isFinite(v)){cfgTab(k==='as'?'pa':'pz');const i=$('ppTb').querySelector(`[data-pp="${d.k}"]`);if(i){i.focus();i.setCustomValidity('Informe os dias.');i.reportValidity();i.setCustomValidity('')}return}}}
+  for(const d of L.slice(1)){const v=parseInt(st.PZ[d.k],10);if(st.PZ[d.k]===undefined)continue;if(String(st.PZ[d.k]).trim()===''||!Number.isFinite(v)){cfgTab(k==='as'?'pa':k==='tr'?'pt':'pz');const i=$('ppTb').querySelector(`[data-pp="${d.k}"]`);if(i){i.focus();i.setCustomValidity('Informe os dias.');i.reportValidity();i.setCustomValidity('')}return}}}
  for(const i of $('hpTb').querySelectorAll('[data-hp]')){const v=parseFloat(String(i.value).replace(',','.'));if(i.value===''||!(v>=0)){erro(i,'hh','Informe as horas (0 ou mais).');return}hp[i.dataset.hp]=v}
  for(const i of $('ctTb').querySelectorAll('[data-nome]')){const v=i.value.trim();if(v&&!emailOk(v)){cfgTab('av');i.focus();i.setCustomValidity('E-mail inválido.');i.reportValidity();i.setCustomValidity('');return}}
  const nl=typeof listasLidas==='function'?listasLidas():null;if(nl&&!nl.assuntos.length){erro($('laAss'),'la','Informe pelo menos um assunto.');return}
@@ -2470,14 +2491,22 @@ let EQ_AL=null;
 /* horas realizadas: a.equipe.hr[idMembro][etapa] (24/11) — lançadas na Escala; no mapa mensal, espalhadas pelos dias úteis da etapa */
 const eqHr=(a,id,f)=>{const v=(((a.equipe||{}).hr||{})[id]||{})[f];return v==null||v===''?null:+v};
 let EQ_MODO='prev';
-function eqAloca(modo,ids){const R={};/* R[id][AAAA-MM] = {h, por:{audId:h}}; ids = só estas auditorias (filtros dos Painéis) */
+function eqAloca(modo,ids){const R={};/* R[id][AAAA-MM] = {h, pv, por:{audId:h}}; ids = só estas auditorias (filtros dos Painéis) */
  /* 01/12 (v1.12.0): auditoria cancelada — todos os membros (inclusive Auxiliar Técnico) contam só o que já foi lançado como realizado;
     para o Auxiliar Técnico ela não entra na quantidade de auditorias (eqAuxCont já ignora canceladas)
-    (nos três modos, o previsto passa a ser o próprio realizado lançado) */
- DADOS.auditorias.forEach(a=>{const cx=!!a.cancelada;if(ids&&!ids.has(String(a.id)))return;const M=eqContam(a),QA=eqAuxQ(a);if(!M.length&&!QA.length)return;const {F}=eqFases(a);
-  F.forEach(f=>{let D=eqDias(f.ini,f.fim);if(!D.length&&f.fim)D=[f.fim];if(!D.length)return;
-   M.map(m=>[m,f.h/M.length]).concat(QA.map(m=>[m,eqAuxPv(a,f.h)])).forEach(([m,pv])=>{const hr=eqHr(a,m.id,f.f);if(cx){if(hr==null)return;pv=hr}if(modo!=='prev'&&hr==null)return;const tot=modo==='real'?hr:modo==='dif'?hr-pv:pv;if(!tot&&modo!=='dif')return;const hd=tot/D.length,pd=pv/D.length;
-   D.forEach(s=>{const k=s.slice(0,7);[m].forEach(m=>{const r=(R[m.id]=R[m.id]||{}),c=(r[k]=r[k]||{h:0,pv:0,por:{}});c.h+=hd;c.pv+=pd;c.por[a.id]=(c.por[a.id]||0)+hd})})})})});
+    (nos três modos, o previsto passa a ser o próprio realizado lançado)
+    02/12 (v1.13.0, pedido do usuário): o PREVISTO é espalhado sempre pelo período das datas PREVISTAS da etapa (eqFases(a,true)),
+    mesmo que as realizadas mudem o cenário; o REALIZADO usa o período real (realizada, ou prevista enquanto não houver). */
+ const dias=f=>{let D=eqDias(f.ini,f.fim);if(!D.length&&f.fim)D=[f.fim];return D};
+ const poe=(m,aid,D,h,pv)=>{if(!D.length)return;const hd=h/D.length,pd=pv/D.length;D.forEach(s=>{const k=s.slice(0,7),r=(R[m.id]=R[m.id]||{}),c=(r[k]=r[k]||{h:0,pv:0,por:{}});c.h+=hd;c.pv+=pd;if(hd)c.por[aid]=(c.por[aid]||0)+hd})};
+ DADOS.auditorias.forEach(a=>{const cx=!!a.cancelada;if(ids&&!ids.has(String(a.id)))return;const M=eqContam(a),QA=eqAuxQ(a);if(!M.length&&!QA.length)return;
+  const FR=eqFases(a).F,FP=eqFases(a,true).F;
+  FR.forEach(f=>{const DR=dias(f),fp=FP.find(x=>x.f===f.f),DP=cx?DR:(fp?dias(fp):DR);if(!DR.length&&!DP.length)return;
+   M.map(m=>[m,f.h/M.length]).concat(QA.map(m=>[m,eqAuxPv(a,f.h)])).forEach(([m,pv])=>{const hr=eqHr(a,m.id,f.f);if(cx){if(hr==null)return;pv=hr}if(modo!=='prev'&&hr==null)return;
+    if(modo==='prev'){if(pv)poe(m,a.id,DP,pv,pv);return}
+    if(modo==='real'){poe(m,a.id,DR,hr,0);poe(m,a.id,DP,0,pv);return}
+    /* dif: realizado no período real menos previsto no período previsto */
+    poe(m,a.id,DR,hr,0);poe(m,a.id,DP,-pv,pv)})})});
  return R}
 function eqCap(x,y){/* por mês: dias úteis livres, teto e meta */
  const C=eqC(),A=eqAno(y),M=[];let livAno=0;
@@ -2539,14 +2568,14 @@ ${(()=>{const QA=eqAuxQ(a),Q=eqContam(a).concat(QA);if(!Q.length||!F.length)retu
  const ln=Q.map(m=>{const x=eqAud(m.id),ax=m.p==='aux';let sp=0,sr=0,tem=false;const cs=F.map((f,fi)=>{const pv=ax?eqAuxPv(a,f.h):f.h/n,v=eqHr(a,m.id,f.f);sp+=pv;if(v!=null){sr+=v;tem=true;sE[ax?'x':'a'][fi]+=v;tE[ax?'x':'a']=true}return`<td><input class="in pp" type="number" min="0" step="0.5" inputmode="decimal" data-eqhr="${m.id}" data-fase="${f.f}" value="${v==null?'':v}" placeholder="${Math.round(pv)}" title="Previsto: ${eqH(pv)} h"></td>`}).join('');if(ax){aP+=sp;aR+=sr}else{tP+=sp;tR+=sr}
   const d=tem?sr-sp:null;return`<tr${ax?' class="eq-axr"':''}><td class="dn">${esc(eqNome(x))}${ax?' <span class="sub" title="Auxiliar Técnico">(AT)</span>':''}</td>${cs}<td class="n"><b>${tem?eqH(sr):'—'}</b><span class="sub"> / ${eqH(sp)}</span></td><td class="n ${d==null?'sub':d>0?'late':'ok'}">${d==null?'':(d>0?'+':'')+eqH(d)}</td></tr>`});
  const nA=eqContam(a).length,lnA=ln.slice(0,nA).join(''),lnX=ln.slice(nA).join('');
- const sub=(rot,E,tem,R,P,cl)=>`<tr class="eq-sub${cl?' '+cl:''}"><td class="dn">${rot}</td>${E.map(v=>`<td class="n">${tem&&v?eqH(v):'<span class="sub">—</span>'}</td>`).join('')}<td class="n"><b>${tem?eqH(R):'—'}</b><span class="sub"> / ${eqH(P)}</span></td><td class="n ${!tem?'sub':R-P>0?'late':'ok'}">${tem?(R-P>0?'+':'')+eqH(R-P):''}</td></tr>`;
+ const sub=(rot,E,tem,R,P,cl)=>`<tr class="eq-sub${cl?' '+cl:''}"><td class="dn">${rot}</td>${E.map(v=>`<td class="eq-sc">${tem&&v?eqH(v):'<span class="sub">—</span>'}</td>`).join('')}<td class="n"><b>${tem?eqH(R):'—'}</b><span class="sub"> / ${eqH(P)}</span></td><td class="n ${!tem?'sub':R-P>0?'late':'ok'}">${tem?(R-P>0?'+':'')+eqH(R-P):''}</td></tr>`;
  /* v1.12.0: linha DAUD — só base de dados (não entra em total, capacidade nem gráfico) */
  const dV=F.map(f=>eqHr(a,'DAUD',f.f)),dP=F.map(f=>eqDaudEtapa(a,f.f)),dT=dV.some(v=>v!=null);
- const lnD=`<tr class="eq-daudr"><td class="dn">DAUD <span class="sub" title="Horas da DAUD: só base de dados (não entram na capacidade nem nos gráficos)">(base de dados)</span></td>${F.map((f,i)=>`<td><input class="in pp" type="number" min="0" step="0.5" inputmode="decimal" data-eqhr="DAUD" data-fase="${f.f}" value="${dV[i]==null?'':dV[i]}" placeholder="${dP[i]}" title="Previsto (Horas-base – Estudos): ${dP[i]} h"></td>`).join('')}<td class="n"><b>${dT?eqH(dV.reduce((s,v)=>s+(v||0),0)):'—'}</b><span class="sub"> / ${eqH(dP.reduce((s,v)=>s+v,0))}</span></td><td></td></tr>`;
- return`<div class="eq-hrh"><h3>Horas realizadas</h3><label class="btn" title="Planilha .xlsx do pedido de horas, preenchida pela equipe">Importar planilha<input type="file" accept=".xlsx" id="eqImpHr" hidden></label></div>${eqImpTela(a)}${eqPendHoras(a).map(p=>`<p class="eq-pendb ${p.atr?'eq-pend-r':'eq-pend-y'}">⚠ <b>Horas realizadas de ${esc(p.nome)} pendentes</b> — pedido enviado por e-mail em ${dt(p.env)}; resposta ${p.atr?`venceu em ${dt(p.prazo)}`:`até ${dt(p.prazo)}`}. O alerta some quando as horas dessa etapa forem lançadas ou importadas.</p>`).join('')}<p class="sub">Lance as horas de fato empregadas por pessoa em cada etapa. O número cinza é o previsto. Os Auxiliares Técnicos também lançam, para formar o histórico, mas as horas deles ficam fora da divisão do PAINT: o previsto deles é ${eqH((1-C.auxFr)/C.auxFr*100)}% do HH da etapa (o PAINT valendo ${eqH(C.auxFr*100)}% do total com o auxiliar)${QA.length>1?`, dividido entre os ${QA.length}`:''}. Membros em treinamento não entram.${a.cancelada?' <b>Auditoria cancelada:</b> contam só as horas já lançadas; para o Auxiliar Técnico ela também não entra na quantidade de auditorias.':''}</p><div class="eq-hrw"><table class="dtab eq-hr"><thead><tr><th>Nome</th>${F.map(f=>`<th>${esc(f.nome)}</th>`).join('')}<th class="n">Realizado / previsto</th><th class="n">Diferença</th></tr></thead><tbody>${lnA}${sub('Subtotal auditores',sE.a,tE.a,tR,tP)}${QA.length?lnX+sub('Subtotal Auxiliares Técnicos',sE.x,tE.x,aR,aP,'eq-axr'):''}${lnD}</tbody><tfoot>${(()=>{const dS=dV.reduce((s2,v)=>s2+(v||0),0),dPs=dP.reduce((s2,v)=>s2+v,0),tem=tE.a||tE.x||dT;return sub('Total geral<span class="sub" style="display:block;font-weight:400">auditores + AT + DAUD</span>',F.map((f,i)=>sE.a[i]+sE.x[i]+(dV[i]||0)),tem,tR+aR+dS,tP+aP+dPs,'eq-tot')})()}</tfoot></table></div>${QA.length?'<p class="sub">(AT) = Auxiliar Técnico.</p>':''}`})()}
+ const sgD=eqSetor(a),lnD=`<tr class="eq-daudr"><td class="dn">${sgD} <span class="sub" title="Horas da ${sgD}: só base de dados (não entram na capacidade nem nos gráficos)">(base de dados)</span></td>${F.map((f,i)=>`<td><input class="in pp" type="number" min="0" step="0.5" inputmode="decimal" data-eqhr="DAUD" data-fase="${f.f}" value="${dV[i]==null?'':dV[i]}" placeholder="${dP[i]}" title="Previsto (Horas-base – Estudos): ${dP[i]} h"></td>`).join('')}<td class="n"><b>${dT?eqH(dV.reduce((s,v)=>s+(v||0),0)):'—'}</b><span class="sub"> / ${eqH(dP.reduce((s,v)=>s+v,0))}</span></td><td></td></tr>`;
+ return`<div class="eq-hrh"><h3>Horas realizadas</h3><label class="btn" title="Planilha .xlsx do pedido de horas, preenchida pela equipe">Importar planilha<input type="file" accept=".xlsx" id="eqImpHr" hidden></label></div>${eqImpTela(a)}${eqPendHoras(a).map(p=>`<p class="eq-pendb ${p.atr?'eq-pend-r':'eq-pend-y'}">⚠ <b>Horas realizadas de ${esc(p.nome)} pendentes</b> — pedido enviado por e-mail em ${dt(p.env)}; resposta ${p.atr?`venceu em ${dt(p.prazo)}`:`até ${dt(p.prazo)}`}. O alerta some quando as horas dessa etapa forem lançadas ou importadas.</p>`).join('')}<p class="sub">Lance as horas de fato empregadas por pessoa em cada etapa. O número cinza é o previsto. Os Auxiliares Técnicos também lançam, para formar o histórico, mas as horas deles ficam fora da divisão do PAINT: o previsto deles é ${eqH((1-C.auxFr)/C.auxFr*100)}% do HH da etapa (o PAINT valendo ${eqH(C.auxFr*100)}% do total com o auxiliar)${QA.length>1?`, dividido entre os ${QA.length}`:''}. Membros em treinamento não entram.${a.cancelada?' <b>Auditoria cancelada:</b> contam só as horas já lançadas; para o Auxiliar Técnico ela também não entra na quantidade de auditorias.':''}</p><div class="eq-hrw"><table class="dtab eq-hr"><thead><tr><th>Nome</th>${F.map(f=>`<th>${esc(f.nome)}</th>`).join('')}<th class="n">Realizado / previsto</th><th class="n">Diferença</th></tr></thead><tbody>${lnA}${sub('Subtotal auditores',sE.a,tE.a,tR,tP)}${QA.length?lnX+sub('Subtotal Auxiliares Técnicos',sE.x,tE.x,aR,aP,'eq-axr'):''}${lnD}</tbody><tfoot>${(()=>{const dS=dV.reduce((s2,v)=>s2+(v||0),0),dPs=dP.reduce((s2,v)=>s2+v,0),tem=tE.a||tE.x||dT;return sub(`Total geral<span class="sub" style="display:block;font-weight:400">auditores + AT + ${sgD}</span>`,F.map((f,i)=>sE.a[i]+sE.x[i]+(dV[i]||0)),tem,tR+aR+dS,tP+aP+dPs,'eq-tot')})()}</tfoot></table></div>${QA.length?'<p class="sub">(AT) = Auxiliar Técnico.</p>':''}`})()}
 `}
 
-function eqCapTela(){const y=EQ_ANO||eqAnoAtual(),A=eqAno(y),C=eqC(),AL=EQ_MODO==='prev'?EQ_AL:eqAloca(EQ_MODO),MOD=`<div class="eq-mod" role="group">${[['prev','Previsto'],['real','Realizado'],['dif','Diferença']].map(([k,t])=>`<button type="button" data-eqmod="${k}" aria-pressed="${EQ_MODO===k}">${t}</button>`).join('')}</div>`;const X=eqAtivos().filter(x=>eqFun(x)!=='Auxiliar').sort((p,q)=>eqNome(p).localeCompare(eqNome(q),'pt-BR'));
+function eqCapTela(){const y=EQ_ANO||eqAnoAtual(),A=eqAno(y),C=eqC(),AL=EQ_MODO==='prev'?EQ_AL:eqAloca(EQ_MODO),MOD=`<div class="eq-mod" role="group">${[['prev','Previsto'],['real','Realizado'],['dif','Diferença']].map(([k,t])=>`<button type="button" data-eqmod="${k}" aria-pressed="${EQ_MODO===k}">${t}</button>`).join('')}</div>`;const X=eqAtivos().filter(x=>eqFun(x)!=='Auxiliar').sort(eqOrdHier);
  if(!X.length)return eqAnoChips()+'<p class="sub">Cadastre os membros na sub-aba Membros.</p>';
  if(EQ_MODO==='dif')return eqDifTela(y,X,AL,MOD)+eqAuxTab(y,AL);
  const tot=Array(12).fill(0),totM=Array(12).fill(0);
@@ -2565,7 +2594,7 @@ ${EQ_MODO==='prev'&&sem.length?`<p class="warn">${sem.length} auditoria${sem.len
 function eqSemCad(){const P=typeof pessoasDasAuditorias==='function'?pessoasDasAuditorias():{};return Object.values(P).filter(p=>!eqPorNome(p.nome)).sort((p,q)=>p.nome.localeCompare(q.nome,'pt-BR'))}
 /* Diferença (24/11): realizado − previsto, só nas etapas em que houve lançamento de horas realizadas */
 /* 30/11: tabela separada dos Auxiliares Técnicos (só histórico — sem meta; cor só quando passa do teto diário) */
-function eqAuxTab(y,AL){const C=eqC(),X=eqAtivos().filter(x=>eqFun(x)==='Auxiliar').sort((p,q)=>eqNome(p).localeCompare(eqNome(q),'pt-BR'));if(!X.length)return'';
+function eqAuxTab(y,AL){const C=eqC(),X=eqAtivos().filter(x=>eqFun(x)==='Auxiliar').sort(eqOrdHier);if(!X.length)return'';
  const dif=EQ_MODO==='dif',sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v)),tot=Array(12).fill(0);let T=0,TP=0;
  const linhas=X.map(x=>{let sa=0,sp=0,tem=false;const c=eqCap(x,y);const cel=c.M.map((m,i)=>{const k=`${y}-${String(i+1).padStart(2,'0')}`,v=((AL[x.id]||{})[k]);if(!v)return'<td class="eq-c eq-0"></td>';tem=true;const h=v.h;sa+=h;sp+=v.pv;tot[i]+=h;
    const por=Object.entries(v.por||{}).map(([id,hh])=>{const a=DADOS.auditorias.find(z=>String(z.id)===id);return`${a?curto(a):id}: ${dif?sg(hh):eqH(hh)} h`}).join('\n');
@@ -2585,17 +2614,28 @@ function eqDifTela(y,X,AL,MOD){const tot=Array(12).fill(0),sg=v=>(v>0?'+':v<0?'�
 <h3 class="eq-tt">Coordenadores/Auditores</h3><div class="eq-mx"><table class="dtab eq-tab"><thead><tr><th>Membro</th>${EQ_MES.map(m=>`<th class="n">${m}</th>`).join('')}<th class="n">Diferença / previsto</th><th class="n">%</th></tr></thead><tbody>${linhas}</tbody>
 <tfoot><tr><td class="dn">Total</td>${tot.map(v=>`<td class="eq-c">${v?sg(v):''}</td>`).join('')}<td class="n"><b>${TP?sg(TD):'—'}</b>${TP?`<span class="sub"> / ${Math.round(TP)}</span>`:''}</td><td class="n ${TD>0?'late':'ok'}">${TP?(TD>0?'+':'')+Math.round(TD/TP*100)+'%':''}</td></tr></tfoot></table></div>
 ${TP?'':'<p class="sub">Ainda não há horas realizadas lançadas neste ano.</p>'}`}
-function eqAudTela(){const SC=eqSemCad(),X=eqE().auditores.slice().sort((p,q)=>(!!p.inativo-!!q.inativo)||((eqFun(p)==='Auxiliar')-(eqFun(q)==='Auxiliar'))||eqNome(p).localeCompare(eqNome(q),'pt-BR'));
- const lin=X.map(x=>`<tr class="${x.inativo?'sub':''}"><td class="dn">${esc(eqNome(x))}${x.inativo?' <span class="sub">(inativo)</span>':''}</td><td>${EQ_FUN_TX[eqFun(x)]}${eqFun(x)==='Auxiliar'?(c=>`<br><span class="sub">${c.n} auditoria${c.n===1?'':'s'} em ${c.de}–${c.ate}</span>`)(eqAuxCont(x,eqAnoAtual())):''}</td><td>${esc((x.esp||[]).join(', '))}</td><td>${(x.lot||[]).filter(l=>l.g).map(l=>esc(l.u)).join(', ')||'<span class="sub">—</span>'}</td><td>${(x.ind||[]).filter(i=>(i.fim||i.ini)>=hoje()).map(i=>`${esc(i.t)} ${eqDt(i.ini)}–${eqDt(i.fim||i.ini)}`).join('<br>')||'<span class="sub">—</span>'}</td><td class="c"><button type="button" class="tf-x tf-e" data-eqed="${x.id}" title="Editar">✎</button></td></tr>`).join('');
+/* v1.12.1 (pedido do usuário 02/12): hierarquia (antiguidade). x.hier = número; quanto MENOR, mais antigo (o mais antigo é 1).
+   O cadastro é relativo: em "Hierarquia" escolhe-se o membro que fica logo ABAIXO; ao salvar, a lista é renumerada (1 … N). */
+/* ordem pela hierarquia: mais antigo primeiro; sem hierarquia no fim, por nome */
+const eqOrdHier=(p,q)=>((Number.isFinite(p.hier)?p.hier:1e9)-(Number.isFinite(q.hier)?q.hier:1e9))||eqNome(p).localeCompare(eqNome(q),'pt-BR');
+const eqHierLista=excl=>eqE().auditores.filter(x=>Number.isFinite(x.hier)&&String(x.id)!==String(excl)).sort((p,q)=>p.hier-q.hier);
+function eqHierSel(x){const L=eqHierLista(x.id),tem=Number.isFinite(x.hier);let cur='';
+ if(tem){const abaixo=eqE().auditores.filter(z=>Number.isFinite(z.hier)&&String(z.id)!==String(x.id)&&z.hier>x.hier).sort((p,q)=>p.hier-q.hier)[0];cur=abaixo?String(abaixo.id):'base'}
+ return`<select class="in" id="eqHier"><option value=""${cur===''?' selected':''}>${tem?'(tirar da hierarquia)':'(sem hierarquia)'}</option>${L.length?`<option value="topo">No topo — mais antigo de todos</option>`:''}${L.map(z=>`<option value="${z.id}"${cur===String(z.id)?' selected':''}>Acima de ${esc(eqNome(z))} (${z.hier})</option>`).join('')}<option value="base"${cur==='base'?' selected':''}>${L.length?'Na base — mais moderno de todos':'Primeiro da hierarquia'}</option></select>`}
+function eqHierAplica(E,id,esc_){const L=E.auditores.filter(x=>Number.isFinite(x.hier)&&String(x.id)!==String(id)).sort((p,q)=>p.hier-q.hier),me=E.auditores.find(z=>String(z.id)===String(id));if(!me)return;
+ if(esc_===''){delete me.hier}else{let i=esc_==='topo'?0:esc_==='base'?L.length:L.findIndex(z=>String(z.id)===esc_);if(i<0)i=L.length;L.splice(i,0,me)}
+ const ag=new Date().toISOString();L.forEach((z,i)=>{const n=i+1;if(z.hier!==n){z.hier=n;z.alterado=ag}})}
+function eqAudTela(){const SC=eqSemCad(),X=eqE().auditores.slice().sort((p,q)=>(!!p.inativo-!!q.inativo)||eqOrdHier(p,q));  /* v1.12.1: pela hierarquia (inativos no fim) */
+ const lin=X.map(x=>`<tr class="${x.inativo?'sub':''}"><td class="n">${Number.isFinite(x.hier)?x.hier:'<span class="sub">—</span>'}</td><td class="dn">${esc(eqNome(x))}${x.inativo?' <span class="sub">(inativo)</span>':''}</td><td>${EQ_FUN_TX[eqFun(x)]}${eqFun(x)==='Auxiliar'?(c=>`<br><span class="sub">${c.n} auditoria${c.n===1?'':'s'} em ${c.de}–${c.ate}</span>`)(eqAuxCont(x,eqAnoAtual())):''}</td><td>${esc((x.esp||[]).join(', '))}</td><td>${(x.lot||[]).filter(l=>l.g).map(l=>esc(l.u)).join(', ')||'<span class="sub">—</span>'}</td><td>${(x.ind||[]).filter(i=>(i.fim||i.ini)>=hoje()).map(i=>`${esc(i.t)} ${eqDt(i.ini)}–${eqDt(i.fim||i.ini)}`).join('<br>')||'<span class="sub">—</span>'}</td><td class="c"><button type="button" class="tf-x tf-e" data-eqed="${x.id}" title="Editar">✎</button></td></tr>`).join('');
  return`<div class="eq-bar"><p class="sub">Cadastre cada pessoa como Coordenador/Auditor ou Auxiliar Técnico; quem coordena ou audita é decidido em cada auditoria (na Escala ou no campo Coordenador de Datas e Prazos). Os Coordenadores/Auditores aparecem como opção de coordenador em Datas e Prazos e os Auxiliares Técnicos como opção de Auxiliar Técnico; os nomes digitados lá aparecem aqui para completar o cadastro. Auxiliares Técnicos ficam fora da divisão das horas do PAINT; as horas deles aparecem em tabela própria na Capacidade, só para histórico. Marcar gestor na lotação gera o impedimento.</p><button type="button" class="btn pri" data-eqnovo>Novo membro</button></div><div id="eqForm"></div>
-${SC.length?`<div class="eq-sc0"><p class="eq-l">Nomes em Datas e Prazos ainda sem cadastro (${SC.length})</p><div class="eq-scl">${SC.map(p=>`<button type="button" class="btn" data-eqcad="${esc(p.nome)}" data-eqcadf="${p.coord?'Auditor':'Auxiliar'}" title="${p.coord?p.coord+' auditoria(s) como coordenador':''}${p.coord&&p.aux?' · ':''}${p.aux?p.aux+' como Auxiliar Técnico':''}">+ ${esc(p.nome)} <span class="sub">${p.coord?'coordenador':'Auxiliar Técnico'}</span></button>`).join('')}</div></div>`:''}<table class="dtab"><thead><tr><th>Nome</th><th>Função</th><th>Especialidades</th><th>Gestor em</th><th>Indisponibilidades futuras</th><th></th></tr></thead><tbody>${lin||'<tr><td colspan="6" class="sub">Nenhum auditor cadastrado.</td></tr>'}</tbody></table>`}
+${SC.length?`<div class="eq-sc0"><p class="eq-l">Nomes em Datas e Prazos ainda sem cadastro (${SC.length})</p><div class="eq-scl">${SC.map(p=>`<button type="button" class="btn" data-eqcad="${esc(p.nome)}" data-eqcadf="${p.coord?'Auditor':'Auxiliar'}" title="${p.coord?p.coord+' auditoria(s) como coordenador':''}${p.coord&&p.aux?' · ':''}${p.aux?p.aux+' como Auxiliar Técnico':''}">+ ${esc(p.nome)} <span class="sub">${p.coord?'coordenador':'Auxiliar Técnico'}</span></button>`).join('')}</div></div>`:''}<table class="dtab"><thead><tr><th class="n" title="Hierarquia: quanto menor, mais antigo">Hier.</th><th>Nome</th><th>Função</th><th>Especialidades</th><th>Gestor em</th><th>Indisponibilidades futuras</th><th></th></tr></thead><tbody>${lin||'<tr><td colspan="7" class="sub">Nenhum auditor cadastrado.</td></tr>'}</tbody></table>`}
 const eqLotRow=(l={})=>`<div class="eq-row" data-lot><input class="in" placeholder="Unidade (ex.: BAAN)" value="${esc(l.u||'')}" data-k="u"><input class="in" type="month" value="${esc(l.ini||'')}" data-k="ini" title="Início"><input class="in" type="month" value="${esc(l.fim||'')}" data-k="fim" title="Fim (vazio = atual)"><label class="chk"><input type="checkbox" data-k="g"${l.g?' checked':''}> gestor</label><button type="button" class="tf-x" data-eqtira title="Remover">×</button></div>`;
 const eqHistRow=(h={})=>`<div class="eq-row" data-hist><input class="in" type="number" min="2000" max="2100" step="1" value="${esc(h.ano||'')}" data-k="ano" placeholder="AAAA"><input class="in" type="number" min="0" step="1" value="${h.qtd==null?'':esc(h.qtd)}" data-k="qtd"><button type="button" class="tf-x" data-eqtira title="Remover">×</button></div>`;
 const eqIndRow=(i={})=>`<div class="eq-row" data-ind><input class="in" type="date" value="${esc(i.ini||'')}" data-k="ini"><input class="in" type="date" value="${esc(i.fim||'')}" data-k="fim"><select class="in" data-k="t">${EQ_IND.map(t=>`<option${t===(i.t||'Férias')?' selected':''}>${t}</option>`).join('')}</select><button type="button" class="tf-x" data-eqtira title="Remover">×</button></div>`;
 function eqAudForm(){const x=EQ_ED==='novo'?Object.assign({id:'',funcao:'Auditor',esp:[],lot:[],ind:[]},EQ_PRE||{}):JSON.parse(JSON.stringify(eqAud(EQ_ED)||{}));EQ_PRE=null;const C=eqC();const ant=EQ_ED==='novo'?'':eqNome(x);if(!x.email)x.email=AV_emailDe(DADOS.contatos,eqNome(x))||'';
  const lot=(x.lot||[]).map(eqLotRow).join(''),ind=(x.ind||[]).map(eqIndRow).join('');
  $('eqForm').innerHTML=`<form class="eq-form" id="eqF"><h3>${EQ_ED==='novo'?'Novo membro':'Editar membro'}</h3>
-<div class="gr"><label>Posto<input class="in" id="eqPosto" value="${esc(x.posto||'')}" placeholder="Ex.: Ten Cel"></label><label class="s2">Nome de guerra *<input class="in" id="eqNomeI" value="${esc(x.nome||'')}" required></label><label>Função<select class="in" id="eqFun">${['Auditor','Auxiliar'].map(f=>`<option value="${f}"${f===eqFun(x)?' selected':''}>${EQ_FUN_TX[f]}</option>`).join('')}</select></label><label class="s2">E-mail<input class="in" type="email" id="eqMail" value="${esc(x.email||'')}"></label></div>
+<div class="gr"><label>Posto<input class="in" id="eqPosto" value="${esc(x.posto||'')}" placeholder="Ex.: Ten Cel"></label><label class="s2">Nome de guerra *<input class="in" id="eqNomeI" value="${esc(x.nome||'')}" required></label><label>Função<select class="in" id="eqFun">${['Auditor','Auxiliar'].map(f=>`<option value="${f}"${f===eqFun(x)?' selected':''}>${EQ_FUN_TX[f]}</option>`).join('')}</select></label><label class="s2">E-mail<input class="in" type="email" id="eqMail" value="${esc(x.email||'')}"></label><label class="s3">Hierarquia <span class="sub">(o membro entra logo acima do escolhido; quanto menor o número, mais antigo)</span>${eqHierSel(x)}</label></div>
 <p class="eq-l">Especialidades</p><div class="eq-esp">${C.esp.map(e=>`<label class="chk"><input type="checkbox" data-fesp="${esc(e)}"${(x.esp||[]).includes(e)?' checked':''}> ${esc(e)}</label>`).join('')}</div>
 <p class="eq-l">Lotações e funções <span class="sub">(marque "gestor" quando ele foi gestor na unidade)</span></p><div class="eq-hd eq-hl"><span>Unidade</span><span>Início</span><span>Fim (vazio = atual)</span><span></span><span></span></div><div id="eqLot">${lot}</div><button type="button" class="btn eq-mais" data-eqmais="lot">+ Incluir lotação</button>
 <div id="eqHistB"${eqFun(x)==='Auxiliar'?'':' hidden'}><p class="eq-l">Histórico de auditorias <span class="sub">(Auxiliar Técnico: quantas auditorias fez em cada ano <b>fora deste controle</b>; as do controle são contadas sozinhas)</span></p><div class="eq-hd eq-hh"><span>Ano</span><span>Auditorias</span><span></span></div><div id="eqHist">${(x.hist||[]).map(eqHistRow).join('')}</div><div class="eq-lastb"><button type="button" class="btn eq-mais" data-eqmais="hist">+ Incluir ano</button><button type="button" class="btn eq-mais" data-eqlastro${x.lastro?' hidden':''}>+ Incluir lastro</button><label class="eq-last"${x.lastro?'':' hidden'}>Lastro <span class="sub">(auditorias somadas à contagem, para quem chegou há pouco na unidade de auditoria)</span><input class="in" type="number" min="0" step="1" id="eqLastro" value="${x.lastro||''}"></label></div></div>
@@ -2611,7 +2651,8 @@ function eqAudForm(){const x=EQ_ED==='novo'?Object.assign({id:'',funcao:'Auditor
   if(ant&&AV_norm(ant)!==AV_norm(novo))DADOS.auditorias.forEach(a=>{let m=0;['coordenador','auxiliar','auxiliar2'].forEach(f=>{if(AV_norm(String(a[f]||''))===AV_norm(ant)){a[f]=novo;m=1}});if(m)a.alterado=new Date().toISOString()});
   /* e-mail vai para os contatos (os mesmos dos avisos) */
   if(d.email&&d.email!==AV_emailDe(DADOS.contatos,novo)){DADOS.contatos=Object.assign({},DADOS.contatos||{});Object.keys(DADOS.contatos).forEach(k=>{if(AV_norm(k)===AV_norm(novo)||(ant&&AV_norm(k)===AV_norm(ant)))delete DADOS.contatos[k]});DADOS.contatos[novo]={email:d.email,em:new Date().toISOString()}}
-  eqGrava(E=>{if(EQ_ED==='novo')E.auditores.push(Object.assign({id:Date.now()*100+Math.floor(Math.random()*100)},d));else Object.assign(E.auditores.find(z=>String(z.id)===String(EQ_ED)),d)});EQ_ED=null;if(typeof render==='function')render();eqRender()}}
+  const hSel=$('eqHier')?$('eqHier').value:'';
+  eqGrava(E=>{let id=EQ_ED;if(EQ_ED==='novo'){id=Date.now()*100+Math.floor(Math.random()*100);E.auditores.push(Object.assign({id},d))}else Object.assign(E.auditores.find(z=>String(z.id)===String(EQ_ED)),d);eqHierAplica(E,id,hSel)});EQ_ED=null;if(typeof render==='function')render();eqRender()}}
 
 function eqBaseTela(){const y=EQ_ANO||eqAnoAtual(),A=eqAno(y),C=eqC();
  const lin=EQ_TIPOS.map(t=>`<tr><td class="dn">${esc(t)}</td>${A.hh[t].map((v,i)=>`<td><input class="in pp" type="number" min="0" step="1" data-bhh="${esc(t)}" data-bi="${i}" value="${v}"></td>`).join('')}<td class="n"><b data-btot="${esc(t)}">${A.hh[t].reduce((s,v)=>s+v,0)}</b></td></tr>`).join('');
@@ -2703,12 +2744,12 @@ function eqImprime(de,ate){if(!de||!ate)return;if(ate<de)[de,ate]=[ate,de];
 <table><thead><tr><th>Etapa</th><th>Prazo previsto</th><th class="n">Dias úteis</th><th class="n">HH</th></tr></thead><tbody>${fs}</tbody></table></div>${M.some(m=>m.p==='aux'&&!m.t)?'<p class="pr-n">* Auxiliar Técnico: horas só para histórico, fora da divisão do HH do PAINT.</p>':''}</section>`}).join('')||'<p>Nenhuma auditoria com etapas no período.</p>';
  /* capacidade do período */
  const ks=[];{const d=eqD(ini.slice(0,8)+'15');while(eqS(d).slice(0,7)<=ate){ks.push(eqS(d).slice(0,7));d.setMonth(d.getMonth()+1)}}
- const X=eqAtivos().filter(x=>eqFun(x)!=='Auxiliar').sort((p,q)=>eqNome(p).localeCompare(eqNome(q),'pt-BR'));
+ const X=eqAtivos().filter(x=>eqFun(x)!=='Auxiliar').sort(eqOrdHier);
  const tab=(tit,AL,ks)=>{const tot=ks.map(()=>0);const lin=X.map(x=>{let s=0,sm=0;const cs=ks.map((k,i)=>{const c=eqCap(x,k.slice(0,4)).M[+k.slice(5)-1],h=(((AL[x.id]||{})[k]||{}).h)||0;s+=h;sm+=c.meta;tot[i]+=h;
    const r=c.meta?h/c.meta:(h?9:0),cl=h>c.teto+0.01?'eq-x':r>1?'eq-a':r>=0.5?'eq-v':h?'eq-b':'eq-0';return`<td class="c ${cl}">${h?Math.round(h):''}</td>`}).join('');
    return`<tr><td>${esc(eqNome(x))}</td>${cs}<td class="n"><b>${Math.round(s)}</b> / ${Math.round(sm)}</td><td class="n">${sm?Math.round(s/sm*100)+'%':''}</td></tr>`}).join('');
   return`<h3>${tit}</h3><table class="pr-cap"><thead><tr><th>Membro</th>${ks.map(k=>`<th class="c">${EQ_MES[+k.slice(5)-1]}<br>${k.slice(2,4)}</th>`).join('')}<th class="n">Período / meta</th><th class="n">%</th></tr></thead><tbody>${lin}<tr class="pr-t"><td>Total</td>${tot.map(v=>`<td class="c">${Math.round(v)}</td>`).join('')}<td></td><td></td></tr></tbody></table>`};
- const XA=eqAtivos().filter(x=>eqFun(x)==='Auxiliar').sort((p,q)=>eqNome(p).localeCompare(eqNome(q),'pt-BR'));
+ const XA=eqAtivos().filter(x=>eqFun(x)==='Auxiliar').sort(eqOrdHier);
  const tabA=(tit,AL,ks)=>{const tot=ks.map(()=>0);const lin=XA.map(x=>{let s=0;const cs=ks.map((k,i)=>{const c=eqCap(x,k.slice(0,4)).M[+k.slice(5)-1],h=(((AL[x.id]||{})[k]||{}).h)||0;s+=h;tot[i]+=h;return`<td class="c ${h>c.teto+0.01?'eq-x':h?'eq-b':'eq-0'}">${h?Math.round(h):''}</td>`}).join('');
    return`<tr><td>${esc(eqNome(x))}</td>${cs}<td class="n"><b>${Math.round(s)}</b></td></tr>`}).join('');
   return`<h3>${tit}</h3><table class="pr-cap"><thead><tr><th>Auxiliar Técnico</th>${ks.map(k=>`<th class="c">${EQ_MES[+k.slice(5)-1]}<br>${k.slice(2,4)}</th>`).join('')}<th class="n">Período</th></tr></thead><tbody>${lin}<tr class="pr-t"><td>Total</td>${tot.map(v=>`<td class="c">${Math.round(v)}</td>`).join('')}<td></td></tr></tbody></table>`};
@@ -2739,6 +2780,8 @@ const EQ_TAR_SODAUD=new Set([1]);  /* OFÍCIO ANÁLISE PRELIMINAR: só a DAUD pr
 const EQ_EST_TIPOS=['Conformidade','Desempenho','Financeira'];
 const EQ_EST0={daud:[3,10,2,2,0,0,0,2,0,0,0,5],tipos:{Conformidade:[1,0,1,2,30,1,36,1,20,20,4,20],Desempenho:[1,0,1,2,50,1,36,1,20,20,4,20],Financeira:[1,0,1,2,25,1,36,1,20,20,4,20]}};
 function eqEst(){const e=eqE().cfg.estudos||{},ok=v=>Array.isArray(v)&&v.length===EQ_TAR.length;const tipos={};EQ_EST_TIPOS.forEach(t=>{tipos[t]=ok((e.tipos||{})[t])?e.tipos[t]:EQ_EST0.tipos[t]});return{daud:ok(e.daud)?e.daud:EQ_EST0.daud,tipos}}
+/* v1.12.1: a linha de horas da divisão leva a sigla pela vertente — Avaliação: DAUD; Consultoria: DCON; Apuração: DAAG (os dados ficam na mesma chave 'DAUD') */
+const eqSetor=a=>{const v=vertDe(a);return v==='Consultoria'?'DCON':v==='Apuração'?'DAAG':'DAUD'};
 const eqDaudEtapa=(a,f)=>{const E=eqEst();return EQ_EST_TIPOS.includes(eqTipo(a))?EQ_TAR.reduce((s,[ff],i)=>s+(ff===f?(+E.daud[i]||0):0),0):0};
 /* planilha do pedido de horas: 1º par de colunas = DAUD (previsto da tabela de Estudos; realizado já preenchido igual), depois
    coordenador/auditores e Auxiliares Técnicos (previsto por membro, da tabela de Estudos); linhas = tarefas da etapa.
@@ -2766,7 +2809,7 @@ async function eqImporta(f,a){const X=await XL.read(await f.arrayBuffer());let i
   let m=ids[c]==='DAUD'||(!ids[c]&&/^daud$/i.test(nm))?{id:'DAUD',p:'daud'}:ids[c]?memb.find(x=>String(x.id)===ids[c]):null;if(!m)m=porNome.get(norm(nm));
   if(!m){erros.push(`${nm||'coluna '+(c+1)}: não é membro que conta nesta auditoria`);continue}
   let soma=0,tem=false;for(let i=hT+1;i<fimL;i++){const v=eqNum((R[i]||[])[c+1]);if(v==null)continue;if(!(v>=0)){erros.push(`${m.id==='DAUD'?'DAUD':eqNome(eqAud(m.id))}: valor inválido na linha ${i+1}`);tem=false;soma=null;break}soma+=v;tem=true}
-  const nmM=m.id==='DAUD'?'DAUD':eqNome(eqAud(m.id));
+  const nmM=m.id==='DAUD'?eqSetor(aud):eqNome(eqAud(m.id));
   if(soma==null)continue;if(!tem){erros.push(`${nmM}: coluna Realizado em branco (não muda)`);continue}
   itens.push({id:m.id,nome:nmM,ax:m.p==='aux',ant:eqHr(aud,m.id,fz),novo:Math.round(soma*10)/10})}
  return{aud:aud.id,f:fz,etapa:etapa[1],itens,erros,arq:f.name}}
@@ -2782,7 +2825,7 @@ function eqPendHoras(a){const P=DADOS.pedidosHoras||{},out=[];
 function eqNavAlerta(){const e=$('eqNavAl');if(!e)return;let v=false;try{v=(DADOS.auditorias||[]).some(a=>eqPendHoras(a).some(p=>p.atr))}catch(x){}e.hidden=!v}
 {const r0=render;render=function(){const x=r0.apply(this,arguments);try{eqNavAlerta()}catch(e){}return x}}
 function eqMetaHoras(){const R=[],ET=[[PL,'pl'],[EX,'ex'],[CO,'co'],[MO,'mo']],LANT=LISTA;
- DADOS.auditorias.forEach(a=>{if(a.cancelada||ehSimples(a))return;const k=kindOf(a);if(k==='cs')return;
+ DADOS.auditorias.forEach(a=>{if(a.cancelada||ehSimples(a))return;const k=kindOf(a);if(k!=='av')return;  /* v1.12.1: pedido de horas só para avaliações, por enquanto (antes o assessoramento também entrava) */
   const {F}=eqFases(a),Q=eqContam(a),n=Q.length;usaLista(k);
   ET.forEach(([E,f])=>{const T=DOCS.filter(d=>d.fase===E);if(!T.length)return;
    /* v1.12.1: a etapa só conta como terminada quando TODAS as tarefas dela têm data realizada; fim = a maior delas */
@@ -3128,7 +3171,7 @@ function dshEqH(R,W){
  const passo=m=>{const c=[10,20,25,50,100,200,250,500];return c.find(p=>m/p<=6)||1000};
  const per=y?y:'todos os anos';
  if(!x1){
-  const L=X.map(x=>({x,p:pico(P,x.id),r:pico(Q,x.id)})).sort((a,b)=>b.p.h-a.p.h||eqNome(a.x).localeCompare(eqNome(b.x),'pt-BR'));
+  const L=X.map(x=>({x,p:pico(P,x.id),r:pico(Q,x.id)})).sort((a,b)=>eqOrdHier(a.x,b.x));  /* v1.12.1: pela hierarquia */
   const H=330,pl=44,pb=96,pt=16,mx=Math.max(metaRef*1.2,...L.map(l=>Math.max(l.p.h,l.r.h)))||1,ys=v=>pt+(H-pt-pb)*(1-v/mx),cw=(W-pl-8)/L.length,bw=Math.min(16,cw*0.36),ps=passo(mx);
   let s=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Maior mês previsto e realizado por membro, ${per}">`;
   for(let v=0;v<=mx;v+=ps)s+=ax(v,pl,W-4,ys);
@@ -3301,7 +3344,7 @@ function ecguTexto(tar){
 const ecguTudo=tar=>ECGU_FLUXO.every(n=>/conclu/i.test((tar||{})[n]||''));
 const raeCfg=()=>DADOS.raeCfg||{};
 const RAE_MARCOS_PADRAO=()=>DOCS.map(d=>d.k);  /* todas as etapas (decisão do usuário 06/11) */
-const raeMarcos=()=>{if(LISTA==='as')return RAE_MARCOS_PADRAO();/* Assessoramento: todas as tarefas */const m=raeCfg().marcos;return Array.isArray(m)&&m.length?m.filter(k=>IDX[k]!=null):RAE_MARCOS_PADRAO()};
+const raeMarcos=()=>{if(LISTA!=='av')return RAE_MARCOS_PADRAO();/* Assessoramento: todas as tarefas */const m=raeCfg().marcos;return Array.isArray(m)&&m.length?m.filter(k=>IDX[k]!=null):RAE_MARCOS_PADRAO()};
 const raeMonit=()=>{const m=raeCfg().monit;return Array.isArray(m)?m:['Monitoramento']};
 const raeCfgSet=o=>{DADOS.raeCfg=Object.assign({},raeCfg(),o,{em:new Date().toISOString()})};
 const RAE_FASE={'Fase Preparatória':'Fase Preparatória','Planejamento':'Planejamento','Execução':'Execução','Comunicação dos resultados':'Comunicação','Monitoramento':'Monitoramento','Encerramento':'Encerramento','Concluída':'Concluída','Aguardando início':'Planejamento de Auditoria','Início atrasado':'Planejamento de Auditoria'};
@@ -3328,7 +3371,7 @@ const RAE_DOCSL=()=>DOCS.map(d=>({k:d.k,nome:d.nome,fase:d.fase,base:d.base||''}
 /* v9.0: consultoria sem tarefas: atraso = dias depois do término previsto sem chegar a 100%; total = início → término previsto */
 function raeRiscoCons(a){const fim=a.cFim||'',ini=a.cIni||'',tot=ini&&fim?Math.max(0,dias(fim,ini)):0,at=pctCons(a)>=100||!fim?0:Math.max(0,dias(raeHoje(),fim)),pct=tot>0?at/tot:at>0?1:0;
  return{r:{},at,tot,pct,nivel:at<=0?'ZERO':pct<=.10?'BAIXO':pct<=.30?'MÉDIO':'ALTO'}}
-const raeDataIni=a=>ehSimples(a)?(a.cIni||''):kindOf(a)==='as'?(doc(a,'exec_ini').exec||doc(a,'exec_ini').plan||''):(doc(a,'ini_campo').exec||doc(a,'ini_campo').plan||'');
+const raeDataIni=a=>ehSimples(a)?(a.cIni||''):kindOf(a)!=='av'?(doc(a,'exec_ini').exec||doc(a,'exec_ini').plan||''):(doc(a,'ini_campo').exec||doc(a,'ini_campo').plan||'');
 function raeRisco(a){
  if(ehSimples(a))return raeRiscoCons(a);usaLista(kindOf(a));
  const r=AV_resumo(a,RAE_DOCSL(),raeHoje()),ini=doc(a,D0).plan,tot=ini&&r.fimPlan?dias(r.fimPlan,ini):0,at=situacao(a)==='Concluída'?0:Math.max(0,r.atrasoFim||0),pct=tot>0?at/tot:0;  /* concluída: risco zero */
@@ -3378,7 +3421,7 @@ function raeItens(a,D){
  return L;
 }
 function raeFicha(a,D){
- const sit=situacao(a),i=pendente(a),cs=ehSimples(a),as=kindOf(a)==='as';
+ const sit=situacao(a),i=pendente(a),cs=ehSimples(a),as=kindOf(a)==='as'||kindOf(a)==='tr';
  if(!cs)usaLista(kindOf(a));
  const campo=cs||as?!!raeDataIni(a):['Execução','Comunicação dos resultados','Monitoramento','Encerramento','Concluída'].includes(sit)||!!doc(a,'def_campo').exec||!!doc(a,'ini_campo').exec;
  const ic=doc(a,'ini_campo'),rk=raeRisco(a);if(!cs)usaLista(kindOf(a));
