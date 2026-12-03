@@ -533,6 +533,7 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 .ds-eq-lg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 6px}.ds-eqv{padding:4px 10px;font-size:12.5px}
 
 .eq-imp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mu)}.eq-imp label{display:flex;align-items:center;gap:6px}.eq-imp input{width:auto}
+.ta-b{margin:2px 0 0}.vt-b{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.ab-al{margin-left:6px;font-weight:700}.ab-al.am{color:#b26a00}.ab-al.vm{color:#B3261E}.ben-pend{margin:0 0 12px;font-size:13.5px;line-height:1.7}.ben-pend button{border:0;background:none;padding:0 2px;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.ben-pend .am{color:#b26a00}.ben-pend .vm{color:#B3261E}.ri-tab td{vertical-align:top}.ri-tab input.in{width:100%;min-width:260px}.ri-tab td.ri-tx{max-width:360px;font-size:12px}#recImp label.ck{display:flex;align-items:center;gap:8px;flex-direction:row}
 #eqPrint{display:none}
 @media print{
  html.pr-eq body>*:not(#eqPrint){display:none!important}
@@ -593,7 +594,7 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 
 <nav class="pg-tabs" aria-label="Páginas">
  <button type="button" data-page="auditorias" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>Datas e Prazos</button>
- <button type="button" data-page="achados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5M8 10.5h5M10.5 8v5"/></svg>Catalogação de Achados</button>
+ <button type="button" data-page="achados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v19"/><path d="M16.5 6.5c-.6-1.5-2.3-2.4-4.5-2.4-2.7 0-4.5 1.4-4.5 3.4 0 4.6 9.2 2.6 9.2 7.4 0 2-1.9 3.5-4.7 3.5-2.4 0-4.2-1-4.8-2.7"/></svg>Achados e Benefícios<span class="nav-al" id="abNavAl" hidden title="Há auditoria com Relatório Final enviado sem recomendações cadastradas (veja a sub-aba Benefícios)" aria-label="recomendações a cadastrar">⚠</span></button>
  <button type="button" data-page="analise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Análise Preliminar</button>
  <button type="button" data-page="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Equipe<span class="nav-al" id="eqNavAl" hidden title="Há pedido de horas realizadas com prazo de resposta vencido (veja a Escala)" aria-label="pendência vencida">⚠</span></button>
  <button type="button" data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painéis de Gestão</button>
@@ -605,9 +606,11 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
  <div class="aud-cab"><div class="aud-cab-t">
  <h1>Auditorias</h1>
  <p class="lead">Clique em uma auditoria para ver todas as tarefas e datas.</p>
+ <p class="ta-b"><button type="button" class="btn" id="tarAtr" title="Relatório em PDF com as tarefas atrasadas de cada auditoria e as que ficaram sem data realizada com tarefa posterior já realizada">Tarefas atrasadas</button></p>
  </div>
  <div class="nc-q"><div class="nc-anos" id="audNcAno" role="group" aria-label="Filtrar os nomes por ano"></div><div class="nc" id="audNc" role="group" aria-label="Auditorias pelo nome curto"></div></div>
  </div>
+ <div class="vt-b" id="audVert" role="group" aria-label="Filtrar por vertente"></div>
  <div class="bar">
   <label class="q">Buscar<input id="fQ" class="in" type="search" placeholder="Digite qualquer texto: objeto, coordenador, auxiliar, NUP, nº de documento…"></label>
   <button type="button" class="btn pri" id="novo">Nova auditoria</button>
@@ -626,8 +629,10 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
  <div id="eqCorpo"></div>
 </main>
 <main id="pgAch" data-pg="achados" hidden>
- <h1>Catalogação Unificada de Achados</h1>
- <p class="lead">Achados de cada auditoria, com o acompanhamento das recomendações e as comunicações com a 2ª linha.</p>
+ <h1>Achados e Benefícios</h1>
+ <p class="lead">Achados de cada auditoria e o acompanhamento dos benefícios das recomendações, com as comunicações com a 2ª linha.</p>
+ <div class="eq-tabs" id="abTabs" role="tablist"><button type="button" role="tab" data-abt="ach" aria-selected="true">Achados</button><button type="button" role="tab" data-abt="ben" aria-selected="false">Benefícios<span class="ab-al" id="abSubAl" hidden aria-label="recomendações a cadastrar">⚠</span></button></div>
+ <div id="abA">
  <div class="bar">
   <label>Auditoria<select id="aAud" class="in"><option value="">Todas</option></select></label>
   <label>Assunto<select id="aAss" class="in"><option value="">Todos</option></select></label>
@@ -640,13 +645,27 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
   <div class="chips" id="aChips"></div>
   <p class="cnt" id="aCnt"></p>
   <div class="card lst" id="aLista"><table class="tl" id="aTbl"><thead><tr><th class="cv"></th><th data-ao="aud">Auditoria</th><th data-ao="n" class="n">Achados</th><th>Situações</th><th data-ao="passo">Próxima ação (menor prazo)</th><th data-ao="prazo">Prazo</th><th data-ao="status">Status</th><th class="lkc">e-CGU</th></tr></thead><tbody id="aTb"></tbody></table></div>
-  <p class="nota">Status pela situação, com as datas de Datas e Prazos (realizada; prevista enquanto não houver): Relatório Preliminar → Avaliar o Relatório Final 7 dias após o Envio do Relatório Final · Finalizado Preliminar → Ofício à auditada 90 dias após o Envio do Relatório Preliminar · Monitoramento → Ofício à auditada 90 dias após o Término do monitoramento · Recomendação implementada, parcialmente ou não implementada → Ofício à auditada 90 dias após o Término do monitoramento · depois: Ofício resposta da auditada (30 dias) → Ofício de envio à Comissão (3 dias) → Ofício de validação do benefício (30 dias) → resultado (validado ou não validado) = Concluído. Esses são os prazos padrão; dá para mudar em Configurações › Catalogação de Achados.</p>
+  <p class="nota">Status pela situação, com as datas de Datas e Prazos (realizada; prevista enquanto não houver): Relatório Preliminar → Avaliar o Relatório Final 7 dias após o Envio do Relatório Final · Finalizado Preliminar → Ofício à auditada 90 dias após o Envio do Relatório Preliminar ou 15 dias após o Envio do Relatório Final, o que for mais tarde · Monitoramento → Ofício à auditada 90 dias após o Término do monitoramento · Recomendação implementada, parcialmente ou não implementada → Ofício à auditada 90 dias após o Término do monitoramento · depois: Ofício resposta da auditada (30 dias) → Ofício de envio à Comissão (3 dias) → Ofício de validação do benefício (30 dias) → resultado (validado ou não validado) = Concluído. Esses são os prazos padrão; dá para mudar em Configurações › Catalogação de Achados.</p>
  </div>
  <div data-v="rec" hidden>
   <p class="cnt" id="rCnt"></p>
   <div class="card lst"><table class="tl hm" id="rTbl"></table></div>
   <p class="nota">Cada célula mostra quantos achados do assunto foram registrados na auditoria; quanto mais escura, maior a quantidade. Em destaque, os assuntos presentes em pelo menos metade das auditorias com achados.</p>
  </div>
+ </div>
+ </div>
+ <div id="abB" hidden>
+ <div class="bar">
+  <label>Auditoria<select id="bAud" class="in"><option value="">Todas</option></select></label>
+  <label class="q">Buscar<input id="bQ" class="in" type="search" placeholder="Título, destinatário, observações…"></label>
+  <button type="button" class="btn" id="bImp" title="Ler o tópico 4 (Recomendações) do relatório em PDF e cadastrar as recomendações">Importar relatório (PDF)</button>
+  <button type="button" class="btn pri" id="bNovo">+ Nova recomendação</button>
+ </div>
+ <div class="ben-pend" id="bPend" hidden></div>
+ <div class="chips" id="bChips"></div>
+ <p class="cnt" id="bCnt"></p>
+ <div class="card lst"><table class="tl" id="bTbl"><thead><tr><th class="cv"></th><th data-bo="aud">Auditoria</th><th data-bo="n" class="n">Recomendações</th><th>Situações</th><th data-bo="passo">Próxima ação (menor prazo)</th><th data-bo="prazo">Prazo</th><th data-bo="status">Status</th><th class="lkc">e-CGU</th></tr></thead><tbody id="bTb"></tbody></table></div>
+ <p class="nota" id="bNota"></p>
  </div>
 </main>
 
@@ -756,6 +775,58 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
  </form>
 </dialog>
 
+<dialog id="rec" class="dlg2" aria-labelledby="recT">
+ <form id="recF" method="dialog" autocomplete="off" novalidate>
+  <div class="ed-h"><h2 id="recT">Nova recomendação</h2><button type="button" class="ed-x" data-fecha aria-label="Fechar">×</button></div>
+  <div class="ed-c">
+   <fieldset><legend>Identificação</legend><div class="gr">
+    <label class="s3">Auditoria *<select class="in" data-r="aud" required></select></label>
+    <label>Nº *<input class="in" data-r="n" required placeholder="Ex.: 1 ou 1.a"></label>
+    <label class="s4">Título *<input class="in" data-r="titulo" required></label>
+    <label class="s4">Destinatário<input class="in" data-r="dest" placeholder="Ex.: EMAER"></label>
+    <label class="s4">Link da recomendação<span class="lkf"><input class="in" type="url" inputmode="url" data-r="link" placeholder="https://… (ex.: recomendação no e-CGU)"><a class="lk" data-tl="r" target="_blank" rel="noopener noreferrer" title="Testar o link" aria-label="Testar o link" hidden></a></span></label>
+   </div></fieldset>
+   <fieldset><legend>Acompanhamento</legend><div class="gr">
+    <label class="s2">Situação<select class="in" data-r="situacao"></select></label>
+    <p class="s2 calc" id="recCalc"></p>
+   </div></fieldset>
+   <fieldset><legend>Validação de benefícios</legend><div class="gr">
+    <label>Data do ofício à auditada<input class="in" data-r="ofVal" type="date"></label>
+    <label class="s3">Link do ofício à auditada<span class="lkf"><input class="in" type="url" inputmode="url" data-r="ofValLink" placeholder="https://…"><a class="lk" data-tl="r" target="_blank" rel="noopener noreferrer" title="Testar o link" aria-label="Testar o link" hidden></a></span></label>
+    <label>Data do ofício resposta da auditada<input class="in" data-r="ofResp" type="date"></label>
+    <label class="s3">Link do ofício resposta da auditada<span class="lkf"><input class="in" type="url" inputmode="url" data-r="ofRespLink" placeholder="https://…"><a class="lk" data-tl="r" target="_blank" rel="noopener noreferrer" title="Testar o link" aria-label="Testar o link" hidden></a></span></label>
+    <label>Data do ofício de envio à Comissão<input class="in" data-r="ofCom" type="date"></label>
+    <label class="s3">Link do ofício de envio à Comissão<span class="lkf"><input class="in" type="url" inputmode="url" data-r="ofComLink" placeholder="https://…"><a class="lk" data-tl="r" target="_blank" rel="noopener noreferrer" title="Testar o link" aria-label="Testar o link" hidden></a></span></label>
+    <label>Data do ofício de validação do benefício<input class="in" data-r="ofBen" type="date"></label>
+    <label class="s3">Link do ofício de validação do benefício<span class="lkf"><input class="in" type="url" inputmode="url" data-r="ofBenLink" placeholder="https://…"><a class="lk" data-tl="r" target="_blank" rel="noopener noreferrer" title="Testar o link" aria-label="Testar o link" hidden></a></span></label>
+    <label class="s2">Resultado<select class="in" data-r="benVal"><option value=""></option><option>Benefício validado</option><option>Benefício não validado</option></select></label>
+   </div></fieldset>
+   <fieldset><legend>Observações gerais</legend><div class="gr">
+    <label class="s4"><span class="vh">Observações gerais</span><textarea class="in" data-r="obs" rows="3"></textarea></label>
+   </div></fieldset>
+  </div>
+  <div class="ed-f"><button type="button" class="del" id="recDel">Excluir recomendação</button><button type="button" class="btn" data-fecha>Cancelar</button><button type="submit" class="btn pri">Salvar</button></div>
+ </form>
+</dialog>
+
+<dialog id="recImp" class="dlg2 dlg-larga" aria-labelledby="riT">
+ <form id="recImpF" method="dialog" autocomplete="off" novalidate>
+  <div class="ed-h"><h2 id="riT">Importar recomendações do relatório</h2><button type="button" class="ed-x" data-fecha aria-label="Fechar">×</button></div>
+  <div class="ed-c">
+   <p class="aviso">Abra o <b>relatório em PDF</b>. A página lê o tópico <b>Recomendações</b> e cadastra cada item numerado (1 –, 2 –, …), com o título e o destinatário. Quando o relatório não traz título, a página <b>propõe um</b> pela leitura do texto. Confira, ajuste os títulos e clique em Importar. Recomendação com o mesmo nº já cadastrada na auditoria vem desmarcada; se marcada, o título e o destinatário são atualizados e o acompanhamento é mantido.</p>
+   <div class="gr">
+    <label class="s2">Auditoria *<select class="in" id="riAud"></select></label>
+    <label>Situação inicial<select class="in" id="riSit"></select></label>
+    <label>Relatório (.pdf) *<input class="in" type="file" id="riArq" accept=".pdf,application/pdf"></label>
+    <label class="s4 ck"><input type="checkbox" id="riSep" checked> Separar as alíneas (a, b, c…) em recomendações próprias (nº 1.a, 1.b…)</label>
+   </div>
+   <p class="cnt" id="riInfo"></p>
+   <div id="riPrev"></div>
+  </div>
+  <div class="ed-f"><button type="button" class="btn" data-fecha>Cancelar</button><button type="submit" class="btn pri" id="riOk" disabled>Importar recomendações</button></div>
+ </form>
+</dialog>
+
 <dialog id="mat" class="dlg2 dlg-larga" aria-labelledby="matT">
  <form id="matF" method="dialog" autocomplete="off" novalidate>
   <div class="ed-h"><h2 id="matT">Importar matriz de achados</h2><button type="button" class="ed-x" data-fecha aria-label="Fechar">×</button></div>
@@ -837,7 +908,7 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 <dialog id="ct" aria-labelledby="ctT">
  <form id="ctF" method="dialog" novalidate autocomplete="off">
   <div class="ed-h"><h2 id="ctT">Configurações</h2><span class="sub cfg-so">Só o e-mail principal vê e altera estas configurações.</span><button type="button" class="ed-x" id="ctX" aria-label="Fechar">×</button></div>
-  <div class="cfg-tabs" role="tablist" id="cfgG"><button type="button" role="tab" data-grp="ge" aria-selected="true">Geral</button><button type="button" role="tab" data-grp="dp" aria-selected="false">Datas e Prazos</button><button type="button" role="tab" data-grp="ca" aria-selected="false">Catalogação de Achados</button><button type="button" role="tab" data-grp="ra" aria-selected="false">RAE</button></div>
+  <div class="cfg-tabs" role="tablist" id="cfgG"><button type="button" role="tab" data-grp="ge" aria-selected="true">Geral</button><button type="button" role="tab" data-grp="dp" aria-selected="false">Datas e Prazos</button><button type="button" role="tab" data-grp="ca" aria-selected="false">Achados e Benefícios</button><button type="button" role="tab" data-grp="ra" aria-selected="false">RAE</button></div>
   <div class="cfg-sub" id="cfgS"><button type="button" data-tab="ac" id="acTabB">Usuários</button><button type="button" data-tab="av">Avisos e contatos</button><button type="button" data-tab="pz">Prazos padrão – Avaliação</button><button type="button" data-tab="pa">Prazos padrão – Assessoramento</button><button type="button" data-tab="pt">Prazos padrão – Treinamento</button><button type="button" data-tab="hh" hidden>HH padrão</button></div>
   <div class="ed-c">
    <div data-pane="pz" hidden>
@@ -868,6 +939,8 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
     <div class="gr la-g"><label>Assuntos<textarea class="in" id="laAss" rows="16"></textarea></label><label>Situações<textarea class="in" id="laSit" rows="16"></textarea></label><label>Sistemas<textarea class="in" id="laSis" rows="16"></textarea></label></div>
     <h3 class="pt-h">Prazos entre as ações</h3><p class="dica">Dias corridos usados para calcular o prazo do próximo passo de cada achado. Mudar aqui recalcula o status de todos os achados.</p>
     <table class="dtab la-pz"><thead><tr><th>Próximo passo</th><th class="n">Dias</th><th>Contados a partir de</th></tr></thead><tbody id="laPz"></tbody></table>
+    <h3 class="pt-h">Prazos entre as ações — Benefícios (recomendações)</h3><p class="dica">Dias corridos usados para calcular o prazo do próximo passo de cada recomendação na aba Benefícios.</p>
+    <table class="dtab la-pz"><thead><tr><th>Próximo passo</th><th class="n">Dias</th><th>Contados a partir de</th></tr></thead><tbody id="laPzB"></tbody></table>
     <p><button type="button" class="btn" id="laPzPadrao">Restaurar prazos padrão</button></p>
    </div>
    <div data-pane="rae" hidden>
@@ -966,7 +1039,7 @@ const XL= {
 
 
 /* ===== Identidade do app ===== */
-const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 1.13.0 - 02/12/2026'};
+const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 1.14.0 - 03/12/2026'};
 document.title=APP.nome;document.getElementById('appNome').textContent=APP.nome;document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Regras dos avisos por e-mail (o mesmo código roda na página e no Google Apps Script) =====
@@ -1421,7 +1494,7 @@ function mesclar(L,R,B){
  const trL=L.treina||{},trR=R.treina||{},trp=String(trL.prazosPadraoEm||'')>=String(trR.prazosPadraoEm||'')?trL:trR,
   trt=String((trL.tarefasCfg||{}).em||'')>=String((trR.tarefasCfg||{}).em||'')?trL.tarefasCfg:trR.tarefasCfg;
  const treina={prazosPadrao:trp.prazosPadrao||{},prazosPadraoEm:trp.prazosPadraoEm||'',basesPadrao:trp.basesPadrao||{},tarefasCfg:trt};
- return Object.assign({},R,L,{pedidosHoras:Object.assign({},R.pedidosHoras||{},L.pedidosHoras||{}),/* v1.12.0: gravado pelo script do e-mail */auditorias:aud,excluidas:exc,prazosPadrao:pp.prazosPadrao||{},prazosPadraoEm:pp.prazosPadraoEm||'',basesPadrao:pp.basesPadrao||{},contatos:ct,avisos:av,hhPadrao:hp.hhPadrao||{},hhPadraoEm:hp.hhPadraoEm||'',achados:junta(L.achados,R.achados,B&&B.achados),oficios:junta(L.oficios,R.oficios,B&&B.oficios),listasAch:la,raeCfg:rc,tarefasCfg:tc,assess,treina,equipe:(()=>{const El=L.equipe||{},Er=R.equipe||{},m={};(Er.auditores||[]).concat(El.auditores||[]).forEach(x=>{const o=m[x.id];if(!o||String(x.alterado||'')>=String(o.alterado||''))m[x.id]=x});const cl=El.cfg||{},cr=Er.cfg||{};return{auditores:Object.values(m),cfg:String(cl.em||'')>=String(cr.em||'')?cl:cr}})(),paints:(()=>{const o=Object.assign({},R.paints||{});for(const[k,v] of Object.entries(L.paints||{}))if(!o[k]||String((v||{}).em||'')>=String((o[k]||{}).em||''))o[k]=v;return o})()});
+ return Object.assign({},R,L,{pedidosHoras:Object.assign({},R.pedidosHoras||{},L.pedidosHoras||{}),/* v1.12.0: gravado pelo script do e-mail */auditorias:aud,excluidas:exc,prazosPadrao:pp.prazosPadrao||{},prazosPadraoEm:pp.prazosPadraoEm||'',basesPadrao:pp.basesPadrao||{},contatos:ct,avisos:av,hhPadrao:hp.hhPadrao||{},hhPadraoEm:hp.hhPadraoEm||'',achados:junta(L.achados,R.achados,B&&B.achados),recomendacoes:junta(L.recomendacoes,R.recomendacoes,B&&B.recomendacoes),/* v1.14.0 */cfgBen:String((L.cfgBen||{}).em||'')>=String((R.cfgBen||{}).em||'')?L.cfgBen:R.cfgBen,oficios:junta(L.oficios,R.oficios,B&&B.oficios),listasAch:la,raeCfg:rc,tarefasCfg:tc,assess,treina,equipe:(()=>{const El=L.equipe||{},Er=R.equipe||{},m={};(Er.auditores||[]).concat(El.auditores||[]).forEach(x=>{const o=m[x.id];if(!o||String(x.alterado||'')>=String(o.alterado||''))m[x.id]=x});const cl=El.cfg||{},cr=Er.cfg||{};return{auditores:Object.values(m),cfg:String(cl.em||'')>=String(cr.em||'')?cl:cr}})(),paints:(()=>{const o=Object.assign({},R.paints||{});for(const[k,v] of Object.entries(L.paints||{}))if(!o[k]||String((v||{}).em||'')>=String((o[k]||{}).em||''))o[k]=v;return o})()});
 }
 const $=id=>document.getElementById(id);
 /* Rodapé: data e hora da última gravação da base (por qualquer usuário) */
@@ -1563,7 +1636,7 @@ function atraso(x){
  return{t:'—',c:'sub'};
 }
 /* ===== Filtros (ficam guardados enquanto a aba estiver aberta) ===== */
-const FILTRO=(()=>{try{return Object.assign({ano:'',sit:'',q:'',aud:''},JSON.parse(sessionStorage.getItem('aud_filtro')||'{}'))}catch(e){return{ano:'',sit:'',q:''}}})();
+const FILTRO=(()=>{try{return Object.assign({ano:'',sit:'',q:'',aud:'',vert:''},JSON.parse(sessionStorage.getItem('aud_filtro')||'{}'))}catch(e){return{ano:'',sit:'',q:''}}})();
 const guardaFiltro=()=>{try{sessionStorage.setItem('aud_filtro',JSON.stringify(FILTRO))}catch(e){}};
 $('fQ').value=FILTRO.q;
 /* 14/11: o ano agora é escolhido só no quadro dos nomes curtos (campo Ano da barra retirado) */
@@ -1571,7 +1644,8 @@ $('fQ').value=FILTRO.q;
 /* 14/11 (comentário do usuário): faixa com os nomes curtos; clicar mostra só aquela auditoria, já aberta; clicar de novo volta a todas */
 $('audNc').onclick=e=>{const c=e.target.closest('[data-nc]');if(!c)return;const id=c.dataset.nc;FILTRO.aud=FILTRO.aud===id?'':id;if(FILTRO.aud){const a=DADOS.auditorias.find(x=>String(x.id)===id);if(a)ABERTAS.add(a.id)}guardaFiltro();render();if(FILTRO.aud)$('lista').scrollIntoView({block:'nearest'})};
 /* 14/11: Limpar filtros (ano, etapa, busca e auditoria escolhida no quadro) */
-$('limpaF').onclick=()=>{FILTRO.ano='';FILTRO.sit='';FILTRO.q='';FILTRO.aud='';$('fQ').value='';guardaFiltro();render()};
+$('audVert').onclick=e=>{const c=e.target.closest('[data-vt]');if(!c)return;FILTRO.vert=FILTRO.vert===c.dataset.vt?'':c.dataset.vt;FILTRO.aud='';FILTRO.sit='';guardaFiltro();render()};  /* v1.14.0: botões das vertentes */
+$('limpaF').onclick=()=>{FILTRO.ano='';FILTRO.sit='';FILTRO.q='';FILTRO.aud='';FILTRO.vert='';$('fQ').value='';guardaFiltro();render()};
 $('audNcAno').onclick=e=>{const c=e.target.closest('[data-ncano]');if(!c)return;FILTRO.ano=c.dataset.ncano;FILTRO.sit='';FILTRO.aud='';guardaFiltro();render()};  /* trocar o ano limpa etapa e auditoria escolhida (para não ficar lista vazia por um filtro escondido) */
 $('chips').onclick=e=>{const c=e.target.closest('[data-sit]');if(!c)return;FILTRO.sit=FILTRO.sit===c.dataset.sit?'':c.dataset.sit;guardaFiltro();render()};
 /* ordenação por coluna: clicar no título ordena; clicar de novo inverte */
@@ -1683,16 +1757,18 @@ function render(){
  const anos=[...new Set(A.map(a=>String(a.ano||'')).filter(Boolean))].sort((a,b)=>b-a);
  if(FILTRO.ano&&!anos.includes(FILTRO.ano))anos.unshift(FILTRO.ano);
  const q=norm(FILTRO.q).trim().split(/\s+/).filter(Boolean);
- const porAno=A.filter(a=>!FILTRO.ano||String(a.ano)===FILTRO.ano).filter(a=>{if(!q.length)return true;const t=textoBusca(a);return q.every(w=>t.includes(w))});
+ const VTS=['Avaliação','Consultoria','Apuração'].filter(v=>A.some(a=>vertDe(a)===v&&(!FILTRO.ano||String(a.ano)===FILTRO.ano)));if(FILTRO.vert&&!VTS.includes(FILTRO.vert))FILTRO.vert='';
+ $('audVert').innerHTML=VTS.map(v=>{const n=A.filter(a=>vertDe(a)===v&&(!FILTRO.ano||String(a.ano)===FILTRO.ano)).length;return`<button type="button" class="chip${FILTRO.vert===v?' on':''}" data-vt="${esc(v)}" aria-pressed="${FILTRO.vert===v}">${esc(v)} <b>${n}</b></button>`}).join('');
+ const porAno=A.filter(a=>!FILTRO.ano||String(a.ano)===FILTRO.ano).filter(a=>!FILTRO.vert||vertDe(a)===FILTRO.vert).filter(a=>{if(!q.length)return true;const t=textoBusca(a);return q.every(w=>t.includes(w))});
  if(FILTRO.aud&&!A.some(a=>String(a.id)===FILTRO.aud))FILTRO.aud='';
  const so=FILTRO.aud?A.find(a=>String(a.id)===FILTRO.aud):null;
  const L=so?[{a:so,p:resumo(so)}]:ordenar(porAno.filter(a=>!FILTRO.sit||situacao(a)===FILTRO.sit).map(a=>({a,p:resumo(a)})));
- const ncL=A.filter(a=>!FILTRO.ano||String(a.ano)===FILTRO.ano).map(a=>({id:String(a.id),n:curto(a)||a.titulo||'—',t:a.titulo||''})).sort((x,y)=>x.n.localeCompare(y.n,'pt-BR'));
+ const ncL=A.filter(a=>!FILTRO.ano||String(a.ano)===FILTRO.ano).filter(a=>!FILTRO.vert||vertDe(a)===FILTRO.vert).map(a=>({id:String(a.id),n:curto(a)||a.titulo||'—',t:a.titulo||''})).sort((x,y)=>x.n.localeCompare(y.n,'pt-BR'));
  $('audNcAno').innerHTML=[''].concat(anos).map(y=>`<button type="button" class="nc-a${FILTRO.ano===y?' on':''}" data-ncano="${esc(y)}" aria-pressed="${FILTRO.ano===y}">${y?esc(y):'Todos'}</button>`).join('');
  $('audNc').innerHTML=ncL.map(x=>`<button type="button" class="nc-b${FILTRO.aud===x.id?' on':''}" data-nc="${x.id}" aria-pressed="${FILTRO.aud===x.id}" title="${esc(x.t)}${FILTRO.aud===x.id?' — clique para ver todas':''}">${esc(x.n)}</button>`).join('');
  $('chips').innerHTML=SITUACOES.map(s=>[s,porAno.filter(a=>situacao(a)===s).length]).filter(x=>x[1]||x[0]===FILTRO.sit).map(([s,n])=>`<button type="button" class="chip${FILTRO.sit===s?' on':''}" data-sit="${esc(s)}" aria-pressed="${FILTRO.sit===s}" title="${FILTRO.sit===s?'Clique para mostrar todas':'Clique para filtrar'}">${esc(s)} <b>${n}</b></button>`).join('')+(FILTRO.sit?'<button type="button" class="chip limpa" data-sit="'+esc(FILTRO.sit)+'">× Mostrar todas</button>':'');
  document.querySelectorAll('#tbl th[data-ord]').forEach(th=>{const on=ORD.c===th.dataset.ord;th.classList.toggle('on',on);th.setAttribute('aria-sort',on?(ORD.d>0?'ascending':'descending'):'none');th.dataset.seta=on?(ORD.d>0?'▲':'▼'):'↕'});
- const filtrando=FILTRO.ano||FILTRO.sit||q.length;$('limpaF').disabled=!(filtrando||FILTRO.aud);
+ const filtrando=FILTRO.ano||FILTRO.sit||FILTRO.vert||q.length;$('limpaF').disabled=!(filtrando||FILTRO.aud);
  $('cnt').textContent=so?'Mostrando só '+(curto(so)||so.titulo)+'. Clique de novo no nome para ver todas.':L.length+(L.length===1?' auditoria':' auditorias')+(filtrando?' no filtro (de '+A.length+' no total)':'');
   $('tb').innerHTML=L.map(({a,p})=>{const ab=ABERTAS.has(a.id),sit=situacao(a);
   return`<tr class="lin${ab?' aberta':''}" data-id="${a.id}" tabindex="0" aria-expanded="${ab}">
@@ -2130,7 +2206,7 @@ $('ctF').onsubmit=e=>{e.preventDefault();guardaCT();
  for(const i of $('hpTb').querySelectorAll('[data-hp]')){const v=parseFloat(String(i.value).replace(',','.'));if(i.value===''||!(v>=0)){erro(i,'hh','Informe as horas (0 ou mais).');return}hp[i.dataset.hp]=v}
  for(const i of $('ctTb').querySelectorAll('[data-nome]')){const v=i.value.trim();if(v&&!emailOk(v)){cfgTab('av');i.focus();i.setCustomValidity('E-mail inválido.');i.reportValidity();i.setCustomValidity('');return}}
  const nl=typeof listasLidas==='function'?listasLidas():null;if(nl&&!nl.assuntos.length){erro($('laAss'),'la','Informe pelo menos um assunto.');return}
- if(nl)listasGrava(nl);if(typeof raeCfgGrava==='function')raeCfgGrava();
+ if(nl)listasGrava(nl);if(window.__benOk)pzBenGrava();if(typeof raeCfgGrava==='function')raeCfgGrava();
  DADOS.contatos=CT;const ant=(DADOS.avisos||{}).docs;if(!ant||ant.join()!==AVD.join())DADOS.avisos={docs:AVD.slice(),em:new Date().toISOString()};
  /* v8.5/v9.0: para cada lista aberta (Avaliação, Assessoramento): lista de tarefas e tarefa-base. As datas previstas já existentes NÃO mudam:
     o prazo da auditoria é ajustado (aparece como alterado, com ↺ para usar o padrão); tarefa nova entra com o prazo padrão. */
@@ -2162,7 +2238,7 @@ const curto=a=>{if(!a)return'(auditoria excluída)';if(a.sigla&&String(a.sigla).
  const m2=t.match(/[\s–-]([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+|[A-Z]{3,}[A-Z0-9]*)\s*$/);if(m2)return m2[1];return t.length>34?t.slice(0,32).trim()+'…':t};
 /* ===== Status do achado (pedido do usuário 06/11), análogo ao de Datas e Prazos =====
    Relatório Preliminar  → Avaliar o Relatório Final: 7 dias após o Envio do Relatório Final (realizada, senão prevista) — correção do usuário 06/11
-   Finalizado Preliminar → Ofício de validação de benefícios: 90 dias após o Envio do Relatório Preliminar (realizada, senão prevista)
+   Finalizado Preliminar → Ofício de validação de benefícios: o mais tarde entre 90 dias após o Envio do RP e 15 dias após o Envio do RF (realizada, senão prevista) — v1.14.0
    Monitoramento         → Ofício de validação de benefícios: 90 dias após o Término do monitoramento (realizada, senão prevista)
    Ofício de validação enviado → 30 dias para avaliar a resposta
    Recomendação implementada / parcialmente / não implementada → Ofício de validação de benefícios (90 dias após o Término do monitoramento),
@@ -2173,8 +2249,8 @@ const sitTipo=s=>{const n=norm(s||'');return/implementad/.test(n)?'fim':/monitor
 const sitPadrao=()=>listas().situacoes.find(s=>sitTipo(s)==='rp')||'Relatório Preliminar';
 const dAud=(a,k)=>{const d=a&&a.docs&&a.docs[k]||{};return d.exec||d.plan||''};
 /* 30/11 (v1.11.0): prazos entre as ações da catalogação, configuráveis em Configurações › Catalogação de Achados (DADOS.listasAch.prazos) */
-const PZ_ACH0={rf:7,rp:90,mon:90,ofVal:30,ofResp:3,ofCom:30};
-const PZ_ACH_TX=[['rf','Avaliar o Relatório Final','dias após o Envio do Relatório Final (situação Relatório Preliminar)'],['rp','Ofício à auditada','dias após o Envio do Relatório Preliminar (situação Finalizado Preliminar)'],['mon','Ofício à auditada','dias após o Término do monitoramento (Monitoramento e Recomendação implementada / parcialmente / não implementada)'],['ofVal','Ofício resposta da auditada','dias após o Ofício à auditada'],['ofResp','Ofício de envio à Comissão','dias após o Ofício resposta da auditada'],['ofCom','Ofício de validação do benefício','dias após o Ofício de envio à Comissão']];
+const PZ_ACH0={rf:7,rp:90,rpRf:15,mon:90,ofVal:30,ofResp:3,ofCom:30};
+const PZ_ACH_TX=[['rf','Avaliar o Relatório Final','dias após o Envio do Relatório Final (situação Relatório Preliminar)'],['rp','Ofício à auditada','dias após o Envio do Relatório Preliminar (situação Finalizado Preliminar)'],['rpRf','Ofício à auditada','dias após o Envio do Relatório Final (situação Finalizado Preliminar) — vale a data mais tardia entre esta e a da linha anterior'],['mon','Ofício à auditada','dias após o Término do monitoramento (Monitoramento e Recomendação implementada / parcialmente / não implementada)'],['ofVal','Ofício resposta da auditada','dias após o Ofício à auditada'],['ofResp','Ofício de envio à Comissão','dias após o Ofício resposta da auditada'],['ofCom','Ofício de validação do benefício','dias após o Ofício de envio à Comissão']];
 const pzAch=k=>{const v=(((DADOS.listasAch||{}).prazos)||{})[k];return v==null||v===''||isNaN(+v)?PZ_ACH0[k]:+v};
 function statusAch(x){
  const a=audDe(x.aud),t=sitTipo(x.situacao);
@@ -2190,7 +2266,7 @@ function statusAch(x){
   /* v8.1 (correção do usuário 10/11): fica "Em monitoramento" até a data REALIZADA do Término do monitoramento em Datas e Prazos */
   const pm=a&&a.docs&&a.docs.mon_fim&&a.docs.mon_fim.plan||'';return{passo:'Aguardar o Término do monitoramento',prazo:pm,nota:'depois: Ofício à auditada em até '+pzAch('mon')+' dias'+(pm?' (término previsto para '+dt(pm)+')':''),c:'mon',txt:'Em monitoramento',ord:1e5-1}}
  else if(t==='mon'||t==='fim'){passo='Ofício à auditada';const b=dAud(a,'mon_fim');prazo=b?somaDias(b,pzAch('mon')):'';nota=pzAch('mon')+' dias após o Término do monitoramento'+(a&&a.docs&&a.docs.mon_fim&&!a.docs.mon_fim.exec?' (previsto)':'')}
- else if(t==='fprel'){passo='Ofício à auditada';const b=dAud(a,'rp_envio');prazo=b?somaDias(b,pzAch('rp')):'';nota=pzAch('rp')+' dias após o Envio do Relatório Preliminar'+(a&&a.docs&&a.docs.rp_envio&&!a.docs.rp_envio.exec?' (previsto)':'')}
+ else if(t==='fprel'){passo='Ofício à auditada';/* v1.14.0 (pedido do usuário 02/12): o MAIOR entre RP + pzAch('rp') (90) e RF + pzAch('rpRf') (15) */const D=a&&a.docs||{},b=dAud(a,'rp_envio'),c=dAud(a,'rf_envio'),p1=b?somaDias(b,pzAch('rp')):'',p2=c?somaDias(c,pzAch('rpRf')):'',usaRf=!!p2&&(!p1||p2>p1);prazo=usaRf?p2:p1;nota=usaRf?pzAch('rpRf')+' dias após o Envio do Relatório Final'+(D.rf_envio&&!D.rf_envio.exec?' (previsto)':'')+(p1?' (o maior entre este e '+pzAch('rp')+' dias após o RP)':''):pzAch('rp')+' dias após o Envio do Relatório Preliminar'+(D.rp_envio&&!D.rp_envio.exec?' (previsto)':'')+(p2?' (o maior entre este e '+pzAch('rpRf')+' dias após o RF)':'')}
  else if(t==='rp'){const d=a&&a.docs&&a.docs.rf_envio||{},b=d.exec||d.plan||'';passo='Avaliar o Relatório Final';prazo=b?somaDias(b,pzAch('rf')):'';nota=pzAch('rf')+' dias após o Envio do Relatório Final'+(b&&!d.exec?' (previsto)':'')}
  else return{passo:'',prazo:'',c:'sub',txt:'—',ord:1e6+1};
  /* Envio do RF ainda não feito e já atrasado: o status mostra isso, para não parecer que a avaliação é que está pendente (pedido do usuário 06/11) */
@@ -2216,7 +2292,7 @@ function filtraAch(semSit){
 }
 const pillSit=s=>s?`<span class="pill" style="--pc:${COR_SIT[s]||'#5b6761'}">${esc(s)}</span>`:'<span class="sub">—</span>';
 const stHtml=S=>`<span class="${S.c}">${esc(S.txt)}</span>`;
-function renderAch(){
+function renderAch(){if(window.__benOk){abSub();if(BFIL.sub==='ben')renderBen()}
  if(SEMENTE_ACH&&!DADOS.semAch&&!(DADOS.achados||[]).length){const S=JSON.parse(JSON.stringify(SEMENTE_ACH));DADOS.achados=S.achados;if(!DADOS.listasAch)DADOS.listasAch=S.listasAch;DADOS.semAch=1}
  const A=DADOS.achados||[],L=listas();
  // filtros
@@ -2322,15 +2398,298 @@ $('achDel').onclick=()=>{const b=$('achDel');if(!b.dataset.armado){b.dataset.arm
  DADOS.excluidas=DADOS.excluidas||{};DADOS.excluidas[achEd]=new Date().toISOString();DADOS.achados=DADOS.achados.filter(x=>x.id!==achEd);$('ach').close();renderAch();Store.touch()};
 /* ----- cadastro de ofício ----- */
 function alertaAch(t,erro){$('aCnt').innerHTML=`<span class="${erro?'late':'ok'}">${esc(t)}</span>`;setTimeout(()=>renderAch(),6000)}
+/* ===================== ACHADOS E BENEFÍCIOS › BENEFÍCIOS (v1.14.0, pedido do usuário 03/12) =====================
+   DADOS.recomendacoes = [{id, aud, n ("1" ou "1.a"), titulo, tituloOrig ('relatorio'|'proposto'), texto, dest, achados,
+                           situacao, ofVal, ofValLink, ofResp, ofRespLink, ofCom, ofComLink, ofBen, ofBenLink, benVal, link, obs, criado, alterado}]
+   DADOS.cfgBen = {prazos:{rp, mon, ofVal, ofResp, ofCom}, em}
+   Situações: Implementada no Preliminar → Ofício à auditada 90 dias após o Envio do RP (realizada; prevista enquanto não houver);
+   Monitoramento, Implementada, Implementada Parcialmente → Ofício à auditada 90 dias após o Término do monitoramento (idem);
+   Não Implementada → Concluído. Depois: resposta da auditada (30) → envio à Comissão (3) → validação do benefício (30) → resultado. */
+const SIT_BEN=['Implementada no Preliminar','Monitoramento','Implementada','Implementada Parcialmente','Não Implementada'];
+const COR_BEN={'Implementada no Preliminar':'#0B3D91','Monitoramento':'#b26a00','Implementada':'#2E7D4F','Implementada Parcialmente':'#7B4DB0','Não Implementada':'#B3261E'};
+const PZ_BEN0={rp:90,mon:90,ofVal:30,ofResp:3,ofCom:30};
+const PZ_BEN_TX=[['rp','Ofício à auditada','dias após o Envio do Relatório Preliminar (situação Implementada no Preliminar)'],['mon','Ofício à auditada','dias após o Término do monitoramento (Monitoramento, Implementada e Implementada Parcialmente)'],['ofVal','Ofício resposta da auditada','dias após o Ofício à auditada'],['ofResp','Ofício de envio à Comissão','dias após o Ofício resposta da auditada'],['ofCom','Ofício de validação do benefício','dias após o Ofício de envio à Comissão']];
+const pzBen=k=>{const v=(((DADOS.cfgBen||{}).prazos)||{})[k];return v==null||v===''||isNaN(+v)?PZ_BEN0[k]:+v};
+const benTipo=s=>{const n=norm(s||'');return/nao implementad/.test(n)?'nao':/preliminar/.test(n)?'rp':/monitor|implementad/.test(n)?'mon':''};
+function statusRec(x){
+ const a=audDe(x.aud),t=benTipo(x.situacao);
+ if(x.benVal)return{passo:'Concluído',prazo:'',c:'ok',txt:'Concluído',nota:x.benVal,ord:1e6};
+ if(t==='nao')return{passo:'Concluído',prazo:'',c:'ok',txt:'Concluído',nota:'Recomendação não implementada: sem próxima ação',ord:1e6};
+ let passo='',prazo='',nota='';
+ if(x.ofBen)return{passo:'Registrar o resultado: benefício validado ou não validado',prazo:'',c:'warn',txt:'Aguardando o resultado',nota:'Ofício de validação do benefício enviado em '+dt(x.ofBen),ord:1e5-2};
+ else if(x.ofCom){passo='Ofício de validação do benefício';prazo=somaDias(x.ofCom,pzBen('ofCom'));nota=pzBen('ofCom')+' dias após o Ofício de envio à Comissão'}
+ else if(x.ofResp){passo='Ofício de envio à Comissão';prazo=somaDias(x.ofResp,pzBen('ofResp'));nota=pzBen('ofResp')+' dias após o Ofício resposta da auditada'}
+ else if(x.ofVal){passo='Aguardar o Ofício resposta da auditada';prazo=somaDias(x.ofVal,pzBen('ofVal'));nota=pzBen('ofVal')+' dias após o Ofício à auditada'}
+ else if(t==='rp'||t==='mon'){const k=t==='rp'?'rp_envio':'mon_fim',D=a&&a.docs&&a.docs[k]||{},b=dAud(a,k);passo='Ofício à auditada';prazo=b?somaDias(b,pzBen(t)):'';
+  nota=pzBen(t)+' dias após '+(t==='rp'?'o Envio do Relatório Preliminar':'o Término do monitoramento')+(b&&!D.exec?' (previsto)':'')}
+ else return{passo:'',prazo:'',c:'sub',txt:'—',ord:1e6+1};
+ if(!prazo)return{passo,prazo:'',c:'sub',txt:'sem data em Datas e Prazos',ord:1e5,nota};
+ const h=dias(hoje(),prazo);
+ return{passo,prazo,nota,ord:-h,c:h>0?'late':h===0?'warn':'sub',txt:h>0?'Atrasado há '+pl(h,'dia','dias'):h===0?'Vence hoje':'Faltam '+pl(-h,'dia','dias')};
+}
+const nCmp=(p,q)=>String(p.n||'').localeCompare(String(q.n||''),'pt-BR',{numeric:true});
+const BFIL=(()=>{try{return Object.assign({aud:'',q:'',sit:'',ord:'aud',dir:1,sub:'ach'},JSON.parse(sessionStorage.getItem('ben_filtro')||'{}'))}catch(e){return{aud:'',q:'',sit:'',ord:'aud',dir:1,sub:'ach'}}})();
+const guardaBF=()=>{try{sessionStorage.setItem('ben_filtro',JSON.stringify(BFIL))}catch(e){}};
+const BEN_AB=new Set(),BAUD_AB=new Set();
+const pillBen=s=>s?`<span class="pill" style="--pc:${COR_BEN[s]||'#5b6761'}">${esc(s)}</span>`:'<span class="sub">—</span>';
+function abSub(){const s=BFIL.sub==='ben'?'ben':'ach';document.querySelectorAll('#abTabs [data-abt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.abt===s));$('abA').hidden=s!=='ach';$('abB').hidden=s!=='ben'}
+$('abTabs').onclick=e=>{const b=e.target.closest('[data-abt]');if(!b)return;BFIL.sub=b.dataset.abt;guardaBF();abSub();if(BFIL.sub==='ben')renderBen()};
+$('bQ').value=BFIL.q;
+$('bAud').onchange=()=>{BFIL.aud=$('bAud').value;guardaBF();renderBen()};
+$('bQ').oninput=()=>{BFIL.q=$('bQ').value;guardaBF();renderBen()};
+$('bChips').onclick=e=>{const c=e.target.closest('[data-sit]');if(!c)return;BFIL.sit=BFIL.sit===c.dataset.sit?'':c.dataset.sit;guardaBF();renderBen()};
+document.querySelectorAll('#bTbl th[data-bo]').forEach(th=>th.onclick=()=>{const k=th.dataset.bo;if(BFIL.ord===k)BFIL.dir=-BFIL.dir;else{BFIL.ord=k;BFIL.dir=1}guardaBF();renderBen()});
+function renderBen(){abSub();benAlerta();
+ const R=DADOS.recomendacoes||[];
+ const auds=[...new Set(R.map(x=>x.aud))].map(audDe).filter(Boolean).sort((a,b)=>curto(a).localeCompare(curto(b),'pt-BR'));
+ $('bAud').innerHTML='<option value="">Todas</option>'+auds.map(a=>`<option value="${a.id}">${esc(curto(a))}</option>`).join('');$('bAud').value=BFIL.aud;
+ const q=norm(BFIL.q).trim().split(/\s+/).filter(Boolean),aud=BFIL.aud?+BFIL.aud:null;
+ const base=R.filter(x=>{if(aud&&x.aud!==aud)return false;if(q.length){const au=audDe(x.aud)||{},t=norm([curto(au),au.titulo,x.n,x.titulo,x.texto,x.dest,x.achados,x.situacao,x.obs].join(' | '));if(!q.every(w=>t.includes(w)))return false}return true});
+ const F=BFIL.sit?base.filter(x=>x.situacao===BFIL.sit):base,cont=s=>base.filter(x=>x.situacao===s).length;
+ const sits=[...new Set(SIT_BEN.concat(base.map(x=>x.situacao).filter(Boolean)))];
+ $('bChips').innerHTML=sits.filter(s=>cont(s)||BFIL.sit===s).map(s=>`<button type="button" class="chip${BFIL.sit===s?' on':''}" data-sit="${esc(s)}">${esc(s)} <b>${cont(s)}</b></button>`).join('')+(BFIL.sit?'<button type="button" class="chip limpa" data-sit="'+esc(BFIL.sit)+'">× Mostrar todas</button>':'');
+ const G=new Map();F.forEach(x=>{if(!G.has(x.aud))G.set(x.aud,[]);G.get(x.aud).push(x)});
+ const grupos=[...G].map(([aud,L])=>{const au=audDe(aud),SS=L.map(x=>({x,S:statusRec(x)}));
+  const ab=SS.filter(o=>o.S.passo&&o.S.passo!=='Concluído'),cp=ab.filter(o=>o.S.prazo).sort((a,b)=>a.S.prazo.localeCompare(b.S.prazo));
+  const top=cp[0]||ab[0]||SS[0],mesmo=top?SS.filter(o=>o.S.passo===top.S.passo&&o.S.prazo===top.S.prazo).length:0;
+  const sit={};L.forEach(x=>{sit[x.situacao||'—']=(sit[x.situacao||'—']||0)+1});
+  return{aud,au,L:L.slice().sort(nCmp),top:top&&top.S,mesmo,sit,todosConc:!ab.length}});
+ const val={aud:g=>curto(g.au),n:g=>g.L.length,passo:g=>g.top?g.top.passo:'',prazo:g=>g.top&&g.top.prazo||'9999',status:g=>g.top?g.top.ord:1e9};
+ const f=val[BFIL.ord]||val.aud,d=BFIL.dir;
+ grupos.sort((a,b)=>{const x=f(a),y=f(b);const c=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'pt-BR',{numeric:true});return c*d||curto(a.au).localeCompare(curto(b.au),'pt-BR')});
+ document.querySelectorAll('#bTbl th[data-bo]').forEach(th=>{const on=th.dataset.bo===BFIL.ord;th.classList.toggle('on',on);th.dataset.seta=on?(d>0?'▲':'▼'):'↕'});
+ const busca=!!BFIL.q.trim();
+ $('bTb').innerHTML=grupos.map(g=>{const ab=BAUD_AB.has(g.aud)||busca,T=g.top;
+  const sits=Object.entries(g.sit).map(([s,n])=>`<span class="pill" style="--pc:${COR_BEN[s]||'#5b6761'}" title="${esc(s)}">${esc(s)} ${n}</span>`).join(' ');
+  const linha=`<tr class="lin grp${ab?' aberta':''}" data-bgrp="${g.aud}" tabindex="0"><td class="cv">${ab?'▾':'▸'}</td><td class="au" title="${esc(g.au?g.au.titulo:'')}">${esc(curto(g.au))}</td><td class="n">${g.L.length}</td><td class="sits">${sits}</td>
+   <td class="px">${g.todosConc?'<span class="ok">Todas concluídas</span>':T&&T.passo?esc(T.passo)+(g.mesmo>1?` <span class="sub">(${g.mesmo} recomendações)</span>`:''):'<span class="sub">—</span>'}</td><td>${T&&T.prazo&&!g.todosConc?dt(T.prazo):'<span class="sub">—</span>'}</td><td>${T&&!g.todosConc?stHtml(T):''}</td><td class="lkc">${g.au&&g.au.link?lnk(g.au.link,'Abrir a auditoria no e-CGU'):'<span class="sub">—</span>'}</td></tr>`;
+  if(!ab)return linha;
+  const sub=g.L.map(x=>{const xa=BEN_AB.has(x.id),S=statusRec(x);
+   return`<tr class="lin ach${xa?' aberta':''}" data-rec="${x.id}" tabindex="0"><td class="cv">${xa?'▾':'▸'}</td><td class="n">${esc(x.n)}</td><td class="sin">${esc(x.titulo||'')}</td><td>${esc(x.dest||'—')}</td><td>${pillBen(x.situacao)}</td><td class="px">${esc(S.passo)||'<span class="sub">—</span>'}</td><td>${dt(S.prazo)||'<span class="sub">—</span>'}</td><td>${stHtml(S)}</td><td class="lkc">${x.link?lnk(x.link,'Abrir a recomendação'):''}</td></tr>`
+   +(xa?`<tr class="det"><td colspan="10">${detRec(x)}</td></tr>`:'')}).join('');
+  return linha+`<tr class="grp-det"><td colspan="8"><table class="tl tl-ach"><thead><tr><th class="cv"></th><th class="n">Nº</th><th>Título</th><th>Destinatário</th><th>Situação</th><th>Próximo passo</th><th>Prazo</th><th>Status</th><th class="lkc">Link</th></tr></thead><tbody>${sub}</tbody></table></td></tr>`}).join('')
+  ||`<tr><td colspan="8" class="vazio">${R.length?'Nenhuma recomendação com esses filtros.':'Nenhuma recomendação cadastrada ainda. Clique em “Importar relatório (PDF)” ou em “+ Nova recomendação”.'}</td></tr>`;
+ $('bCnt').textContent=pl(F.length,'recomendação','recomendações')+' em '+pl(grupos.length,'auditoria','auditorias')+(F.length!==R.length?' (de '+R.length+')':'');
+ $('bNota').textContent=`Status pela situação, com as datas de Datas e Prazos (realizada; prevista enquanto não houver): Implementada no Preliminar → Ofício à auditada ${pzBen('rp')} dias após o Envio do Relatório Preliminar · Monitoramento, Implementada ou Implementada Parcialmente → Ofício à auditada ${pzBen('mon')} dias após o Término do monitoramento · Não Implementada → Concluído · depois: Ofício resposta da auditada (${pzBen('ofVal')} dias) → Ofício de envio à Comissão (${pzBen('ofResp')} dias) → Ofício de validação do benefício (${pzBen('ofCom')} dias) → resultado (validado ou não validado) = Concluído. Prazos em Configurações › Achados e Benefícios.`;
+}
+function detRec(x){
+ const c=(l,v,cl)=>`<div${cl?` class="${cl}"`:''}><dt>${l}</dt><dd>${v||'<span class="sub">—</span>'}</dd></div>`,S=statusRec(x);
+ return`<dl class="det-ach">${c('Título',esc(x.titulo)+(x.tituloOrig==='proposto'?' <span class="sub">(proposto na importação)</span>':''),'w2')}${c('Destinatário',esc(x.dest))}${c('Situação',pillBen(x.situacao))}
+${c('Próximo passo',esc(S.passo)+(S.prazo?` — prazo ${dt(S.prazo)}`:'')+(S.nota?`<br><span class="sub">${esc(S.nota)}</span>`:''),'w2')+c('Status',stHtml(S))}
+${c('Ofício à auditada',x.ofVal||x.ofValLink?(dt(x.ofVal)||'')+' '+lnk(x.ofValLink,'Abrir o ofício à auditada'):'')}${c('Ofício resposta da auditada',x.ofResp||x.ofRespLink?(dt(x.ofResp)||'')+' '+lnk(x.ofRespLink,'Abrir o ofício resposta'):'')}${c('Ofício de envio à Comissão',x.ofCom||x.ofComLink?(dt(x.ofCom)||'')+' '+lnk(x.ofComLink,'Abrir o ofício à Comissão'):'')}${c('Ofício de validação do benefício',x.ofBen||x.ofBenLink?(dt(x.ofBen)||'')+' '+lnk(x.ofBenLink,'Abrir o ofício de validação'):'')}${c('Resultado',x.benVal?`<b class="${x.benVal==='Benefício validado'?'ok':'late'}">${esc(x.benVal)}</b>`:'')}
+${c('Observações gerais',esc(x.obs||'').replace(/\n/g,'<br>'),'w4')}
+<div class="acoes"><button type="button" class="btn pri btn-p" data-erec="${x.id}">Editar</button></div></dl>`}
+$('bTb').onclick=e=>{if(e.target.closest('a'))return;const b=e.target.closest('[data-erec]');if(b){abrirRec(+b.dataset.erec);return}const r=e.target.closest('tr.lin');if(!r)return;
+ if(r.dataset.bgrp){const id=+r.dataset.bgrp;BAUD_AB.has(id)?BAUD_AB.delete(id):BAUD_AB.add(id)}else{const id=+r.dataset.rec;BEN_AB.has(id)?BEN_AB.delete(id):BEN_AB.add(id)}renderBen()};
+$('bTb').onkeydown=e=>{const r=e.target.closest('tr.lin');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}};
+/* ----- cadastro de recomendação ----- */
+let recEd=null;
+const fR=k=>$('recF').querySelector(`[data-r="${k}"]`);
+const REC_CAMPOS=['n','titulo','dest','link','ofVal','ofValLink','ofResp','ofRespLink','ofCom','ofComLink','ofBen','ofBenLink','benVal','obs'];
+function calcRec(){const x={aud:+fR('aud').value||null,situacao:fR('situacao').value,ofVal:fR('ofVal').value,ofResp:fR('ofResp').value,ofCom:fR('ofCom').value,ofBen:fR('ofBen').value,benVal:fR('benVal').value},S=statusRec(x);
+ $('recCalc').innerHTML=S.passo?`Próximo passo: <b>${esc(S.passo)}</b>${S.prazo?` — prazo <b>${dt(S.prazo)}</b>`:''} · ${stHtml(S)}${S.nota?` <span class="sub">(${esc(S.nota)})</span>`:''}`:'Escolha a auditoria e a situação para ver o próximo passo.'}
+function proxRecN(aud){return String(Math.max(0,...(DADOS.recomendacoes||[]).filter(x=>x.aud===aud&&x.id!==recEd).map(x=>parseInt(x.n,10)||0))+1)}
+function abrirRec(id,audPadrao){
+ const x=id?(DADOS.recomendacoes||[]).find(a=>a.id===id):null;recEd=x?x.id:null;
+ $('recT').textContent=x?'Editar recomendação':'Nova recomendação';$('recDel').hidden=!x;delete $('recDel').dataset.armado;$('recDel').textContent='Excluir recomendação';
+ opcAud(fR('aud'));opc(fR('situacao'),SIT_BEN,x?x.situacao:'Monitoramento');
+ REC_CAMPOS.forEach(k=>{fR(k).value=x&&x[k]!=null?x[k]:''});testaLinks();
+ const a=x?x.aud:(audPadrao||(BFIL.aud?+BFIL.aud:''));fR('aud').value=a||'';if(!x&&a)fR('n').value=proxRecN(a);
+ calcRec();$('rec').showModal();$('rec').querySelector('.ed-c').scrollTop=0}
+fR('aud').onchange=()=>{if(!recEd&&fR('aud').value)fR('n').value=proxRecN(+fR('aud').value)};
+['aud','situacao','ofVal','ofResp','ofCom','ofBen','benVal'].forEach(k=>{fR(k).addEventListener('input',calcRec);fR(k).addEventListener('change',calcRec)});
+$('bNovo').onclick=()=>abrirRec(null);
+$('recF').addEventListener('input',e=>{if(e.target.type==='url')testaLinks()});
+$('recF').onsubmit=e=>{e.preventDefault();
+ const req=(k,m)=>{const i=fR(k);if(!String(i.value).trim()){i.focus();i.setCustomValidity(m);i.reportValidity();i.setCustomValidity('');return false}return true};
+ if(!req('aud','Escolha a auditoria.')||!req('n','Informe o nº da recomendação.')||!req('titulo','Informe o título.'))return;
+ const aud=+fR('aud').value,n=String(fR('n').value).trim();
+ if((DADOS.recomendacoes||[]).some(x=>x.aud===aud&&norm(x.n)===norm(n)&&x.id!==recEd)){const i=fR('n');i.focus();i.setCustomValidity('Já existe a recomendação nº '+n+' nesta auditoria.');i.reportValidity();i.setCustomValidity('');return}
+ const ant=recEd?(DADOS.recomendacoes||[]).find(x=>x.id===recEd)||{}:{},o={aud,n};
+ if(ant.tituloOrig)o.tituloOrig=ant.tituloOrig;
+ ['situacao'].concat(REC_CAMPOS.filter(k=>k!=='n')).forEach(k=>{let v=String(fR(k).value).trim();if(/link/i.test(k)&&v)v=safeUrl(v)||v;if(v)o[k]=v});
+ if(ant.titulo&&o.titulo!==ant.titulo)delete o.tituloOrig;
+ DADOS.recomendacoes=DADOS.recomendacoes||[];const agora=new Date().toISOString();
+ if(recEd){const i=DADOS.recomendacoes.findIndex(x=>x.id===recEd);o.id=recEd;o.criado=DADOS.recomendacoes[i].criado;DADOS.recomendacoes[i]=o}else{o.id=Date.now()*100+Math.floor(Math.random()*100);o.criado=agora;DADOS.recomendacoes.push(o);BEN_AB.add(o.id);BAUD_AB.add(o.aud)}
+ o.alterado=agora;$('rec').close();renderBen();Store.touch()};
+$('recDel').onclick=()=>{const b=$('recDel');if(!b.dataset.armado){b.dataset.armado='1';b.textContent='Clique de novo para confirmar';return}
+ DADOS.excluidas=DADOS.excluidas||{};DADOS.excluidas[recEd]=new Date().toISOString();DADOS.recomendacoes=DADOS.recomendacoes.filter(x=>x.id!==recEd);$('rec').close();renderBen();Store.touch()};
+/* ----- prazos dos benefícios nas Configurações (aba Achados e Benefícios) ----- */
+function pzBenTela(v){$('laPzB').innerHTML=PZ_BEN_TX.map(([k,p,t])=>`<tr><td class="dn">${esc(p)}</td><td class="n"><input class="in pp" type="number" min="0" max="999" step="1" data-pzben="${k}" value="${v(k)}"></td><td class="sub">${esc(t)} <span class="sub">(padrão ${PZ_BEN0[k]})</span></td></tr>`).join('')}
+function pzBenGrava(){const pz={};document.querySelectorAll('#laPzB [data-pzben]').forEach(i=>{const n=parseInt(i.value,10);pz[i.dataset.pzben]=isNaN(n)||n<0?PZ_BEN0[i.dataset.pzben]:n});
+ if(Object.keys(PZ_BEN0).some(k=>pz[k]!==pzBen(k)))DADOS.cfgBen={prazos:pz,em:new Date().toISOString()}}
+
+/* ----- Importar recomendações do relatório (PDF): tópico 4 "Recomendações" -----
+   O texto do PDF é lido no navegador com o pdf.js (carregado só quando usado). Cada item numerado do tópico 4 vira uma
+   recomendação; com "Separar as alíneas", cada alínea (a, b, c…) vira uma recomendação própria (nº 1.a, 1.b…).
+   Título: o do relatório, quando houver (linha em maiúsculas logo após o número, ou "Título: …"); sem título, a página
+   propõe um a partir do texto (a ação recomendada: verbo no infinitivo + objeto, até a primeira vírgula). */
+const PDFJS_BASE=window.PDFJS_BASE||'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let PDFJS_P=null;
+function pdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(PDFJS_P)return PDFJS_P;
+ PDFJS_P=new Promise((ok,erro)=>{const s=document.createElement('script');s.src=PDFJS_BASE+'pdf.min.js';s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_BASE+'pdf.worker.min.js';ok(window.pdfjsLib)}catch(e){erro(e)}};s.onerror=()=>{PDFJS_P=null;erro(new Error('Não foi possível carregar o leitor de PDF (pdf.js). Verifique a conexão.'))};document.head.appendChild(s)});return PDFJS_P}
+async function pdfLinhas(buf){const lib=await pdfjs(),doc=await lib.getDocument({data:buf}).promise,pags=[];
+ for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),L=new Map();
+  tc.items.forEach(it=>{if(!it.str)return;const y=Math.round(it.transform[5]);let k=[...L.keys()].find(v=>Math.abs(v-y)<=2);if(k===undefined){k=y;L.set(k,[])}L.get(k).push(it)});
+  const linhas=[...L.entries()].sort((a,b)=>b[0]-a[0]).map(([,its])=>{its.sort((a,b)=>a.transform[4]-b.transform[4]);let s='',fim=null;
+   its.forEach(it=>{const x=it.transform[4];if(s&&fim!=null&&x-fim>1&&!/\s$/.test(s)&&!/^\s/.test(it.str))s+=' ';s+=it.str;fim=x+(it.width||0)});return s.replace(/\s+/g,' ').trim()}).filter(Boolean);
+  pags.push(linhas)}
+ /* tira cabeçalhos e rodapés repetidos (a mesma linha, trocando os números, em boa parte das páginas) */
+ const chave=l=>l.replace(/\d+/g,'#'),cnt=new Map();pags.forEach(P=>new Set(P.map(chave)).forEach(k=>cnt.set(k,(cnt.get(k)||0)+1)));
+ const lim=Math.max(3,Math.ceil(pags.length*0.3));
+ return{pags,linhas:pags.flatMap(P=>P.filter(l=>(cnt.get(chave(l))||0)<lim))}}
+const juntaLinhas=L=>L.reduce((s,l)=>!s?l:/[-‐]$/.test(s)&&!/\s[-–]$/.test(s)?s+l:s+' '+l,'');
+const ehCaixaAlta=t=>{const l=(t.match(/[A-Za-zÀ-ú]/g)||[]),u=(t.match(/[A-ZÀ-Ý]/g)||[]);return l.length>=10&&u.length/l.length>=0.75};
+const SUBJ={defina:'definir',permita:'permitir',garanta:'garantir',mantenha:'manter',tenha:'ter',faca:'fazer',reveja:'rever',obtenha:'obter',disponha:'dispor',proponha:'propor',adeque:'adequar',exija:'exigir',abra:'abrir',cumpra:'cumprir',siga:'seguir',assuma:'assumir',resuma:'resumir',consuma:'consumir',contribua:'contribuir'};
+function infDe(w){const p=norm(w);if(SUBJ[p])return SUBJ[p];if(/[^e]em$/.test(w)||/eem$/.test(w))w=w.slice(0,-1);
+ const q=norm(w);if(SUBJ[q])return SUBJ[q];
+ if(/que$/.test(w))return w.slice(0,-3)+'car';if(/gue$/.test(w))return w.slice(0,-3)+'gar';if(/ça$/.test(w))return w.slice(0,-2)+'cer';if(/ua$/.test(w))return w.slice(0,-1)+'ir';if(/ija$/.test(w))return w.slice(0,-3)+'igir';
+ if(/e$/.test(w))return w.slice(0,-1)+'ar';if(/a$/.test(w))return w.slice(0,-1)+'er';return w}
+const NAO_INF=new Set(['lugar','par','mar','militar','preliminar','auxiliar','regular','particular','similar','titular','popular','exemplar','singular','peculiar','familiar','celular','escolar','nuclear','linear','modular','tabular','secular','curricular','qualquer','mulher','colher','prazer','lazer','talher','elixir','emir','nadir','faquir','bar','lar','polar','solar','lunar','vulgar','pilar','colar','sonar','radar','quer','poder','dever','ser']);
+const ehInf=w=>{if(!w||!/^[a-zà-ú]/.test(w))return false;const p=norm(w);return/^[a-z]{3,}(ar|er|ir)$/.test(p)&&!NAO_INF.has(p)};
+const PARA_T=new Set(['de','da','do','das','dos','e','a','o','as','os','para','com','em','no','na','nos','nas','por','pelo','pela','ao','à','aos','às','que','um','uma','sobre','entre','ou']);
+const ADV_T=/^(?:na|no|nas|nos|em|durante|após|independentemente|por intermédio|em coordenação|com o|com a|com os|com as|junto|sempre|inclusive|quando|conforme|considerando|para tanto)\b/i;
+const cap1=t=>t?t[0].toUpperCase()+t.slice(1):'';
+function propoeTitulo(t,subj){
+ t=String(t||'').replace(/\s+/g,' ').trim();
+ t=t.replace(/^recomenda-se\s*(?:(?:ao|à|aos|às)\s+[^:,]+)?\s*[:,]?\s*/i,'');
+ t=t.replace(/^(?:ao|à|aos|às)\s+[^:]{1,80}?:\s*/i,'');                          /* "Ao EMAER: instituir…" */
+ let conv=false,m=t.match(/^(?:ao|à|aos|às)\s+[^,]{1,80},\s*que\s+(\S+)(.*)$/i);   /* "ao EMAER, que estabeleça…" */
+ if(m){t=infDe(m[1].toLowerCase())+m[2];conv=true}
+ t=t.replace(/^(?:[Aa]os?|[Àà]s?)\s+[A-ZÀ-Ý][^,:]{0,80}?,\s*/,'');                    /* "Ao EMAER, com vistas…" */
+ m=t.match(/(?:^|,\s*)(?:com vistas\s+(?:a|ao|à|aos|às)|tendo em vista\s+(?:a|o|as|os)?|a fim de|visando(?:\s+(?:a|ao|à|aos|às))?)\s+(.*)$/i);
+ if(m)t=m[1].split(/\s+e\s+(?:ao|à|aos|às)\s|,\s*recomenda-se|,/i)[0];
+ if(subj&&!conv){const w=t.split(' ');if(w[0]&&!ehInf(w[0])&&/^[a-zà-ú]+(e|em|a|am)$/.test(w[0])){w[0]=infDe(w[0]);t=w.join(' ');conv=true}}
+ if(conv)t=t.replace(/^(\S+) e (\S+)/,(z,a,b)=>!ehInf(b)&&b.length>3&&/(que|gue|e|em|a)$/.test(b)&&!PARA_T.has(b)?a+' e '+infDe(b):z);
+ const c=t.indexOf(':');if(c>0&&c<140){const a=t.slice(0,c).trim();if(a.split(' ').length<=14&&!/^(?:ao|à|aos|às)\s/i.test(a))t=a}
+ let segs=t.split(/\s*[,;]\s*/).filter(Boolean);
+ if(segs.length>1&&ADV_T.test(segs[0])){const k=segs.findIndex((g,i)=>i>0&&i<4&&ehInf(g.split(' ')[0]));if(k>0)segs=segs.slice(k)}
+ let W=(segs[0]||'').split(' ');const iv=W.slice(0,6).findIndex(ehInf);if(iv>0)W=W.slice(iv);
+ let tt=W.join(' ');const sq=tt.split(/\s(?:que|a fim de|de modo a|de forma a|com vistas|por meio d[eoa]s?|visando)\s/i)[0];if(sq.split(' ').length>=3)tt=sq;
+ if(tt.split(' ').length<3&&segs.length>1){const nx=ADV_T.test(segs[1])&&segs[2]?segs[2]:segs[1];tt+=' '+nx}
+ W=tt.trim().split(' ');let cortou=false;if(W.length>14){W=W.slice(0,14);cortou=true}
+ while(W.length>3&&PARA_T.has(norm(W[W.length-1])))W.pop();
+ t=W.join(' ').replace(/[\s.;,:–-]+$/,'').trim();
+ if((t.match(/\(/g)||[]).length>(t.match(/\)/g)||[]).length)t=t.replace(/\s*\([^)]*$/,'');
+ return cap1(t)}
+const destDe=t=>{let m=String(t).match(/^(?:ao|à|aos|às)\s+(.+?)(?:,|:|\s+com vistas|\s+que\s)/i);if(m)return m[1].trim();m=String(t).match(/recomenda-se\s+(?:ao|à|aos|às)\s+([^:,.;]+)/i);return m?m[1].trim():''};
+function lerRecomendacoes(linhas,separa){
+ const sum=l=>/\.{4,}|…{2,}/.test(l)||/\s\d{1,3}$/.test(l);
+ let ini=-1;linhas.forEach((l,i)=>{if(/^\d{1,2}\s*[-–.]?\s*RECOMENDA[ÇC](?:[ÕO]ES|AO)\b/i.test(l)&&!sum(l))ini=i});
+ if(ini<0)linhas.forEach((l,i)=>{if(ini<0&&/^RECOMENDA[ÇC][ÕO]ES$/i.test(l.trim()))ini=i});
+ if(ini<0)return{erro:'Não encontrei o tópico “Recomendações” no relatório.'};
+ let fim=linhas.length;for(let i=ini+1;i<linhas.length;i++)if(/^\d{1,2}\s*[-–.]?\s*(CONCLUS|ASSINATURA|ANEXO|BENEF[IÍ]CIOS|ENCAMINHAMENTO)/i.test(linhas[i])||/^ANEXOS?\b/.test(linhas[i])){fim=i;break}
+ const S=linhas.slice(ini+1,fim),itens=[];let cur=null;
+ S.forEach(l=>{const m=l.match(/^(?:Recomenda[çc][ãa]o\s*(?:n[º°o.]\s*)?)?(\d{1,2})\s*[–—-]\s*(.*)$/i);
+  if(m&&+m[1]===(cur?cur.num+1:1)){cur={num:+m[1],L:[m[2]]};itens.push(cur)}else if(cur)cur.L.push(l)});
+ if(!itens.length)return{erro:'Achei o tópico “Recomendações”, mas não os itens numerados (1 –, 2 –, …).'};
+ const out=[];
+ itens.forEach(it=>{let L=it.L.slice(),ach='';
+  while(L.length&&/^Achados?\s+n[º°o.]/i.test(L[L.length-1].trim())){ach=L.pop().replace(/^Achados?\s+n[º°o.]\s*/i,'').trim()+(ach?' e '+ach:'')}
+  let titRel='';
+  const t0=L[0]||'',mt=t0.match(/^T[íi]tulo\s*:\s*(.+)$/i);if(mt){titRel=mt[1].trim();L.shift()}else if(ehCaixaAlta(t0)&&t0.length<160&&L.length>1){titRel=t0.trim();L.shift()}
+  /* alíneas: linhas que começam com a), b), c)… em sequência */
+  const al=[];let pre=[],ca=null;L.forEach(l=>{const m=l.match(/^([a-z])\)\s+(.*)$/);if(m&&m[1].charCodeAt(0)===97+al.length){ca={l:m[1],L:[m[2]]};al.push(ca)}else if(ca)ca.L.push(l);else pre.push(l)});
+  const preT=juntaLinhas(pre),dPre=destDe(preT);
+  const textoTudo=juntaLinhas(L.map(l=>l));
+  const subj=/\sque\s[^:]*:\s*$/.test(preT),itTit=preT?propoeTitulo(preT):'',curtoT=x=>!x||x.split(' ').length<3;
+  if(!separa||!al.length){const alT=al.map(a=>a.l+') '+juntaLinhas(a.L)).join('\n');
+   const texto=(preT+(alT?'\n'+alT:'')).trim();let tit=titRel,orig='relatorio';
+   if(!tit){orig='proposto';tit=!al.length||!curtoT(itTit)?itTit:propoeTitulo(juntaLinhas(al[0].L),subj)}
+   out.push({n:String(it.num),titulo:tit,tituloOrig:orig,texto,dest:dPre||(al.length?destDe(juntaLinhas(al[0].L)):''),achados:ach})}
+  else al.forEach(a=>{const tx=juntaLinhas(a.L);let tit='',orig='proposto';const mc=tx.match(/^([^:]{6,120}):\s/);
+   if(mc&&ehCaixaAlta(mc[1])){tit=mc[1].trim();orig='relatorio'}else{tit=propoeTitulo(tx,subj);if((curtoT(tit)||/^(?:o|a|os|as)\s/i.test(tit))&&!curtoT(itTit))tit=itTit+' – '+tit.charAt(0).toLowerCase()+tit.slice(1)}
+   out.push({n:it.num+'.'+a.l,titulo:titRel&&!tit?titRel:tit,tituloOrig:orig,texto:(preT?preT+'\n':'')+a.l+') '+tx,dest:destDe(tx)||dPre,achados:ach})})});
+ return{recs:out,itens:itens.length}}
+let RIMP=null;
+function audPalpite(txt){const T=norm(txt).toUpperCase(),cand=DADOS.auditorias.filter(a=>!ehCons(a)).map(a=>{const s=norm(curto(a)).toUpperCase();let p=0;if(s&&s.length>=3&&new RegExp('\\b'+s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(T))p+=2;const ano=String(a.ano||'');if(ano&&T.includes(ano))p+=0.5;return{a,p}}).filter(o=>o.p>=2).sort((x,y)=>y.p-x.p);return cand[0]?cand[0].a.id:''}
+$('bImp').onclick=()=>{RIMP=null;opcAud($('riAud'));$('riAud').value=BFIL.aud||'';$('riArq').value='';$('riInfo').textContent='';$('riPrev').innerHTML='';$('riOk').disabled=true;opc($('riSit'),SIT_BEN,'Monitoramento');$('recImp').showModal()};
+async function riLer(){const f=$('riArq').files[0];if(!f)return;$('riInfo').innerHTML='Lendo o PDF…';$('riPrev').innerHTML='';$('riOk').disabled=true;
+ try{if(!RIMP||RIMP.arq!==f){const buf=await f.arrayBuffer(),r=await pdfLinhas(buf);RIMP={arq:f,linhas:r.linhas,topo:r.pags.slice(0,3).flat().join(' ')}}
+  if(!$('riAud').value){const g=audPalpite(RIMP.topo);if(g)$('riAud').value=g}
+  riPrev()}catch(e){$('riInfo').innerHTML=`<span class="late">${esc(e.message||String(e))}</span>`}}
+function riPrev(){if(!RIMP)return;const R=lerRecomendacoes(RIMP.linhas,$('riSep').checked);
+ if(R.erro){$('riInfo').innerHTML=`<span class="late">${esc(R.erro)}</span>`;$('riPrev').innerHTML='';$('riOk').disabled=true;RIMP.recs=[];return}
+ const aud=+$('riAud').value||null,ja=new Set((DADOS.recomendacoes||[]).filter(x=>aud&&x.aud===aud).map(x=>norm(x.n)));
+ RIMP.recs=R.recs;const np=R.recs.filter(r=>r.tituloOrig==='proposto').length;
+ $('riInfo').innerHTML=`<b>${pl(R.recs.length,'recomendação encontrada','recomendações encontradas')}</b> em ${pl(R.itens,'item','itens')} do tópico Recomendações. ${np?`${np===R.recs.length?'O relatório não traz títulos: todos foram propostos':pl(np,'título foi proposto','títulos foram propostos')} pela leitura do texto — confira e ajuste antes de importar.`:'Os títulos vieram do relatório.'}${aud?'':' <span class="late">Escolha a auditoria.</span>'}`;
+ $('riPrev').innerHTML=`<table class="dtab ri-tab"><thead><tr><th class="c"><input type="checkbox" id="riTodos" checked aria-label="Marcar todas"></th><th>Nº</th><th>Título</th><th>Destinatário</th></tr></thead><tbody>${R.recs.map((r,i)=>{const dup=ja.has(norm(r.n));
+  return`<tr${dup?' class="sub"':''}><td class="c"><input type="checkbox" data-ri="${i}"${dup?'':' checked'}></td><td>${esc(r.n)}${dup?'<br><span class="late">já cadastrada</span>':''}</td><td><input class="in" data-rit="${i}" value="${esc(r.titulo)}"><span class="sub">${r.tituloOrig==='proposto'?'proposto':'do relatório'}</span></td><td>${esc(r.dest||'—')}</td></tr>`}).join('')}</tbody></table>`;
+ $('riTodos').onchange=()=>$('riPrev').querySelectorAll('[data-ri]').forEach(c=>c.checked=$('riTodos').checked);
+ $('riOk').disabled=!aud||!R.recs.length}
+$('riArq').onchange=riLer;$('riSep').onchange=riPrev;$('riAud').onchange=riPrev;
+$('recImpF').onsubmit=e=>{e.preventDefault();if(!RIMP||!RIMP.recs)return;const aud=+$('riAud').value;if(!aud)return;
+ const sit=$('riSit').value,ag=new Date().toISOString();DADOS.recomendacoes=DADOS.recomendacoes||[];let n=0;
+ $('riPrev').querySelectorAll('[data-ri]').forEach(c=>{if(!c.checked)return;const i=+c.dataset.ri,r=RIMP.recs[i],tit=String($('riPrev').querySelector(`[data-rit="${i}"]`).value).trim()||r.titulo;
+  const ex=DADOS.recomendacoes.find(x=>x.aud===aud&&norm(x.n)===norm(r.n));
+  const o=Object.assign(ex?Object.assign({},ex):{id:Date.now()*100+(n%100),aud,criado:ag},{n:r.n,titulo:tit,tituloOrig:tit===r.titulo?r.tituloOrig:'',alterado:ag});delete o.texto;delete o.achados;
+  if(!o.tituloOrig)delete o.tituloOrig;if(r.dest)o.dest=r.dest;if(!ex&&sit)o.situacao=sit;
+  if(ex)DADOS.recomendacoes[DADOS.recomendacoes.indexOf(ex)]=o;else DADOS.recomendacoes.push(o);n++});
+ $('recImp').close();BFIL.aud=String(aud);BFIL.sit='';BAUD_AB.add(aud);guardaBF();renderBen();Store.touch();
+ $('bCnt').innerHTML=`<span class="ok">${esc(pl(n,'recomendação importada','recomendações importadas'))}.</span>`;setTimeout(renderBen,6000)};
+
+/* ===================== DATAS E PRAZOS › TAREFAS ATRASADAS (v1.14.0, pedido do usuário 03/12) =====================
+   Relatório em PDF (pela impressão do navegador), nos moldes do e-mail de quarta/quinta: por auditoria (não cancelada,
+   com lista de tarefas), todas as tarefas sem data realizada cuja DATA ESPERADA já passou, mais as que, mesmo sem
+   atraso, ficaram sem data realizada com alguma tarefa posterior já realizada. */
+function tarAtrDados(){const h=hoje(),out=[];
+ DADOS.auditorias.filter(a=>!a.cancelada&&!ehSimples(a)).forEach(a=>{usaLista(kindOf(a));
+  const DL=DOCS.map(d=>({k:d.k,nome:d.nome,fase:d.fase,base:d.base||''})),docs=a.docs||{},E=AV_esperadas(a,DL);
+  let ult=-1;DL.forEach((d,i)=>{if((docs[d.k]||{}).exec)ult=i});
+  const it=[];DL.forEach((d,i)=>{const x=docs[d.k]||{};if(x.exec)return;const e=(E[d.k]||{}).d||'',at=e?Math.max(0,dias(h,e)):0,pul=i<ult;if(!at&&!pul)return;
+   let post=null;if(pul)for(let j=i+1;j<DL.length;j++){const y=docs[DL[j].k]||{};if(y.exec){post={nome:DL[j].nome,d:y.exec};break}}
+   it.push({nome:d.nome,fase:d.fase,plan:x.plan||'',esp:e,at,post})});
+  if(it.length)out.push({a,it,sit:(()=>{try{return situacao(a)}catch(e){return''}})()})});
+ usaLista('av');
+ return out.sort((p,q)=>String(p.a.coordenador||'~').localeCompare(String(q.a.coordenador||'~'),'pt-BR')||curto(p.a).localeCompare(curto(q.a),'pt-BR'))}
+function tarAtrImprime(){
+ const L=tarAtrDados(),agora=new Date(),dh=agora.toLocaleDateString('pt-BR')+' às '+agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ const nAt=L.reduce((s,o)=>s+o.it.filter(t=>t.at).length,0),nPu=L.reduce((s,o)=>s+o.it.filter(t=>!t.at).length,0);
+ const etq=s=>typeof s==='string'?s:(s&&(s.txt||s.fase||s.etapa))||'';
+ /* v1.14.0 (03/12): status do momento (o mesmo da lista de Datas e Prazos) */
+ L.forEach(o=>{usaLista(kindOf(o.a));try{o.p=resumo(o.a)}catch(e){o.p=null}});usaLista('av');
+ /* agrupado por Auxiliar Técnico, do mais moderno (maior nº de hierarquia) para o mais antigo; sem hierarquia depois; sem Auxiliar Técnico no fim */
+ const G=new Map();L.forEach(o=>{const ns=[o.a.auxiliar,o.a.auxiliar2].map(x=>String(x||'').trim()).filter(Boolean);
+  (ns.length?ns:['']).forEach(n=>{const k=n?AV_norm(n):'';if(!G.has(k)){const m=n?eqPorNome(n):null;G.set(k,{nome:m?eqNome(m):n,m,L:[]})}G.get(k).L.push(o)})});
+ const hi=g=>g.m&&Number.isFinite(g.m.hier)?g.m.hier:-1;
+ const grupos=[...G.values()].sort((p,q)=>(!p.nome)-(!q.nome)||hi(q)-hi(p)||p.nome.localeCompare(q.nome,'pt-BR'));
+ const caixa=({a,it,sit,p})=>`<section class="pr-a"><h2>${esc(curto(a))}${a.titulo&&a.titulo!==curto(a)?` <small>${esc(a.titulo)}</small>`:''}</h2>
+<table><thead><tr><th>Tarefa</th><th>Etapa</th><th class="c">Data prevista</th><th class="c">Data esperada</th><th>Situação</th></tr></thead><tbody>${it.map(t=>`<tr><td>${esc(t.nome)}</td><td>${esc(t.fase||'')}</td><td class="c">${dt(t.plan)||'—'}</td><td class="c">${dt(t.esp)||'—'}</td><td>${t.at?`<b class="pr-late">Atrasada há ${pl(t.at,'dia','dias')}</b>`:'Sem atraso'}${t.post?`${t.at?'<br>':' — '}<span class="pr-pul">sem data realizada, mas “${esc(t.post.nome)}” (posterior) já foi realizada em ${dt(t.post.d)}</span>`:''}</td></tr>`).join('')}</tbody></table></section>`;
+ const blocos=grupos.map((g,k)=>{const nt=g.L.reduce((s,o)=>s+o.it.length,0);
+  return`<div class="pr-g${k?' pr-gq':''}"><h2 class="pr-gh">${g.nome?'Auxiliar Técnico: '+esc(g.nome)+(hi(g)>0?` <small>(hierarquia ${hi(g)})</small>`:''):'Auditorias sem Auxiliar Técnico'} <small>· ${pl(g.L.length,'auditoria','auditorias')} · ${pl(nt,'tarefa','tarefas')}</small></h2>${g.L.map(caixa).join('')}</div>`}).join('')||'<p>Nenhuma tarefa atrasada e nenhuma tarefa pulada.</p>';
+ let el=$('eqPrint');if(!el){el=document.createElement('div');el.id='eqPrint';document.body.appendChild(el)}
+ el.innerHTML=`<header class="pr-h"><div><h1>Tarefas atrasadas</h1><p>Subchefia de Auditoria Interna Governamental · por Auxiliar Técnico · ${pl(L.length,'auditoria','auditorias')} · ${pl(nAt,'tarefa atrasada','tarefas atrasadas')} · ${pl(nPu,'tarefa sem atraso com posterior realizada','tarefas sem atraso com posterior realizada')}</p></div><p class="pr-d">Impresso em ${dh}</p></header>
+<p class="pr-n">Como no e-mail de quarta e quinta: atraso contado sobre a <b>data esperada</b> (prazo da tarefa somado à data realizada — ou esperada — da tarefa de referência). Entram todas as tarefas sem data realizada já atrasadas e também as que, mesmo sem atraso, ficaram sem data realizada embora uma tarefa posterior já tenha sido realizada. Auxiliares Técnicos do mais moderno para o mais antigo; auditoria com dois Auxiliares Técnicos aparece com cada um. Auditorias canceladas e consultorias sem tarefas ficam de fora.</p>
+${blocos}<style>@page{@bottom-left{content:'Tarefas atrasadas · impresso em ${dh}';font-size:8pt;color:#555}@bottom-right{content:'Página ' counter(page) ' de ' counter(pages);font-size:8pt;color:#555}} #eqPrint .pr-late{color:#B3261E} #eqPrint .pr-pul{color:#7a4b00} #eqPrint .pr-gh{font-size:15px;margin:16px 0 6px;padding:6px 8px;background:#0B3D91;color:#fff;border-radius:4px} #eqPrint .pr-gh small{color:#dfe7f5;font-weight:400} #eqPrint .pr-st{margin:0 0 6px;font-size:12.5px} @media print{#eqPrint .pr-gq{break-before:page} #eqPrint .pr-gh{font-size:12pt;margin:0 0 6px} #eqPrint .pr-st{font-size:9.5pt}}</style>`;
+ el.insertAdjacentHTML('afterbegin',`<div class="pr-bar"><b>Pré-visualização — Tarefas atrasadas</b><span class="pr-dica">Na janela de impressão, escolha "Salvar como PDF".</span><span style="flex:1"></span><button type="button" class="btn pri" data-prgo>Imprimir / salvar PDF</button><button type="button" class="btn" data-prx>Fechar</button></div>`);
+ document.documentElement.classList.add('pr-eq');el.scrollTop=0;
+ el.querySelector('[data-prx]').onclick=()=>document.documentElement.classList.remove('pr-eq');
+ el.querySelector('[data-prgo]').onclick=()=>{const t0=Date.now();try{window.print()}catch(e){}
+  if(Date.now()-t0<300){const d=el.querySelector('.pr-dica');d.textContent='Este visualizador bloqueou a impressão. Abra o controle pelo site (GitHub Pages) para salvar o PDF — lá funciona.';d.classList.add('late')}}}
+/* v1.14.0 (03/12): alerta de recomendações a cadastrar — avaliação com Envio do Relatório Final realizado e nenhuma
+   recomendação cadastrada. Aba: ⚠ na cor dos ícones; sub-aba Benefícios: amarelo até 7 dias do envio, vermelho depois. */
+function benPend(){const R=DADOS.recomendacoes||[];
+ return DADOS.auditorias.filter(a=>!a.cancelada&&kindOf(a)==='av'&&((a.docs||{}).rf_envio||{}).exec&&!R.some(x=>String(x.aud)===String(a.id)))
+  .map(a=>{const d=a.docs.rf_envio.exec,n=dias(hoje(),d);return{a,d,n,vm:n>7}}).sort((p,q)=>q.n-p.n||curto(p.a).localeCompare(curto(q.a),'pt-BR'))}
+function benAlerta(){let P=[];try{P=benPend()}catch(e){}
+ const tt=P.length?pl(P.length,'auditoria','auditorias')+' com Relatório Final enviado sem recomendações cadastradas':'';
+ const nv=$('abNavAl');if(nv){nv.hidden=!P.length;nv.title=tt}
+ const sa=$('abSubAl');if(sa){sa.hidden=!P.length;sa.className='ab-al '+(P.some(o=>o.vm)?'vm':'am');sa.title=tt}
+ const bp=$('bPend');if(bp){bp.hidden=!P.length;bp.innerHTML=P.length?'⚠ <b>Recomendações a cadastrar</b> (Relatório Final já enviado): '+P.map(o=>`<button type="button" class="${o.vm?'vm':'am'}" data-bpend="${o.a.id}" title="Importar as recomendações do relatório desta auditoria">${esc(curto(o.a))}</button> <span class="sub">(RF enviado em ${dt(o.d)}, há ${pl(o.n,'dia','dias')})</span>`).join(' · '):''}}
+$('bPend').onclick=e=>{const b=e.target.closest('[data-bpend]');if(!b)return;$('bImp').click();$('riAud').value=b.dataset.bpend};
+{const r1=render;render=function(){const x=r1.apply(this,arguments);try{benAlerta()}catch(e){}return x}}
+$('tarAtr').onclick=tarAtrImprime;
+
+window.__benOk=1;
 /* ícone "testar o link" ao lado dos campos de link */
 document.querySelectorAll('[data-tl]').forEach(a=>a.innerHTML=ICO_LINK);
 function testaLinks(){document.querySelectorAll('[data-tl]').forEach(a=>{const i=a.parentNode.querySelector('input'),u=safeUrl(i.value);a.hidden=!u;if(u)a.href=u})}
 ['achF'].forEach(f=>$(f).addEventListener('input',e=>{if(e.target.type==='url')testaLinks()}));
 /* ----- Configurações da catalogação (listas) ----- */
 /* agora na engrenagem do cabeçalho (Configurações › Catalogação de Achados) */
-function listasTela(){const LA=listas();$('laAss').value=LA.assuntos.join('\n');$('laSit').value=LA.situacoes.join('\n');$('laSis').value=LA.sistemas.join('\n');pzAchTela(k=>pzAch(k))}
+function listasTela(){const LA=listas();$('laAss').value=LA.assuntos.join('\n');$('laSit').value=LA.situacoes.join('\n');$('laSis').value=LA.sistemas.join('\n');pzAchTela(k=>pzAch(k));if(window.__benOk)pzBenTela(k=>pzBen(k))}
 function pzAchTela(v){$('laPz').innerHTML=PZ_ACH_TX.map(([k,p,t])=>`<tr><td class="dn">${esc(p)}</td><td class="n"><input class="in pp" type="number" min="0" max="999" step="1" data-pzach="${k}" value="${v(k)}"></td><td class="sub">${esc(t)}${v(k)!==PZ_ACH0[k]?'':''} <span class="sub">(padrão ${PZ_ACH0[k]})</span></td></tr>`).join('')}
-$('laPzPadrao').onclick=()=>pzAchTela(k=>PZ_ACH0[k]);
+$('laPzPadrao').onclick=()=>{pzAchTela(k=>PZ_ACH0[k]);if(window.__benOk)pzBenTela(k=>PZ_BEN0[k])};
 function listasLidas(){const linhas=id=>[...new Set($(id).value.split('\n').map(t=>t.trim()).filter(Boolean))];const pz={};document.querySelectorAll('#laPz [data-pzach]').forEach(i=>{const n=parseInt(i.value,10);pz[i.dataset.pzach]=isNaN(n)||n<0?PZ_ACH0[i.dataset.pzach]:n});return{assuntos:linhas('laAss'),situacoes:linhas('laSit'),sistemas:linhas('laSis'),prazos:pz}}
 function listasGrava(nl){const LA=listas(),pzMud=Object.keys(PZ_ACH0).some(k=>nl.prazos&&nl.prazos[k]!==pzAch(k));if(pzMud||['assuntos','situacoes','sistemas'].some(k=>nl[k].join('|')!==LA[k].join('|')))DADOS.listasAch=Object.assign({},DADOS.listasAch||{},nl,{em:new Date().toISOString()})}
 
@@ -2554,14 +2913,14 @@ function eqDet(a){if(!a)return'';const {fonte,total,F}=eqFases(a),M=eqMembros(a)
  const time=M.map(m=>{const x=eqAud(m.id),imp=eqImped(x,a,ini),nI=dEx.filter(s=>eqIndisp(x,s)).length,h=m.t?0:m.p==='aux'?eqAuxPv(a,total):total/(n||1);
   return`<tr><td class="dn">${esc(eqNome(x))}</td><td><select class="in" data-eqpap="${m.id}">${Object.entries(EQ_PAPEL).map(([k,v])=>`<option value="${k}"${k===m.p?' selected':''}>${v}</option>`).join('')}</select></td><td class="c"><input type="checkbox" data-eqtr="${m.id}"${m.t?' checked':''} title="Em treinamento: fica na equipe, mas não entra na divisão das horas" aria-label="Em treinamento"></td><td class="n">${m.t?'<span class="sub">em treinamento</span>':m.p==='aux'?`${eqH(h)} h <span class="sub" title="Só para histórico: não entra na divisão das horas do PAINT">(fora do PAINT)</span>`:eqH(h)+' h'}</td><td>${imp?`<span class="late">⚠ ${esc(imp)}</span>`:''}${nI?`<span class="warn">indisponível ${nI} dia${nI>1?'s':''} na execução</span>`:''}${!imp&&!nI?'<span class="ok">ok</span>':''}</td><td class="c"><button type="button" class="tf-x" data-eqrem="${m.id}" title="Tirar da equipe">×</button></td></tr>`}).join('')||'<tr><td colspan="6" class="sub">Ninguém escalado ainda. Use as sugestões abaixo.</td></tr>';
  const SG=eqSugere(a),sug=SG.slice(0,EQ_SUGALL?SG.length:12).map(s=>`<div class="eq-sg${s.bloq?' bloq':''}"><div class="eq-sgn"><b>${esc(eqNome(s.x))}</b>${s.bloq?'<span class="late">bloqueado</span>':`<span class="eq-sc"><i style="width:${Math.max(4,Math.min(100,s.sc))}%"></i></span><span class="sub">${s.sc}</span>`}</div><div class="sub">${esc(s.bloq||s.r.join(' · '))}</div>${s.bloq?'':`<div class="eq-sgb"><button type="button" class="btn" data-eqadd="${s.x.id}" data-eqp="aud">+ Auditor</button><button type="button" class="btn" data-eqadd="${s.x.id}" data-eqp="coord">+ Coordenador</button></div>`}</div>`).join('')||'<p class="sub">Cadastre os membros na sub-aba Membros.</p>';
- const yA=String(a.ano||eqAnoAtual()),auxs=eqAtivos().filter(x=>eqFun(x)==='Auxiliar'&&!M.some(m=>String(m.id)===String(x.id))).map(x=>({x,c:eqAuxCont(x,yA,a.id),nI:dEx.filter(s=>eqIndisp(x,s)).length})).sort((p,q)=>(!!p.nI-!!q.nI)||p.c.n-q.c.n||eqNome(p.x).localeCompare(eqNome(q.x),'pt-BR'));
+ const yA=String(a.ano||eqAnoAtual()),auxs=eqAtivos().filter(x=>eqFun(x)==='Auxiliar'&&!M.some(m=>String(m.id)===String(x.id))).map(x=>({x,c:eqAuxCont(x,yA,a.id),nI:dEx.filter(s=>eqIndisp(x,s)).length})).sort((p,q)=>(!!p.nI-!!q.nI)||p.c.n-q.c.n||((Number.isFinite(q.x.hier)?q.x.hier:-1)-(Number.isFinite(p.x.hier)?p.x.hier:-1))||eqNome(p.x).localeCompare(eqNome(q.x),'pt-BR'));  /* v1.14.0: empate no nº de auditorias → o mais moderno (maior nº de hierarquia) primeiro; sem hierarquia por último */
  return`<h2>${esc(curto(a))}${a.titulo&&a.titulo!==curto(a)?` <span class="sub">${esc(a.titulo)}</span>`:''}</h2>
 <p class="sub">${esc(tipoTxt(a)||'Sem tipo')}${a.unidade?' · Unidade: '+esc(a.unidade):''} · <b>${eqH(total)} h</b> previstas (${esc(fonte)})${n?` · ${eqH(total/n)} h por pessoa`:''}</p>
 <table class="dtab"><thead><tr><th>Etapa</th><th>Período</th><th class="n">Dias úteis</th><th class="n">HH da etapa</th><th class="n">Por pessoa</th></tr></thead><tbody>${fases||'<tr><td colspan="5" class="sub">Sem datas no cronograma.</td></tr>'}</tbody></table>
 <h3>Equipe</h3>${[['coordenador','Coordenador'],['auxiliar','Auxiliar Técnico'],['auxiliar2','Auxiliar Técnico 2']].filter(([f])=>String(a[f]||'').trim()&&!eqPorNome(a[f])).map(([f,r])=>`<p class="warn eq-nc">${r} em Datas e Prazos: <b>${esc(a[f])}</b> — ainda não está em Membros, por isso fica fora da conta. <button type="button" class="btn" data-eqcad="${esc(a[f])}" data-eqcadf="${f==='coordenador'?'Auditor':'Auxiliar'}">Cadastrar</button></p>`).join('')}<table class="dtab"><thead><tr><th>Nome</th><th>Papel</th><th class="c">Em treinamento</th><th class="n">Horas previstas</th><th>Alertas</th><th></th></tr></thead><tbody>${time}</tbody></table>
 ${EQ_ADD?`<div class="eq-addp"><div class="eq-addh"><b>Adicionar membro</b><button type="button" class="btn" data-eqaddm>Fechar</button></div><h3>Especialidades desejadas</h3><div class="eq-esp">${C.esp.map(e=>`<label class="chk"><input type="checkbox" data-eqesp="${esc(e)}"${esp.includes(e)?' checked':''}> ${esc(e)}</label>`).join('')}</div>
 <h3>Coordenador e auditores sugeridos</h3><p class="sub">Ordem: disponibilidade na execução, carga no período (horas já alocadas ÷ meta), especialidade e impedimento por gestão na unidade nos últimos ${C.impedMeses} meses. A decisão é sua.</p><div class="eq-sgs">${sug}</div>${SG.length>12?`<p><button type="button" class="btn" data-eqsugall>${EQ_SUGALL?'Mostrar só os 12 primeiros':'Mostrar todos ('+SG.length+')'}</button></p>`:''}
-${auxs.length?`<h3>Auxiliares Técnicos sugeridos</h3><p class="sub">Do que participou de menos auditorias para o que participou de mais, nos últimos ${C.auxAnos} anos (${auxs[0].c.de}–${auxs[0].c.ate}: histórico do cadastro + auditorias do controle + lastro). Quem está indisponível na execução vai para o fim.</p><div class="eq-auxs">${auxs.map(o=>`<button type="button" class="btn" data-eqadd="${o.x.id}" data-eqp="aux" title="${esc(`${o.c.hist} no histórico + ${o.c.sis} no controle${o.c.lastro?' + '+o.c.lastro+' de lastro':''}`)}">+ ${esc(eqNome(o.x))} <span class="sub">${o.c.n} auditoria${o.c.n===1?'':'s'}${o.nI?` · indisponível ${o.nI} dia${o.nI>1?'s':''}`:''}</span></button>`).join('')}</div>`:''}</div>`:`<div class="eq-addb"><button type="button" class="btn pri" data-eqaddm>Adicionar membro</button></div>`}
+${auxs.length?`<h3>Auxiliares Técnicos sugeridos</h3><p class="sub">Do que participou de menos auditorias para o que participou de mais, nos últimos ${C.auxAnos} anos (${auxs[0].c.de}–${auxs[0].c.ate}: histórico do cadastro + auditorias do controle + lastro). No empate, o mais moderno (pela hierarquia) vem primeiro. Quem está indisponível na execução vai para o fim.</p><div class="eq-auxs">${auxs.map(o=>`<button type="button" class="btn" data-eqadd="${o.x.id}" data-eqp="aux" title="${esc(`${o.c.hist} no histórico + ${o.c.sis} no controle${o.c.lastro?' + '+o.c.lastro+' de lastro':''}`)}">+ ${esc(eqNome(o.x))} <span class="sub">${o.c.n} auditoria${o.c.n===1?'':'s'}${o.nI?` · indisponível ${o.nI} dia${o.nI>1?'s':''}`:''}</span></button>`).join('')}</div>`:''}</div>`:`<div class="eq-addb"><button type="button" class="btn pri" data-eqaddm>Adicionar membro</button></div>`}
 ${(()=>{const QA=eqAuxQ(a),Q=eqContam(a).concat(QA);if(!Q.length||!F.length)return'';let tP=0,tR=0,aP=0,aR=0;
  /* v1.12.x: subtotais por etapa — auditores, Auxiliares Técnicos, DAUD e total geral */
  const sE={a:F.map(()=>0),x:F.map(()=>0)},tE={a:false,x:false};
@@ -2572,7 +2931,7 @@ ${(()=>{const QA=eqAuxQ(a),Q=eqContam(a).concat(QA);if(!Q.length||!F.length)retu
  /* v1.12.0: linha DAUD — só base de dados (não entra em total, capacidade nem gráfico) */
  const dV=F.map(f=>eqHr(a,'DAUD',f.f)),dP=F.map(f=>eqDaudEtapa(a,f.f)),dT=dV.some(v=>v!=null);
  const sgD=eqSetor(a),lnD=`<tr class="eq-daudr"><td class="dn">${sgD} <span class="sub" title="Horas da ${sgD}: só base de dados (não entram na capacidade nem nos gráficos)">(base de dados)</span></td>${F.map((f,i)=>`<td><input class="in pp" type="number" min="0" step="0.5" inputmode="decimal" data-eqhr="DAUD" data-fase="${f.f}" value="${dV[i]==null?'':dV[i]}" placeholder="${dP[i]}" title="Previsto (Horas-base – Estudos): ${dP[i]} h"></td>`).join('')}<td class="n"><b>${dT?eqH(dV.reduce((s,v)=>s+(v||0),0)):'—'}</b><span class="sub"> / ${eqH(dP.reduce((s,v)=>s+v,0))}</span></td><td></td></tr>`;
- return`<div class="eq-hrh"><h3>Horas realizadas</h3><label class="btn" title="Planilha .xlsx do pedido de horas, preenchida pela equipe">Importar planilha<input type="file" accept=".xlsx" id="eqImpHr" hidden></label></div>${eqImpTela(a)}${eqPendHoras(a).map(p=>`<p class="eq-pendb ${p.atr?'eq-pend-r':'eq-pend-y'}">⚠ <b>Horas realizadas de ${esc(p.nome)} pendentes</b> — pedido enviado por e-mail em ${dt(p.env)}; resposta ${p.atr?`venceu em ${dt(p.prazo)}`:`até ${dt(p.prazo)}`}. O alerta some quando as horas dessa etapa forem lançadas ou importadas.</p>`).join('')}<p class="sub">Lance as horas de fato empregadas por pessoa em cada etapa. O número cinza é o previsto. Os Auxiliares Técnicos também lançam, para formar o histórico, mas as horas deles ficam fora da divisão do PAINT: o previsto deles é ${eqH((1-C.auxFr)/C.auxFr*100)}% do HH da etapa (o PAINT valendo ${eqH(C.auxFr*100)}% do total com o auxiliar)${QA.length>1?`, dividido entre os ${QA.length}`:''}. Membros em treinamento não entram.${a.cancelada?' <b>Auditoria cancelada:</b> contam só as horas já lançadas; para o Auxiliar Técnico ela também não entra na quantidade de auditorias.':''}</p><div class="eq-hrw"><table class="dtab eq-hr"><thead><tr><th>Nome</th>${F.map(f=>`<th>${esc(f.nome)}</th>`).join('')}<th class="n">Realizado / previsto</th><th class="n">Diferença</th></tr></thead><tbody>${lnA}${sub('Subtotal auditores',sE.a,tE.a,tR,tP)}${QA.length?lnX+sub('Subtotal Auxiliares Técnicos',sE.x,tE.x,aR,aP,'eq-axr'):''}${lnD}</tbody><tfoot>${(()=>{const dS=dV.reduce((s2,v)=>s2+(v||0),0),dPs=dP.reduce((s2,v)=>s2+v,0),tem=tE.a||tE.x||dT;return sub(`Total geral<span class="sub" style="display:block;font-weight:400">auditores + AT + ${sgD}</span>`,F.map((f,i)=>sE.a[i]+sE.x[i]+(dV[i]||0)),tem,tR+aR+dS,tP+aP+dPs,'eq-tot')})()}</tfoot></table></div>${QA.length?'<p class="sub">(AT) = Auxiliar Técnico.</p>':''}`})()}
+ return`<div class="eq-hrh"><h3>Horas realizadas</h3><label class="btn" title="Planilha .xlsx do pedido de horas, preenchida pela equipe">Importar planilha<input type="file" accept=".xlsx" id="eqImpHr" hidden></label></div>${eqImpTela(a)}${eqPendHoras(a).map(p=>`<p class="eq-pendb ${p.atr?'eq-pend-r':'eq-pend-y'}">⚠ <b>Horas realizadas de ${esc(p.nome)} pendentes</b> — pedido enviado por e-mail em ${dt(p.env)}; resposta ${p.atr?`venceu em ${dt(p.prazo)}`:`até ${dt(p.prazo)}`}. O alerta some quando as horas de todos os membros nessa etapa forem lançadas ou importadas (quem não trabalhou na etapa: digite 0).</p>`).join('')}<p class="sub">Lance as horas de fato empregadas por pessoa em cada etapa. O número cinza é o previsto. Os Auxiliares Técnicos também lançam, para formar o histórico, mas as horas deles ficam fora da divisão do PAINT: o previsto deles é ${eqH((1-C.auxFr)/C.auxFr*100)}% do HH da etapa (o PAINT valendo ${eqH(C.auxFr*100)}% do total com o auxiliar)${QA.length>1?`, dividido entre os ${QA.length}`:''}. Membros em treinamento não entram.${a.cancelada?' <b>Auditoria cancelada:</b> contam só as horas já lançadas; para o Auxiliar Técnico ela também não entra na quantidade de auditorias.':''}</p><div class="eq-hrw"><table class="dtab eq-hr"><thead><tr><th>Nome</th>${F.map(f=>`<th>${esc(f.nome)}</th>`).join('')}<th class="n">Realizado / previsto</th><th class="n">Diferença</th></tr></thead><tbody>${lnA}${sub('Subtotal auditores',sE.a,tE.a,tR,tP)}${QA.length?lnX+sub('Subtotal Auxiliares Técnicos',sE.x,tE.x,aR,aP,'eq-axr'):''}${lnD}</tbody><tfoot>${(()=>{const dS=dV.reduce((s2,v)=>s2+(v||0),0),dPs=dP.reduce((s2,v)=>s2+v,0),tem=tE.a||tE.x||dT;return sub(`Total geral<span class="sub" style="display:block;font-weight:400">auditores + AT + ${sgD}</span>`,F.map((f,i)=>sE.a[i]+sE.x[i]+(dV[i]||0)),tem,tR+aR+dS,tP+aP+dPs,'eq-tot')})()}</tfoot></table></div>${QA.length?'<p class="sub">(AT) = Auxiliar Técnico.</p>':''}`})()}
 `}
 
 function eqCapTela(){const y=EQ_ANO||eqAnoAtual(),A=eqAno(y),C=eqC(),AL=EQ_MODO==='prev'?EQ_AL:eqAloca(EQ_MODO),MOD=`<div class="eq-mod" role="group">${[['prev','Previsto'],['real','Realizado'],['dif','Diferença']].map(([k,t])=>`<button type="button" data-eqmod="${k}" aria-pressed="${EQ_MODO===k}">${t}</button>`).join('')}</div>`;const X=eqAtivos().filter(x=>eqFun(x)!=='Auxiliar').sort(eqOrdHier);
@@ -2819,8 +3178,8 @@ function eqImpTela(a){const I=EQ_IMP;if(!I||String(I.aud)!==String(a.id))return 
 /* v1.12.0: pedidos de horas enviados pelo e-mail (DADOS.pedidosHoras["id|etapa"]={env,prazo}, gravado pelo script).
    Pendente enquanto ninguém da equipe (a linha DAUD não conta) tiver horas realizadas lançadas na etapa; amarelo até o prazo, vermelho depois. */
 function eqPendHoras(a){const P=DADOS.pedidosHoras||{},out=[];
- EQ_FASES.forEach(([f,nome])=>{const p=P[a.id+'|'+f];if(!p)return;const ids=eqMembros(a).map(m=>m.id);
-  if(ids.some(id=>eqHr(a,id,f)!=null))return;out.push({f,nome,env:p.env||'',prazo:p.prazo||'',atr:!!(p.prazo&&hoje()>p.prazo)})});return out}
+ EQ_FASES.forEach(([f,nome])=>{const p=P[a.id+'|'+f];if(!p)return;const ids=eqMembros(a).filter(m=>!m.t).map(m=>m.id);  /* v1.14.0: só some quando TODOS os membros (fora os em treinamento) tiverem horas lançadas, 0 incluído */
+  if(ids.length&&ids.every(id=>eqHr(a,id,f)!=null))return;out.push({f,nome,env:p.env||'',prazo:p.prazo||'',atr:!!(p.prazo&&hoje()>p.prazo)})});return out}
 /* v1.12.0: triângulo na aba Equipe (cor dos ícones) quando alguma auditoria tem pedido de horas com prazo vencido */
 function eqNavAlerta(){const e=$('eqNavAl');if(!e)return;let v=false;try{v=(DADOS.auditorias||[]).some(a=>eqPendHoras(a).some(p=>p.atr))}catch(x){}e.hidden=!v}
 {const r0=render;render=function(){const x=r0.apply(this,arguments);try{eqNavAlerta()}catch(e){}return x}}
