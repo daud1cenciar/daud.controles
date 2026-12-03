@@ -1039,7 +1039,7 @@ const XL= {
 
 
 /* ===== Identidade do app ===== */
-const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 1.14.0 - 03/12/2026'};
+const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 1.14.1 - 03/12/2026'};
 document.title=APP.nome;document.getElementById('appNome').textContent=APP.nome;document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Regras dos avisos por e-mail (o mesmo código roda na página e no Google Apps Script) =====
@@ -2406,7 +2406,9 @@ function alertaAch(t,erro){$('aCnt').innerHTML=`<span class="${erro?'late':'ok'}
    Monitoramento, Implementada, Implementada Parcialmente → Ofício à auditada 90 dias após o Término do monitoramento (idem);
    Não Implementada → Concluído. Depois: resposta da auditada (30) → envio à Comissão (3) → validação do benefício (30) → resultado. */
 const SIT_BEN=['Implementada no Preliminar','Monitoramento','Implementada','Implementada Parcialmente','Não Implementada'];
-const COR_BEN={'Implementada no Preliminar':'#0B3D91','Monitoramento':'#b26a00','Implementada':'#2E7D4F','Implementada Parcialmente':'#7B4DB0','Não Implementada':'#B3261E'};
+/* v1.14.1 (03/12): sem próxima ação (Não Implementada ou resultado registrado) a situação mostrada passa a ser "Concluído" */
+const sitRec=x=>statusRec(x).passo==='Concluído'?'Concluído':(x.situacao||'');
+const COR_BEN={'Concluído':'#2f5d50','Implementada no Preliminar':'#0B3D91','Monitoramento':'#b26a00','Implementada':'#2E7D4F','Implementada Parcialmente':'#7B4DB0','Não Implementada':'#B3261E'};
 const PZ_BEN0={rp:90,mon:90,ofVal:30,ofResp:3,ofCom:30};
 const PZ_BEN_TX=[['rp','Ofício à auditada','dias após o Envio do Relatório Preliminar (situação Implementada no Preliminar)'],['mon','Ofício à auditada','dias após o Término do monitoramento (Monitoramento, Implementada e Implementada Parcialmente)'],['ofVal','Ofício resposta da auditada','dias após o Ofício à auditada'],['ofResp','Ofício de envio à Comissão','dias após o Ofício resposta da auditada'],['ofCom','Ofício de validação do benefício','dias após o Ofício de envio à Comissão']];
 const pzBen=k=>{const v=(((DADOS.cfgBen||{}).prazos)||{})[k];return v==null||v===''||isNaN(+v)?PZ_BEN0[k]:+v};
@@ -2445,14 +2447,14 @@ function renderBen(){abSub();benAlerta();
  $('bAud').innerHTML='<option value="">Todas</option>'+auds.map(a=>`<option value="${a.id}">${esc(curto(a))}</option>`).join('');$('bAud').value=BFIL.aud;
  const q=norm(BFIL.q).trim().split(/\s+/).filter(Boolean),aud=BFIL.aud?+BFIL.aud:null;
  const base=R.filter(x=>{if(aud&&x.aud!==aud)return false;if(q.length){const au=audDe(x.aud)||{},t=norm([curto(au),au.titulo,x.n,x.titulo,x.texto,x.dest,x.achados,x.situacao,x.obs].join(' | '));if(!q.every(w=>t.includes(w)))return false}return true});
- const F=BFIL.sit?base.filter(x=>x.situacao===BFIL.sit):base,cont=s=>base.filter(x=>x.situacao===s).length;
- const sits=[...new Set(SIT_BEN.concat(base.map(x=>x.situacao).filter(Boolean)))];
+ const F=BFIL.sit?base.filter(x=>sitRec(x)===BFIL.sit):base,cont=s=>base.filter(x=>sitRec(x)===s).length;
+ const sits=[...new Set(SIT_BEN.concat(['Concluído'],base.map(sitRec).filter(Boolean)))];
  $('bChips').innerHTML=sits.filter(s=>cont(s)||BFIL.sit===s).map(s=>`<button type="button" class="chip${BFIL.sit===s?' on':''}" data-sit="${esc(s)}">${esc(s)} <b>${cont(s)}</b></button>`).join('')+(BFIL.sit?'<button type="button" class="chip limpa" data-sit="'+esc(BFIL.sit)+'">× Mostrar todas</button>':'');
  const G=new Map();F.forEach(x=>{if(!G.has(x.aud))G.set(x.aud,[]);G.get(x.aud).push(x)});
  const grupos=[...G].map(([aud,L])=>{const au=audDe(aud),SS=L.map(x=>({x,S:statusRec(x)}));
   const ab=SS.filter(o=>o.S.passo&&o.S.passo!=='Concluído'),cp=ab.filter(o=>o.S.prazo).sort((a,b)=>a.S.prazo.localeCompare(b.S.prazo));
   const top=cp[0]||ab[0]||SS[0],mesmo=top?SS.filter(o=>o.S.passo===top.S.passo&&o.S.prazo===top.S.prazo).length:0;
-  const sit={};L.forEach(x=>{sit[x.situacao||'—']=(sit[x.situacao||'—']||0)+1});
+  const sit={};L.forEach(x=>{const k=sitRec(x)||'—';sit[k]=(sit[k]||0)+1});
   return{aud,au,L:L.slice().sort(nCmp),top:top&&top.S,mesmo,sit,todosConc:!ab.length}});
  const val={aud:g=>curto(g.au),n:g=>g.L.length,passo:g=>g.top?g.top.passo:'',prazo:g=>g.top&&g.top.prazo||'9999',status:g=>g.top?g.top.ord:1e9};
  const f=val[BFIL.ord]||val.aud,d=BFIL.dir;
@@ -2465,7 +2467,7 @@ function renderBen(){abSub();benAlerta();
    <td class="px">${g.todosConc?'<span class="ok">Todas concluídas</span>':T&&T.passo?esc(T.passo)+(g.mesmo>1?` <span class="sub">(${g.mesmo} recomendações)</span>`:''):'<span class="sub">—</span>'}</td><td>${T&&T.prazo&&!g.todosConc?dt(T.prazo):'<span class="sub">—</span>'}</td><td>${T&&!g.todosConc?stHtml(T):''}</td><td class="lkc">${g.au&&g.au.link?lnk(g.au.link,'Abrir a auditoria no e-CGU'):'<span class="sub">—</span>'}</td></tr>`;
   if(!ab)return linha;
   const sub=g.L.map(x=>{const xa=BEN_AB.has(x.id),S=statusRec(x);
-   return`<tr class="lin ach${xa?' aberta':''}" data-rec="${x.id}" tabindex="0"><td class="cv">${xa?'▾':'▸'}</td><td class="n">${esc(x.n)}</td><td class="sin">${esc(x.titulo||'')}</td><td>${esc(x.dest||'—')}</td><td>${pillBen(x.situacao)}</td><td class="px">${esc(S.passo)||'<span class="sub">—</span>'}</td><td>${dt(S.prazo)||'<span class="sub">—</span>'}</td><td>${stHtml(S)}</td><td class="lkc">${x.link?lnk(x.link,'Abrir a recomendação'):''}</td></tr>`
+   return`<tr class="lin ach${xa?' aberta':''}" data-rec="${x.id}" tabindex="0"><td class="cv">${xa?'▾':'▸'}</td><td class="n">${esc(x.n)}</td><td class="sin">${esc(x.titulo||'')}</td><td>${esc(x.dest||'—')}</td><td>${pillBen(sitRec(x))}</td><td class="px">${esc(S.passo)||'<span class="sub">—</span>'}</td><td>${dt(S.prazo)||'<span class="sub">—</span>'}</td><td>${stHtml(S)}</td><td class="lkc">${x.link?lnk(x.link,'Abrir a recomendação'):''}</td></tr>`
    +(xa?`<tr class="det"><td colspan="10">${detRec(x)}</td></tr>`:'')}).join('');
   return linha+`<tr class="grp-det"><td colspan="8"><table class="tl tl-ach"><thead><tr><th class="cv"></th><th class="n">Nº</th><th>Título</th><th>Destinatário</th><th>Situação</th><th>Próximo passo</th><th>Prazo</th><th>Status</th><th class="lkc">Link</th></tr></thead><tbody>${sub}</tbody></table></td></tr>`}).join('')
   ||`<tr><td colspan="8" class="vazio">${R.length?'Nenhuma recomendação com esses filtros.':'Nenhuma recomendação cadastrada ainda. Clique em “Importar relatório (PDF)” ou em “+ Nova recomendação”.'}</td></tr>`;
@@ -2474,7 +2476,7 @@ function renderBen(){abSub();benAlerta();
 }
 function detRec(x){
  const c=(l,v,cl)=>`<div${cl?` class="${cl}"`:''}><dt>${l}</dt><dd>${v||'<span class="sub">—</span>'}</dd></div>`,S=statusRec(x);
- return`<dl class="det-ach">${c('Título',esc(x.titulo)+(x.tituloOrig==='proposto'?' <span class="sub">(proposto na importação)</span>':''),'w2')}${c('Destinatário',esc(x.dest))}${c('Situação',pillBen(x.situacao))}
+ return`<dl class="det-ach">${c('Título',esc(x.titulo)+(x.tituloOrig==='proposto'?' <span class="sub">(proposto na importação)</span>':''),'w2')}${c('Destinatário',esc(x.dest))}${c('Situação',pillBen(sitRec(x))+(sitRec(x)==='Concluído'&&x.situacao?` <span class="sub">(${esc(x.situacao)})</span>`:''))}
 ${c('Próximo passo',esc(S.passo)+(S.prazo?` — prazo ${dt(S.prazo)}`:'')+(S.nota?`<br><span class="sub">${esc(S.nota)}</span>`:''),'w2')+c('Status',stHtml(S))}
 ${c('Ofício à auditada',x.ofVal||x.ofValLink?(dt(x.ofVal)||'')+' '+lnk(x.ofValLink,'Abrir o ofício à auditada'):'')}${c('Ofício resposta da auditada',x.ofResp||x.ofRespLink?(dt(x.ofResp)||'')+' '+lnk(x.ofRespLink,'Abrir o ofício resposta'):'')}${c('Ofício de envio à Comissão',x.ofCom||x.ofComLink?(dt(x.ofCom)||'')+' '+lnk(x.ofComLink,'Abrir o ofício à Comissão'):'')}${c('Ofício de validação do benefício',x.ofBen||x.ofBenLink?(dt(x.ofBen)||'')+' '+lnk(x.ofBenLink,'Abrir o ofício de validação'):'')}${c('Resultado',x.benVal?`<b class="${x.benVal==='Benefício validado'?'ok':'late'}">${esc(x.benVal)}</b>`:'')}
 ${c('Observações gerais',esc(x.obs||'').replace(/\n/g,'<br>'),'w4')}
@@ -2539,6 +2541,11 @@ async function pdfLinhas(buf){const lib=await pdfjs(),doc=await lib.getDocument(
  const lim=Math.max(3,Math.ceil(pags.length*0.3));
  return{pags,linhas:pags.flatMap(P=>P.filter(l=>(cnt.get(chave(l))||0)<lim))}}
 const juntaLinhas=L=>L.reduce((s,l)=>!s?l:/[-‐]$/.test(s)&&!/\s[-–]$/.test(s)?s+l:s+' '+l,'');
+const maiusc=t=>{const l=(t.match(/[A-Za-zÀ-ú]/g)||[]),u=(t.match(/[A-ZÀ-Ý]/g)||[]);return l.length>=2&&u.length/l.length>=0.75};
+const SIG_NAO=new Set(['DE','DA','DO','DAS','DOS','E','A','O','AS','OS','EM','NO','NA','NOS','NAS','PARA','COM','POR','AO','AOS','À','ÀS','UM','UMA','SEM','SOB','SOBRE','ENTRE','OU','QUE','SE']);
+const fraseCase=(t,sig)=>{if(!ehCaixaAlta(t))return t;let i=0;const mant=x=>/\d/.test(x)||(sig&&sig.has(x)&&x.length>1&&!SIG_NAO.has(x));return t.split(/(\s+)/).map(w=>{if(/^\s+$/.test(w))return w;const k=i++;
+ if(w.includes('/')&&!/\d/.test(w))return w.split('/').map((z,j)=>{const lz=z.replace(/[^A-Za-zÀ-ú0-9-]/g,'');return mant(lz)?z:z.toLowerCase()}).join('/');const lim=w.replace(/[^A-Za-zÀ-ú0-9\/-]/g,'');
+ if(mant(lim))return w;const lw=w.toLowerCase();return k?lw:lw.charAt(0).toUpperCase()+lw.slice(1)}).join('')};
 const ehCaixaAlta=t=>{const l=(t.match(/[A-Za-zÀ-ú]/g)||[]),u=(t.match(/[A-ZÀ-Ý]/g)||[]);return l.length>=10&&u.length/l.length>=0.75};
 const SUBJ={defina:'definir',permita:'permitir',garanta:'garantir',mantenha:'manter',tenha:'ter',faca:'fazer',reveja:'rever',obtenha:'obter',disponha:'dispor',proponha:'propor',adeque:'adequar',exija:'exigir',abra:'abrir',cumpra:'cumprir',siga:'seguir',assuma:'assumir',resuma:'resumir',consuma:'consumir',contribua:'contribuir'};
 function infDe(w){const p=norm(w);if(SUBJ[p])return SUBJ[p];if(/[^e]em$/.test(w)||/eem$/.test(w))w=w.slice(0,-1);
@@ -2558,7 +2565,7 @@ function propoeTitulo(t,subj){
  if(m){t=infDe(m[1].toLowerCase())+m[2];conv=true}
  t=t.replace(/^(?:[Aa]os?|[Àà]s?)\s+[A-ZÀ-Ý][^,:]{0,80}?,\s*/,'');                    /* "Ao EMAER, com vistas…" */
  m=t.match(/(?:^|,\s*)(?:com vistas\s+(?:a|ao|à|aos|às)|tendo em vista\s+(?:a|o|as|os)?|a fim de|visando(?:\s+(?:a|ao|à|aos|às))?)\s+(.*)$/i);
- if(m)t=m[1].split(/\s+e\s+(?:ao|à|aos|às)\s|,\s*recomenda-se|,/i)[0];
+ if(m&&(m.index===0||(!conv&&!ehInf(t.split(' ')[0]))))t=m[1].split(/\s+e\s+(?:ao|à|aos|às)\s|,\s*recomenda-se|,/i)[0];  /* finalidade no meio só quando o texto não começa pela ação */
  if(subj&&!conv){const w=t.split(' ');if(w[0]&&!ehInf(w[0])&&/^[a-zà-ú]+(e|em|a|am)$/.test(w[0])){w[0]=infDe(w[0]);t=w.join(' ');conv=true}}
  if(conv)t=t.replace(/^(\S+) e (\S+)/,(z,a,b)=>!ehInf(b)&&b.length>3&&/(que|gue|e|em|a)$/.test(b)&&!PARA_T.has(b)?a+' e '+infDe(b):z);
  const c=t.indexOf(':');if(c>0&&c<140){const a=t.slice(0,c).trim();if(a.split(' ').length<=14&&!/^(?:ao|à|aos|às)\s/i.test(a))t=a}
@@ -2572,7 +2579,9 @@ function propoeTitulo(t,subj){
  t=W.join(' ').replace(/[\s.;,:–-]+$/,'').trim();
  if((t.match(/\(/g)||[]).length>(t.match(/\)/g)||[]).length)t=t.replace(/\s*\([^)]*$/,'');
  return cap1(t)}
-const destDe=t=>{let m=String(t).match(/^(?:ao|à|aos|às)\s+(.+?)(?:,|:|\s+com vistas|\s+que\s)/i);if(m)return m[1].trim();m=String(t).match(/recomenda-se\s+(?:ao|à|aos|às)\s+([^:,.;]+)/i);return m?m[1].trim():''};
+/* destinatário: o nome depois de "Ao/À/Aos/Às" — só as palavras com inicial maiúscula (e "de/da/do…" entre elas), até o verbo */
+const nomeDest=x=>{const W=String(x).trim().split(/\s+/),o=[];for(let i=0;i<W.length;i++){const w=W[i];if(/^[A-ZÀ-Ý0-9(]/.test(w)){o.push(w);if(/[,;:]$/.test(w))break}else if(/^(de|da|do|das|dos|e)$/.test(w)&&W[i+1]&&/^[A-ZÀ-Ý(]/.test(W[i+1]))o.push(w);else break}return o.join(' ').replace(/[,;:.]+$/,'')};
+const destDe=t=>{let m=String(t).match(/^(?:ao|à|aos|às)\s+(.+?)(?:,|:|\s+com vistas|\s+que\s)/i);if(m)return nomeDest(m[1])||m[1].trim();m=String(t).match(/recomenda-se\s+(?:ao|à|aos|às)\s+([^:,.;]+)/i);return m?nomeDest(m[1]):''};
 function lerRecomendacoes(linhas,separa){
  const sum=l=>/\.{4,}|…{2,}/.test(l)||/\s\d{1,3}$/.test(l);
  let ini=-1;linhas.forEach((l,i)=>{if(/^\d{1,2}\s*[-–.]?\s*RECOMENDA[ÇC](?:[ÕO]ES|AO)\b/i.test(l)&&!sum(l))ini=i});
@@ -2580,14 +2589,25 @@ function lerRecomendacoes(linhas,separa){
  if(ini<0)return{erro:'Não encontrei o tópico “Recomendações” no relatório.'};
  let fim=linhas.length;for(let i=ini+1;i<linhas.length;i++)if(/^\d{1,2}\s*[-–.]?\s*(CONCLUS|ASSINATURA|ANEXO|BENEF[IÍ]CIOS|ENCAMINHAMENTO)/i.test(linhas[i])||/^ANEXOS?\b/.test(linhas[i])){fim=i;break}
  const S=linhas.slice(ini+1,fim),itens=[];let cur=null;
- S.forEach(l=>{const m=l.match(/^(?:Recomenda[çc][ãa]o\s*(?:n[º°o.]\s*)?)?(\d{1,2})\s*[–—-]\s*(.*)$/i);
-  if(m&&+m[1]===(cur?cur.num+1:1)){cur={num:+m[1],L:[m[2]]};itens.push(cur)}else if(cur)cur.L.push(l)});
+ /* siglas: palavras em maiúsculas que aparecem no texto corrido do relatório (para manter NPA, PGR… ao passar o título para minúsculas) */
+ const sigl=new Set();linhas.forEach(l=>{if(!maiusc(l))(l.match(/\b[A-ZÀ-Ý][A-ZÀ-Ý0-9-]{1,}\b/g)||[]).forEach(w=>sigl.add(w))});
+ /* v1.14.0 (03/12): formatos aceitos para o início de cada recomendação, em sequência (1, 2, 3…):
+     "1 – texto", "1. texto", "1) texto", "4.1 RECOMENDAÇÃO Nº 1 – TÍTULO", "4.1 TÍTULO", "Recomendação nº 1 – …", "Recomendação 1: …" */
+  const inicio=l=>{let t=l.trim(),sec=null,m=t.match(/^\d{1,2}\.(\d{1,3})\.?\s+(.*)$/);if(m){sec=+m[1];t=m[2]}
+   m=t.match(/^Recomenda[çc][ãa]o\s*(?:n[º°o.]*\s*)?(\d{1,3})\b\s*[–—:.)-]?\s*(.*)$/i);if(m)return{n:+m[1],r:m[2]};
+   if(sec!=null)return{n:sec,r:t};
+   m=t.match(/^(\d{1,2})\s*(?:[–—-]|[.)](?!\d))\s*(.*)$/);return m?{n:+m[1],r:m[2]}:null};
+  S.forEach(l=>{const m=inicio(l);
+  if(m&&m.n===(cur?cur.num+1:1)){cur={num:m.n,L:[m.r].filter(x=>x.trim())};itens.push(cur)}else if(cur)cur.L.push(l)});
  if(!itens.length)return{erro:'Achei o tópico “Recomendações”, mas não os itens numerados (1 –, 2 –, …).'};
  const out=[];
  itens.forEach(it=>{let L=it.L.slice(),ach='';
   while(L.length&&/^Achados?\s+n[º°o.]/i.test(L[L.length-1].trim())){ach=L.pop().replace(/^Achados?\s+n[º°o.]\s*/i,'').trim()+(ach?' e '+ach:'')}
   let titRel='';
-  const t0=L[0]||'',mt=t0.match(/^T[íi]tulo\s*:\s*(.+)$/i);if(mt){titRel=mt[1].trim();L.shift()}else if(ehCaixaAlta(t0)&&t0.length<160&&L.length>1){titRel=t0.trim();L.shift()}
+  const t0=L[0]||'',mt=t0.match(/^T[íi]tulo\s*:\s*(.+)$/i);if(mt){titRel=mt[1].trim();L.shift()}else if(ehCaixaAlta(t0)&&t0.length<160&&L.length>1){titRel=t0.trim();L.shift();
+   /* título em maiúsculas que continua na linha seguinte (ex.: "…DA NPA" / "Nº 07/ACI/2024") */
+   while(L.length>1&&L[0].length<120&&!/^recomenda-se/i.test(L[0])&&maiusc(L[0]))titRel+=' '+L.shift().trim()}
+  if(titRel)titRel=fraseCase(titRel.replace(/^[–—-]\s*/,''),sigl);
   /* alíneas: linhas que começam com a), b), c)… em sequência */
   const al=[];let pre=[],ca=null;L.forEach(l=>{const m=l.match(/^([a-z])\)\s+(.*)$/);if(m&&m[1].charCodeAt(0)===97+al.length){ca={l:m[1],L:[m[2]]};al.push(ca)}else if(ca)ca.L.push(l);else pre.push(l)});
   const preT=juntaLinhas(pre),dPre=destDe(preT);
