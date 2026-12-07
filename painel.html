@@ -626,7 +626,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="s-head"><div>
     <div class="s-kicker">Planejamento</div>
     <h2 class="s-title">Elaboração do PAINT <span class="x-pano1">2027</span></h2>
-    <p class="s-sub">Cronograma previsto no PAINT <span class="x-pano">2026</span>. A situação de cada etapa é calculada pela data da planilha.</p>
+    <p class="s-sub">Cronograma previsto no PAINT <span class="x-pano">2026</span>. A situação de cada fase é calculada pela data da planilha.</p>
   </div></div>
   <div class="s-body"><div class="s-fit">
     <div class="p27-next" id="p27-next"></div>
@@ -1107,7 +1107,7 @@ PT.drawDetail = () => {
     const FO = { 'PLANEJAMENTO DAUD1': 1, 'PLANEJAMENTO': 2, 'EXECUÇÃO': 3, 'COMUNICAÇÃO': 4, 'MONITORAMENTO': 5, 'CONCLUÍDA': 6 };
     const nm = m.marco.toLowerCase(); const fd = /planejamento/.test(nm) ? 2 : /campo/.test(nm) ? 3 : /relat/.test(nm) ? 4 : 5; const fa = FO[a.fase];
     const sup = semReal && (rows.some((x) => x.ordem > m.ordem && x.realizado) || (/t[ée]rmino planejamento/.test(nm) && rows.some((x) => /briefing planejamento chefe/i.test(x.marco) && x.realizado)) || (/t[ée]rmino dos trabalhos/.test(nm) && /debriefing/i.test(a.situacao)) || (fa != null && (/^in/.test(nm) ? fa >= fd : fa > fd)));
-    if (semReal) { s = sup ? 'Etapa superada' : (m.previsto && m.previsto < PT.REF ? 'Data de referência' : 'Previsto'); c = sup ? 'var(--color-ok)' : 'var(--cds-chart-muted)'; }
+    if (semReal) { s = sup ? 'Fase superada' : (m.previsto && m.previsto < PT.REF ? 'Data de referência' : 'Previsto'); c = sup ? 'var(--color-ok)' : 'var(--cds-chart-muted)'; }
     else if (m.realizado) { s = d > 0 ? 'Realizado com atraso' : 'Realizado'; c = d > 0 ? 'var(--color-warn)' : 'var(--color-ok)'; }
     else if (m.previsto && m.previsto < PT.REF) { s = 'Pendente vencido'; c = 'var(--color-bad)'; }
     else if (m.previsto) { s = 'Previsto'; c = 'var(--cds-chart-muted)'; }
@@ -1207,10 +1207,10 @@ function desenharPaint() {
     const t = document.createElement('div'); const t1 = document.createElement('div'); t1.className = 't'; t1.textContent = `Próximo prazo: ${prox[1]}`;
     const t2 = document.createElement('div'); t2.className = 's'; t2.textContent = dd === 0 ? 'vence hoje' : `faltam ${dd} dias`;
     t.append(t1, t2); nx.append(d, t);
-  } else nx.textContent = 'Todas as etapas do cronograma já passaram da data prevista.';
+  } else nx.textContent = 'Todas as fases do cronograma já passaram da data prevista.';
   document.getElementById('p27').replaceChildren(...PAINT27.map(([fase, l], i) => {
     const f = document.createElement('div'); f.className = 'p27-f';
-    const n = document.createElement('div'); n.className = 'n'; n.textContent = `Etapa ${i + 1}`;
+    const n = document.createElement('div'); n.className = 'n'; n.textContent = `Fase ${i + 1}`;
     const h = document.createElement('h4'); h.textContent = fase; f.append(n, h);
     l.forEach(([d, t]) => {
       const it = document.createElement('div'); it.className = 'p27-i';
@@ -1626,10 +1626,10 @@ function desenharMapa() {
   if (!pts.length) sb.append('text').attr('class', 'map-sub').attr('x', 10).attr('y', 24).text('Nenhuma auditoria em localidade brasileira.');
 }
 
-/* Marcos só com data de referência (sem coluna de realizado): a etapa é dada como superada quando
+/* Marcos só com data de referência (sem coluna de realizado): a fase é dada como superada quando
    (a) algum marco posterior com coluna de realizado já foi realizado,
    (b) o marco que a evidencia foi realizado (ex.: briefing do Chefe SCAIG/CENCIAR encerra o planejamento), ou
-   (c) a fase atual da auditoria já está adiante da etapa (para "Início": já entrou na fase; para "Término": já passou dela). */
+   (c) a fase atual da auditoria já está adiante da fase (para "Início": já entrou na fase; para "Término": já passou dela). */
 const FASE_ORD = { 'A INICIAR': 0, 'PLANEJAMENTO DAUD1': 1, 'PLANEJAMENTO': 2, 'EXECUÇÃO': 3, 'COMUNICAÇÃO': 4, 'MONITORAMENTO': 5, 'CONCLUÍDA': 6 };
 function refSuperado(m, a, M) {
   const mesma = M.filter((x) => x.sigla === m.sigla);
@@ -1701,7 +1701,7 @@ function montarExtras(modo) {
     });
     esq.append(meta);
     if (pz) { const o = el('div', 'f-obj'); o.append(el('b', '', 'Objetivo (PAINT ' + (PFX().ano || '') + ')'), el('div', '', pz.obj)); esq.append(o); }
-    if (!window.__BASE) esq.append(el('p', 'pt-note', 'Início e término de fases não têm coluna de realizado na planilha: aparecem como "sem registro" e nunca como vencidos. Ficam como "Etapa superada" quando um marco posterior foi realizado, quando o marco que encerra a etapa foi realizado (ex.: briefing do Chefe SCAIG/CENCIAR) ou quando a auditoria já avançou de fase.'));
+    if (!window.__BASE) esq.append(el('p', 'pt-note', 'Início e término de fases não têm coluna de realizado na planilha: aparecem como "sem registro" e nunca como vencidos. Ficam como "Fase superada" quando um marco posterior foi realizado, quando o marco que encerra a fase foi realizado (ex.: briefing do Chefe SCAIG/CENCIAR) ou quando a auditoria já avançou de fase.'));
     const w = el('div', 'tv-wrap'); const t = el('table', 'tv-table f-table'); w.append(t); gr.append(w);
     const hr = el('tr'); ['#', 'Marco', 'Previsto', 'Realizado', 'Desvio (dias)', 'Situação'].forEach((c, j) => hr.append(el('th', j === 0 || j === 4 ? 'num' : '', c)));
     t.append(el('thead')); t.tHead.append(hr); const tb = el('tbody'); t.append(tb);
@@ -1711,7 +1711,7 @@ function montarExtras(modo) {
       if (m.semReal) {
         // marco só com data de referência (a planilha não tem coluna de realizado): nunca é "vencido"
         const depois = refSuperado(m, a, M);
-        if (depois) { s = 'Etapa superada'; cc = 'var(--color-ok)'; }
+        if (depois) { s = 'Fase superada'; cc = 'var(--color-ok)'; }
         else if (m.previsto && m.previsto < PT.REF) { s = 'Data de referência'; cc = 'var(--cds-chart-muted)'; }
         else if (m.previsto) { s = 'Previsto'; cc = 'var(--cds-chart-muted)'; } else { s = 'Sem data'; cc = 'var(--cds-chart-muted)'; }
       } else if (m.realizado) { s = d > 0 ? 'Realizado com atraso' : 'Realizado'; cc = d > 0 ? 'var(--color-warn)' : 'var(--color-ok)'; }
@@ -1948,11 +1948,11 @@ addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.fil
    A página principal abre este painel com "#base" e manda um "pacote" com as auditorias já calculadas
    (por postMessage, quando aberto dentro da página, ou pelo localStorage "painel-base", quando aberto em nova aba). */
 window.MODO_BASE = /[#&]base\b/.test(location.hash);
-const BASE_FASES = [['A INICIAR', 'Aguardando início'], ['FASE PREPARATÓRIA', 'Fase Preparatória'], ['PLANEJAMENTO', 'Planejamento'], ['EXECUÇÃO', 'Execução'],
+const BASE_FASES = [['A INICIAR', 'Aguardando início'], ['FASE PREPARATÓRIA', 'Preparatória'], ['PLANEJAMENTO', 'Planejamento'], ['EXECUÇÃO', 'Execução'],
   ['COMUNICAÇÃO', 'Comunicação dos resultados'], ['MONITORAMENTO', 'Monitoramento'], ['CONCLUÍDA', 'Concluída'], ['CANCELADA', 'Cancelada']];
-const BASE_ETAPA = { 'Aguardando início': 'A INICIAR', 'Início atrasado': 'A INICIAR', 'Fase Preparatória': 'FASE PREPARATÓRIA', 'Planejamento': 'PLANEJAMENTO',
+const BASE_ETAPA = { 'Aguardando início': 'A INICIAR', 'Início atrasado': 'A INICIAR', 'Preparatória': 'FASE PREPARATÓRIA', 'Planejamento': 'PLANEJAMENTO',
   'Execução': 'EXECUÇÃO', 'Comunicação dos resultados': 'COMUNICAÇÃO', 'Monitoramento': 'MONITORAMENTO', 'Concluída': 'CONCLUÍDA', 'Cancelada': 'CANCELADA' };
-const GANTT_FASES = ['Fase Preparatória', 'Planejamento', 'Execução', 'Comunicação dos resultados', 'Monitoramento'];
+const GANTT_FASES = ['Preparatória', 'Planejamento', 'Execução', 'Comunicação dos resultados', 'Monitoramento'];
 const diasEntre = (a, b) => Math.round((Date.parse(a + 'T12:00:00Z') - Date.parse(b + 'T12:00:00Z')) / 864e5);
 const titulo = (s) => String(s || '—').trim().toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase());
 
@@ -2053,7 +2053,7 @@ function iniciarBase() {
   const ch = document.getElementById('ch-hh'); if (ch) ch.closest('.pt-card').querySelector('h3').textContent = 'Homem-hora previsto por tarefa';
   const sub = document.querySelector('#s-hh .s-sub'); if (sub) sub.textContent = 'Homem-hora das auditorias cadastradas no controle e o modelo de homem-hora por auditoria definido no PAINT.';
   const sg = document.querySelector('#s-gantt .s-sub'); if (sg) sg.innerHTML = 'Barra fina: da primeira à última data prevista da fase. Barra cheia: da primeira à última data realizada (aberta até hoje se a fase não terminou). Linha vertical: hoje (<span class="x-hoje"></span>).';
-  const sp = document.querySelector('#s-pipe .s-sub'); if (sp) sp.textContent = 'Cada cartão é uma auditoria na etapa atual, com os dias até a data prevista da próxima tarefa (negativo = vencido).';
+  const sp = document.querySelector('#s-pipe .s-sub'); if (sp) sp.textContent = 'Cada cartão é uma auditoria na fase atual, com os dias até a data prevista da próxima tarefa (negativo = vencido).';
   let L = null; try { L = JSON.parse(localStorage.getItem('painel-base') || 'null'); } catch (e) { /* */ }
   /* Atualização automática (06/11; v8.1 em 10/11: também DURANTE a apresentação — pedido do usuário):
      - dados novos: refaz as telas por baixo e, se estiver apresentando, mostra de novo a tela atual (sem sair da apresentação);
