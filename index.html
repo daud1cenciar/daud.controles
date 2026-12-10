@@ -418,6 +418,11 @@ html.ro #novo,html.ro #ctBtn,html.ro #aCfg,html.ro #aMat,html.ro #aNovo,html.ro 
 :root[data-theme="dark"] #roTag{background:#3a2c14;color:#f0c98a;border-color:#6b4f1e}
 html.ro .pg-tabs [data-page="auditorias"],html.ro .pg-tabs [data-page="achados"],html.ro .pg-tabs [data-page="equipe"]{display:none!important}
 /* consulta pública sem login (v1.15.0, 06/12): só Datas e Prazos, Painéis de Gestão e Indicadores; nada que edite ou exporte */
+/* v1.18.0: filtros dos indicadores — vertentes à esquerda, anos à direita */
+.ind-flt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:4px}
+.ind-flt .ind-anos{margin-left:auto}
+#inRf .ind-rf{margin-bottom:0}
+#inRf .ds-anos[aria-label="Filtrar por ano"]{justify-content:flex-end;margin-left:auto;width:max-content}
 /* v1.17.0: prazos por tipo */
 #ppTb .pp-dif{background:#fff4d6;border-color:#d9a400}
 .pp-t{font-size:12px;font-weight:600}
@@ -1053,7 +1058,7 @@ const XL= {
 
 
 /* ===== Identidade do app ===== */
-const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 1.17.0 - 07/12/2026'};
+const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 1.18.0 - 08/12/2026'};
 document.title=APP.nome;document.getElementById('appNome').textContent=APP.nome;document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Regras dos avisos por e-mail (o mesmo código roda na página e no Google Apps Script) =====
@@ -2939,7 +2944,7 @@ function eqAloca(modo,ids){const R={};/* R[id][AAAA-MM] = {h, pv, por:{audId:h}}
 function eqCap(x,y){/* por mês: dias úteis livres, teto e meta */
  const C=eqC(),A=eqAno(y),M=[];let livAno=0;
  for(let m=0;m<12;m++){const ini=`${y}-${String(m+1).padStart(2,'0')}-01`,fim=eqS(new Date(+y,m+1,0,12));const D=eqDias(ini,fim).filter(s=>!eqIndisp(x,s));M.push({liv:D.length,teto:D.length*C.horasDia});livAno+=D.length}
- const metaAno=A.meta*(1-A.reserva/100);M.forEach(c=>c.meta=livAno?metaAno*c.liv/livAno:0);return{M,metaAno,livAno}}
+ const metaAno=A.meta*(1-A.reserva/100);M.forEach(c=>{c.meta=livAno?metaAno*c.liv/livAno:0;c.metaBruta=livAno?A.meta*c.liv/livAno:0});return{M,metaAno,livAno}}  /* v1.17.0: metaBruta = meta anual SEM descontar a reserva (indicador de ocupação) */
 
 /* --- sugestão de auditores para uma auditoria --- */
 function eqNorm(s){return norm(String(s||'')).replace(/[^a-z0-9]/g,'')}
@@ -2975,7 +2980,7 @@ function eqEscala(){const ch=`<div class="eq-cab">${eqAnoChips()}<div class="eq-
  if(EQ_SEL&&!L.some(a=>String(a.id)===String(EQ_SEL)))EQ_SEL=null;if(!EQ_SEL&&L.length)EQ_SEL=String(L[0].id);
  const lista=L.map(a=>{const n=eqContam(a).length,{total}=eqFases(a),cd=eqMembros(a).find(m=>m.p==='coord');const imp=eqMembros(a).some(m=>eqImped(eqAud(m.id),a,(eqFases(a).F[0]||{}).ini));
   const bx=norm([curto(a),a.cancelada?'cancelada':'',a.titulo,a.unidade,tipoTxt(a),vertDe(a),a.tipo,a.coordenador,a.auxiliar,a.auxiliar2,...eqMembros(a).map(m=>eqNome(eqAud(m.id)))].filter(Boolean).join(' '));
-  return`<button type="button" class="eq-it${String(a.id)===EQ_SEL?' on':''}${a.cancelada?' eq-cx':''}" data-eqsel="${a.id}" data-eqbx="${esc(bx)}"${eqBuscaOk(bx)?'':' hidden'}><b>${esc(curto(a))}${a.cancelada?' <span class="late">cancelada</span>':''}${(()=>{const P=eqPendHoras(a);if(!P.length)return'';const at=P.some(p=>p.atr);return` <span class="eq-pend ${at?'eq-pend-r':'eq-pend-y'}" title="${esc(P.map(p=>`Horas realizadas de ${p.nome}: pedido enviado em ${dt(p.env)}, resposta até ${dt(p.prazo)}${p.atr?' (prazo vencido)':''}`).join('\n'))}">⚠</span>`})()}</b><span>${esc(tipoTxt(a)||'—')} · ${eqH(total)} h</span><span class="${n?'':'late'}">${n?`${n} na conta de horas${cd?'':' · sem coordenador'}`:'sem equipe'}${imp?' · ⚠ impedimento':''}</span></button>`}).join('')||'<p class="sub">Nenhuma auditoria neste ano.</p>';
+  return`<button type="button" class="eq-it${String(a.id)===EQ_SEL?' on':''}${a.cancelada?' eq-cx':''}" data-eqsel="${a.id}" data-eqbx="${esc(bx)}"${eqBuscaOk(bx)?'':' hidden'}><b>${esc(curto(a))}${a.cancelada?' <span class="late">cancelada</span>':''}${(()=>{const P=eqPendHoras(a);if(!P.length)return'';const at=P.some(p=>p.atr);return` <span class="eq-pend ${at?'eq-pend-r':'eq-pend-y'}" title="${esc(P.map(p=>`Horas realizadas de ${p.nome}: pedido enviado ${p.sinc?'até '+dt(p.env)+' (data exata não registrada)':'em '+dt(p.env)}, resposta até ${dt(p.prazo)}${p.atr?' (prazo vencido)':''}`).join('\n'))}">⚠</span>`})()}</b><span>${esc(tipoTxt(a)||'—')} · ${eqH(total)} h</span><span class="${n?'':'late'}">${n?`${n} na conta de horas${cd?'':' · sem coordenador'}`:'sem equipe'}${imp?' · ⚠ impedimento':''}</span></button>`}).join('')||'<p class="sub">Nenhuma auditoria neste ano.</p>';
  const nV=L.filter(a=>eqBuscaOk(norm([curto(a),a.cancelada?'cancelada':'',a.titulo,a.unidade,tipoTxt(a),vertDe(a),a.tipo,a.coordenador,a.auxiliar,a.auxiliar2,...eqMembros(a).map(m=>eqNome(eqAud(m.id)))].filter(Boolean).join(' ')))).length;
  return ch+`<div class="eq-esc"><div class="eq-lcol"><div class="eq-busca"><span class="eq-bf"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><input class="in" type="text" id="eqBusca" value="${esc(EQ_BUSCA)}" placeholder="Filtrar por tipo, vertente ou membro" aria-label="Filtrar auditorias por tipo, vertente ou membro" autocomplete="off"><button type="button" class="eq-bx" id="eqBuscaX" title="Limpar filtro" aria-label="Limpar filtro"${EQ_BUSCA?'':' hidden'}>×</button></span><span class="sub" id="eqBuscaN">${EQ_BUSCA.trim()?`${nV} de ${L.length}`:''}</span></div><div class="eq-lista">${lista}<p class="sub" id="eqBusca0"${EQ_BUSCA.trim()&&!nV?'':' hidden'}>Nenhuma auditoria com esse filtro.</p></div></div><div class="eq-det">${EQ_SEL?eqDet(DADOS.auditorias.find(a=>String(a.id)===EQ_SEL)):''}</div></div>`}
 function eqDet(a){if(!a)return'';const {fonte,total,F}=eqFases(a),M=eqMembros(a),n=eqContam(a).length,C=eqC(),esp=(a.equipe&&a.equipe.esp)||[];
@@ -3002,7 +3007,7 @@ ${(()=>{const QA=eqAuxQ(a),Q=eqContam(a).concat(QA);if(!Q.length||!F.length)retu
  /* v1.12.0: linha DAUD — só base de dados (não entra em total, capacidade nem gráfico) */
  const dV=F.map(f=>eqHr(a,'DAUD',f.f)),dP=F.map(f=>eqDaudEtapa(a,f.f)),dT=dV.some(v=>v!=null);
  const sgD=eqSetor(a),lnD=`<tr class="eq-daudr"><td class="dn">${sgD} <span class="sub" title="Horas da ${sgD}: só base de dados (não entram na capacidade nem nos gráficos)">(base de dados)</span></td>${F.map((f,i)=>`<td><input class="in pp" type="number" min="0" step="0.5" inputmode="decimal" data-eqhr="DAUD" data-fase="${f.f}" value="${dV[i]==null?'':dV[i]}" placeholder="${dP[i]}" title="Previsto (Horas-base – Estudos): ${dP[i]} h"></td>`).join('')}<td class="n"><b>${dT?eqH(dV.reduce((s,v)=>s+(v||0),0)):'—'}</b><span class="sub"> / ${eqH(dP.reduce((s,v)=>s+v,0))}</span></td><td></td></tr>`;
- return`<div class="eq-hrh"><h3>Horas realizadas</h3><label class="btn" title="Planilha .xlsx do pedido de horas, preenchida pela equipe">Importar planilha<input type="file" accept=".xlsx" id="eqImpHr" hidden></label></div>${eqImpTela(a)}${eqPendHoras(a).map(p=>`<p class="eq-pendb ${p.atr?'eq-pend-r':'eq-pend-y'}">⚠ <b>Horas realizadas de ${esc(p.nome)} pendentes</b> — pedido enviado por e-mail em ${dt(p.env)}; resposta ${p.atr?`venceu em ${dt(p.prazo)}`:`até ${dt(p.prazo)}`}. O alerta some quando as horas de todos os membros nessa fase forem lançadas ou importadas (quem não trabalhou na fase: digite 0).</p>`).join('')}<p class="sub">Lance as horas de fato empregadas por pessoa em cada fase. O número cinza é o previsto. Os Auxiliares Técnicos também lançam, para formar o histórico, mas as horas deles ficam fora da divisão do PAINT: o previsto deles é ${eqH((1-C.auxFr)/C.auxFr*100)}% do HH da fase (o PAINT valendo ${eqH(C.auxFr*100)}% do total com o auxiliar)${QA.length>1?`, dividido entre os ${QA.length}`:''}. Membros em treinamento não entram.${a.cancelada?' <b>Auditoria cancelada:</b> contam só as horas já lançadas; para o Auxiliar Técnico ela também não entra na quantidade de auditorias.':''}</p><div class="eq-hrw"><table class="dtab eq-hr"><thead><tr><th>Nome</th>${F.map(f=>`<th>${esc(f.nome)}</th>`).join('')}<th class="n">Realizado / previsto</th><th class="n">Diferença</th></tr></thead><tbody>${lnA}${sub('Subtotal auditores',sE.a,tE.a,tR,tP)}${QA.length?lnX+sub('Subtotal Auxiliares Técnicos',sE.x,tE.x,aR,aP,'eq-axr'):''}${lnD}</tbody><tfoot>${(()=>{const dS=dV.reduce((s2,v)=>s2+(v||0),0),dPs=dP.reduce((s2,v)=>s2+v,0),tem=tE.a||tE.x||dT;return sub(`Total geral<span class="sub" style="display:block;font-weight:400">auditores + AT + ${sgD}</span>`,F.map((f,i)=>sE.a[i]+sE.x[i]+(dV[i]||0)),tem,tR+aR+dS,tP+aP+dPs,'eq-tot')})()}</tfoot></table></div>${QA.length?'<p class="sub">(AT) = Auxiliar Técnico.</p>':''}`})()}
+ return`<div class="eq-hrh"><h3>Horas realizadas</h3><label class="btn" title="Planilha .xlsx do pedido de horas, preenchida pela equipe">Importar planilha<input type="file" accept=".xlsx" id="eqImpHr" hidden></label></div>${eqImpTela(a)}${eqPendHoras(a).map(p=>`<p class="eq-pendb ${p.atr?'eq-pend-r':'eq-pend-y'}">⚠ <b>Horas realizadas de ${esc(p.nome)} pendentes</b> — pedido enviado por e-mail ${p.sinc?'até '+dt(p.env)+' (a data exata do envio não ficou registrada)':'em '+dt(p.env)}; resposta ${p.atr?`venceu em ${dt(p.prazo)}`:`até ${dt(p.prazo)}`}. O alerta some quando as horas de todos os membros nessa fase forem lançadas ou importadas (quem não trabalhou na fase: digite 0).</p>`).join('')}<p class="sub">Lance as horas de fato empregadas por pessoa em cada fase. O número cinza é o previsto. Os Auxiliares Técnicos também lançam, para formar o histórico, mas as horas deles ficam fora da divisão do PAINT: o previsto deles é ${eqH((1-C.auxFr)/C.auxFr*100)}% do HH da fase (o PAINT valendo ${eqH(C.auxFr*100)}% do total com o auxiliar)${QA.length>1?`, dividido entre os ${QA.length}`:''}. Membros em treinamento não entram.${a.cancelada?' <b>Auditoria cancelada:</b> contam só as horas já lançadas; para o Auxiliar Técnico ela também não entra na quantidade de auditorias.':''}</p><div class="eq-hrw"><table class="dtab eq-hr"><thead><tr><th>Nome</th>${F.map(f=>`<th>${esc(f.nome)}</th>`).join('')}<th class="n">Realizado / previsto</th><th class="n">Diferença</th></tr></thead><tbody>${lnA}${sub('Subtotal auditores',sE.a,tE.a,tR,tP)}${QA.length?lnX+sub('Subtotal Auxiliares Técnicos',sE.x,tE.x,aR,aP,'eq-axr'):''}${lnD}</tbody><tfoot>${(()=>{const dS=dV.reduce((s2,v)=>s2+(v||0),0),dPs=dP.reduce((s2,v)=>s2+v,0),tem=tE.a||tE.x||dT;return sub(`Total geral<span class="sub" style="display:block;font-weight:400">auditores + AT + ${sgD}</span>`,F.map((f,i)=>sE.a[i]+sE.x[i]+(dV[i]||0)),tem,tR+aR+dS,tP+aP+dPs,'eq-tot')})()}</tfoot></table></div>${QA.length?'<p class="sub">(AT) = Auxiliar Técnico.</p>':''}`})()}
 `}
 
 function eqCapTela(){const y=EQ_ANO||eqAnoAtual(),A=eqAno(y),C=eqC(),AL=EQ_MODO==='prev'?EQ_AL:eqAloca(EQ_MODO),MOD=`<div class="eq-mod" role="group">${[['prev','Previsto'],['real','Realizado'],['dif','Diferença']].map(([k,t])=>`<button type="button" data-eqmod="${k}" aria-pressed="${EQ_MODO===k}">${t}</button>`).join('')}</div>`;const X=eqAtivos().filter(x=>eqFun(x)!=='Auxiliar').sort(eqOrdHier);
@@ -3250,7 +3255,7 @@ function eqImpTela(a){const I=EQ_IMP;if(!I||String(I.aud)!==String(a.id))return 
    Pendente enquanto ninguém da equipe (a linha DAUD não conta) tiver horas realizadas lançadas na fase; amarelo até o prazo, vermelho depois. */
 function eqPendHoras(a){const P=DADOS.pedidosHoras||{},out=[];
  EQ_FASES.forEach(([f,nome])=>{const p=P[a.id+'|'+f];if(!p)return;const ids=eqMembros(a).filter(m=>!m.t).map(m=>m.id);  /* v1.14.0: só some quando TODOS os membros (fora os em treinamento) tiverem horas lançadas, 0 incluído */
-  if(ids.length&&ids.every(id=>eqHr(a,id,f)!=null))return;out.push({f,nome,env:p.env||'',prazo:p.prazo||'',atr:!!(p.prazo&&hoje()>p.prazo)})});return out}
+  if(ids.length&&ids.every(id=>eqHr(a,id,f)!=null))return;out.push({f,nome,env:p.env||'',prazo:p.prazo||'',sinc:!!p.sinc,atr:!!(p.prazo&&hoje()>p.prazo)})});return out}
 /* v1.12.0: triângulo na aba Equipe (cor dos ícones) quando alguma auditoria tem pedido de horas com prazo vencido */
 function eqNavAlerta(){const e=$('eqNavAl');if(!e)return;let v=false;try{v=(DADOS.auditorias||[]).some(a=>eqPendHoras(a).some(p=>p.atr))}catch(x){}e.hidden=!v}
 {const r0=render;render=function(){const x=r0.apply(this,arguments);try{eqNavAlerta()}catch(e){}return x}}
@@ -3508,7 +3513,7 @@ const IND_QUADROS=[
  W=>indRecs(W),
  W=>indHoras(W),
  W=>indOcup(W),
- W=>{const R=DADOS.auditorias.filter(a=>!a.cancelada).map(a=>({id:a.id,sg:curto(a)})),o=dshRf(R,W);return dshPainel('inRf','Término do campo → Envio do RF',o.sub,o.corpo)}
+ W=>{if(IND_RFVERT&&!indVerts().includes(IND_RFVERT))IND_RFVERT='';const R=DADOS.auditorias.filter(a=>!a.cancelada&&(!IND_RFVERT||vertDe(a)===IND_RFVERT)).map(a=>({id:a.id,sg:curto(a)})),o=dshRf(R,W);let cp=o.corpo,an='';const mm=cp.match(/<div class="ds-anos" role="group" aria-label="Filtrar por ano">[\s\S]*?<\/div>/);if(mm){an=mm[0].replace('class="ds-anos"','class="ds-anos ind-anos"');cp=cp.replace(mm[0],'')}return dshPainel('inRf','Término do campo → Envio do RF',o.sub,`<div class="ind-flt">${indVChips(IND_RFVERT,'data-indrfvt')}${an}</div>`+cp)}
 ];
 /* Indicador 1 (pedido do usuário 04/12): fases principais concluídas × previstas, acumulado no ano.
    Fases: Planejamento, Execução e Comunicação dos resultados (a auditoria se encerra na Comunicação; Monitoramento não entra — 04/12) — só avaliações não canceladas.
@@ -3518,20 +3523,23 @@ const IND_QUADROS=[
    Y = dessas, as concluídas até o fim de M. Indicador = Y/X. Meta fixa de 90% (IND_META). */
 const IND_META=0.9;let IND_FANO='';
 function indFasesDados(){const out=[];
- DADOS.auditorias.filter(a=>!a.cancelada&&kindOf(a)==='av').forEach(a=>{usaLista('av');
+ /* v1.18.0 (08/12, pedido do usuário): todas as auditorias com tarefas — avaliações e consultorias com lista própria (assessoramento,
+    treinamento); as consultorias simples (só início/fim) ficam fora, porque não têm fases. Botões de vertente no quadro. */
+ const LANT=LISTA;DADOS.auditorias.filter(a=>!a.cancelada&&!ehSimples(a)).forEach(a=>{usaLista(kindOf(a));
   [PL,EX,CO].forEach(f=>{const T=DOCS.filter(d=>d.fase===f);if(!T.length)return;const P=T.map(d=>doc(a,d.k).plan).filter(Boolean);if(!P.length)return;
    const E=T.map(d=>doc(a,d.k).exec);out.push({a,sg:curto(a),f,prev:P.sort().pop(),real:E.every(Boolean)?E.sort().pop():''})})});
- return out}
+ usaLista(LANT);return out}
 function indFases(W){
- const L=indFasesDados(),hj=hoje(),anoH=hj.slice(0,4),anos=[...new Set(L.map(x=>x.prev.slice(0,4)))].sort();
+ if(IND_FVERT&&!indVerts().includes(IND_FVERT))IND_FVERT='';const vch=indVChips(IND_FVERT,'data-indfvt');
+ const L=indFasesDados().filter(x=>!IND_FVERT||vertDe(x.a)===IND_FVERT),hj=hoje(),anoH=hj.slice(0,4),anos=[...new Set(L.map(x=>x.prev.slice(0,4)))].sort();
  if(!IND_FANO||!anos.includes(IND_FANO))IND_FANO=anos.includes(anoH)?anoH:(anos[anos.length-1]||anoH);
  const y=IND_FANO,ate=y===anoH?+hj.slice(5,7)-1:(y>anoH?-1:11),pts=[];
  for(let m=0;m<=ate;m++){const mc=y===anoH&&m===ate,fim=mc?hj:y+'-'+String(m+1).padStart(2,'0')+'-31';
   const due=L.filter(x=>x.prev.slice(0,4)===y&&x.prev<=fim),ok=due.filter(x=>x.real&&x.real<=fim);
   pts.push({m,mc,X:due.length,Y:ok.length,v:due.length?ok.length/due.length:null,pend:due.filter(x=>!(x.real&&x.real<=fim))})}
- const chips=`<div class="ds-anos" role="group" aria-label="Ano">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indano="${a}" aria-pressed="${a===y}">${a}</button>`).join('')}</div>`;
+ const chips=`<div class="ind-flt">${vch}<div class="ds-anos ind-anos" role="group" aria-label="Ano">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indano="${a}" aria-pressed="${a===y}">${a}</button>`).join('')}</div></div>`;
  const vals=pts.filter(p=>p.v!=null);
- if(!vals.length)return dshPainel('inFa','Acompanhamento da execução do PAINT',`Acumulado no ano de ${y}. Meta: ${Math.round(IND_META*100)}%.`,chips+dshVazio('Nenhuma fase com fim previsto em '+y+' até agora.'));
+ if(!vals.length)return dshPainel('inFa','Acompanhamento da execução do PAINT',`Acumulado no ano de ${y}. Meta: ${Math.round(IND_META*100)}%.`,chips+dshVazio('Nenhuma fase com fim previsto em '+y+(IND_FVERT?' nas auditorias de '+IND_FVERT:'')+' até agora.'));
  const H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/12,mx=1,ys=v=>pt+(H-pt-pb)*(1-v/mx),xs=m=>pl+cw*m+cw/2,pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%';
  let svg=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Acompanhamento da execução do PAINT: percentual acumulado de fases concluídas em relação às previstas, por mês, com a meta de ${Math.round(IND_META*100)}%">`;
  [0,.25,.5,.75,1].forEach(v=>{svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${v*100}%</text>`});
@@ -3544,7 +3552,7 @@ function indFases(W){
   svg+=`<g data-tip="${esc(tip)}"><rect x="${xs(p.m)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" fill="transparent"/><circle cx="${xs(p.m)}" cy="${ys(p.v)}" r="4.5" fill="${abaixo?'#C0392B':'#2E7D4F'}" stroke="#fff" stroke-width="1.5"/><text class="ds-vl" x="${xs(p.m)}" y="${ys(p.v)+(p.v<IND_META?17:-9)}" text-anchor="middle" font-size="11">${Math.round(p.v*100)}%</text></g>`});
  svg+='</svg>';
  const u=vals[vals.length-1];
- const sub=`Fases das avaliações (Planejamento, Execução e Comunicação dos resultados), acumulado no ano: em cada mês, fases concluídas até o fim do mês ÷ fases que deveriam estar concluídas (fim previsto) de janeiro até ele; no mês corrente, até hoje. ${y}, até ${u.mc?dt(hj):DSH_MES[u.m]}: <b>${u.Y} de ${u.X} (${pc(u.v)})</b> — meta ${Math.round(IND_META*100)}%.`;
+ const sub=`Fases das auditorias ${IND_FVERT?'de '+IND_FVERT:'(avaliações e consultorias com tarefas)'} (Planejamento, Execução e Comunicação dos resultados), acumulado no ano: em cada mês, fases concluídas até o fim do mês ÷ fases que deveriam estar concluídas (fim previsto) de janeiro até ele; no mês corrente, até hoje. ${y}, até ${u.mc?dt(hj):DSH_MES[u.m]}: <b>${u.Y} de ${u.X} (${pc(u.v)})</b> — meta ${Math.round(IND_META*100)}%.${IND_FVERT?'':' Use os botões para ver uma vertente só.'}`;
  return dshPainel('inFa','Acompanhamento da execução do PAINT',sub,chips+svg)}
 /* Indicador 2 (pedido do usuário 04/12): recomendações implementadas, MENSAL (não acumulado). Base = achados da aba Achados
    (cada achado = uma recomendação) com resultado final: Finalizado Preliminar e Recomendação implementada = 1;
@@ -3556,21 +3564,22 @@ const recClasse=s=>{const n=norm(s||'');if(!n)return'';if(/nao implementad/.test
 function indRecsDados(){const out=[];
  /* v1.15.0 (04/12): soma também as recomendações da aba Benefícios (foco do usuário): Implementada no Preliminar = 1 (mês do Envio do RF),
     Implementada = 1, Implementada Parcialmente = 0,5, Não Implementada = 0 (mês do Término do monitoramento); Monitoramento ainda não conta */
- const pon=(x,c,orig)=>{const a=audDe(x.aud);if(!a||a.cancelada)return;const k=c==='fprel'?'rf_envio':'mon_fim',d=a.docs&&a.docs[k]&&a.docs[k].exec||'';if(!d)return;
+ const pon=(x,c,orig)=>{const a=audDe(x.aud);if(!a||a.cancelada||(IND_RVERT&&vertDe(a)!==IND_RVERT))return;const k=c==='fprel'?'rf_envio':'mon_fim',d=a.docs&&a.docs[k]&&a.docs[k].exec||'';if(!d)return;
   out.push({x,a,sg:curto(a),c,d,orig,p:c==='nao'?0:c==='parc'?0.5:1})};
  (DADOS.recomendacoes||[]).forEach(x=>{const n=norm(x.situacao||''),c=/nao implementad/.test(n)?'nao':/preliminar/.test(n)?'fprel':/parcial/.test(n)?'parc':/implementad/.test(n)?'impl':'';if(c)pon(x,c,'ben')});
  (DADOS.achados||[]).forEach(x=>{if(!achRec(x))return;const c=recClasse(x.situacao);if(c)pon(x,c,'ach')});
  return out}
 function indRecs(W){
+ if(IND_RVERT&&!indVerts().includes(IND_RVERT))IND_RVERT='';const vch=indVChips(IND_RVERT,'data-indrvt');
  const L=indRecsDados(),hj=hoje(),anoH=hj.slice(0,4),anos=[...new Set(L.map(r=>r.d.slice(0,4)))].sort(),T='Recomendações implementadas';
  if(!IND_RANO||!anos.includes(IND_RANO))IND_RANO=anos.includes(anoH)?anoH:(anos[anos.length-1]||anoH);
  const y=IND_RANO,pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%',nf=v=>v.toLocaleString('pt-BR');
- const chips=`<div class="ds-anos" role="group" aria-label="Ano">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indrano="${a}" aria-pressed="${a===y}">${a}</button>`).join('')}</div>`;
+ const chips=`<div class="ind-flt">${vch}<div class="ds-anos ind-anos" role="group" aria-label="Ano">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indrano="${a}" aria-pressed="${a===y}">${a}</button>`).join('')}</div></div>`;
  const pts=DSH_MES.map((n,m)=>{const R=L.filter(r=>r.d.slice(0,7)===y+'-'+String(m+1).padStart(2,'0')),soma=R.reduce((t,r)=>t+r.p,0);
   return{m,R,n:R.length,soma,v:R.length?soma/R.length:null,cnt:k=>R.filter(r=>r.c===k).length}});
  const vals=pts.filter(p=>p.v!=null);
  const sub0=`Recomendações com resultado final — as da aba Benefícios e os achados da aba Achados marcados como recomendação (cada um = uma recomendação; os marcados "só recorrência" não entram) —, por mês, sem acumular: (Finalizado / Implementada no Preliminar + Implementada + ½ × Implementada parcialmente) ÷ total com resultado final. Mês do resultado: Envio do RF realizado (resolvidas no Preliminar) ou Término do monitoramento realizado (demais). Meta: ${Math.round(IND_RMETA*100)}%.`;
- if(!vals.length)return dshPainel('inRec',T,sub0,chips+dshVazio('Nenhuma recomendação com resultado final em '+y+'.'));
+ if(!vals.length)return dshPainel('inRec',T,sub0,chips+dshVazio('Nenhuma recomendação com resultado final em '+y+(IND_RVERT?' nas auditorias de '+IND_RVERT:'')+'.'));
  const H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/12,LO=0.8,ys=v=>pt+(H-pt-pb)*(1-(Math.max(v,LO)-LO)/(1-LO)),xs=m=>pl+cw*m+cw/2,bw=Math.min(34,cw*0.62);
  let svg=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Percentual mensal de recomendações implementadas, com a meta de ${Math.round(IND_RMETA*100)}%">`;
  [.8,.85,.9,.95,1].forEach(v=>{svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${Math.round(v*100)}%</text>`});
@@ -3590,20 +3599,22 @@ function indRecs(W){
    Acumulado no ano: Σ realizado ÷ Σ previsto até o fim de cada mês (no mês corrente, até hoje). Faixa de 90% a 110%. */
 const IND_HFX=[0.9,1.1],IND_HF=[['pl','Planejamento','#0B3D91'],['ex','Execução','#D9822B'],['co','Comunicação dos resultados','#7B4DB0']];let IND_HANO='';
 function indHorasDados(){const out=[];
- DADOS.auditorias.filter(a=>!a.cancelada&&kindOf(a)==='av').forEach(a=>{const M=eqContam(a);if(!M.length)return;
+ /* v1.18.0: consultorias também entram (botões de vertente no quadro); antes só avaliações */
+ DADOS.auditorias.filter(a=>!a.cancelada).forEach(a=>{const M=eqContam(a);if(!M.length)return;
   eqFases(a).F.forEach(f=>{if(!IND_HF.some(x=>x[0]===f.f)||!f.real||!f.fim||!(f.h>0))return;const H=M.map(m=>eqHr(a,m.id,f.f));if(H.some(h=>h==null))return;
    out.push({a,sg:curto(a),f:f.f,d:f.fim,prev:f.h,real:H.reduce((t,h)=>t+h,0)})})});
  return out}
 function indHoras(W){
  /* v1.15.0 (04/12, pedido do usuário): agrupado pelo ANO DO PAINT da auditoria (a.ano), não pelo calendário — acumula mês a mês, desde
     janeiro do ano do PAINT, as fases conforme terminam, inclusive as que terminarem no ano seguinte (o eixo se estende até lá). */
- const L=indHorasDados(),hj=hoje(),anoH=hj.slice(0,4),pa=r=>String(r.a.ano||r.d.slice(0,4)),anos=[...new Set(L.map(pa))].sort(),T='Aderência das horas ao PAINT';
+ if(IND_HVERT&&!indVerts().includes(IND_HVERT))IND_HVERT='';const vch=indVChips(IND_HVERT,'data-indhvt');
+ const L=indHorasDados().filter(r=>!IND_HVERT||vertDe(r.a)===IND_HVERT),hj=hoje(),anoH=hj.slice(0,4),pa=r=>String(r.a.ano||r.d.slice(0,4)),anos=[...new Set(L.map(pa))].sort(),T='Aderência das horas ao PAINT';
  if(!IND_HANO||!anos.includes(IND_HANO))IND_HANO=anos.includes(anoH)?anoH:(anos[anos.length-1]||anoH);
  const y=IND_HANO,pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%',hh=v=>Math.round(v).toLocaleString('pt-BR')+' h';
- const chips=`<div class="ds-anos" role="group" aria-label="Ano do PAINT">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indhano="${a}" aria-pressed="${a===y}">PAINT ${a}</button>`).join('')}</div>`;
- const sub0=`Horas realizadas ÷ horas previstas (HH do PAINT da fase, parte de coordenador e auditores), por fase — Planejamento, Execução e Comunicação dos resultados — das auditorias do PAINT escolhido. Acumula mês a mês desde janeiro do ano do PAINT, conforme as fases terminam (término realizado, com as horas de todos os membros lançadas; 0 vale), inclusive as que terminarem no ano seguinte. Faixa adequada: ${Math.round(IND_HFX[0]*100)}% a ${Math.round(IND_HFX[1]*100)}%. Acima: gastou mais que o previsto; abaixo: menos.`;
+ const chips=`<div class="ind-flt">${vch}<div class="ds-anos ind-anos" role="group" aria-label="Ano do PAINT">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indhano="${a}" aria-pressed="${a===y}">PAINT ${a}</button>`).join('')}</div></div>`;
+ const sub0=`Horas realizadas ÷ horas previstas (HH do PAINT da fase, parte de coordenador e auditores), por fase — Planejamento, Execução e Comunicação dos resultados — das auditorias do PAINT escolhido (avaliações e consultorias; use os botões para ver uma vertente só). Acumula mês a mês desde janeiro do ano do PAINT, conforme as fases terminam (término realizado, com as horas de todos os membros lançadas; 0 vale), inclusive as que terminarem no ano seguinte. Faixa adequada: ${Math.round(IND_HFX[0]*100)}% a ${Math.round(IND_HFX[1]*100)}%. Acima: gastou mais que o previsto; abaixo: menos.`;
  const LY=L.filter(r=>pa(r)===y);
- if(!LY.length)return dshPainel('inHr',T,sub0,chips+dshVazio('Nenhuma fase do PAINT '+y+' com término realizado e horas lançadas.'));
+ if(!LY.length)return dshPainel('inHr',T,sub0,chips+dshVazio('Nenhuma fase do PAINT '+y+(IND_HVERT?' ('+IND_HVERT+')':'')+' com término realizado e horas lançadas.'));
  /* meses: de janeiro do ano do PAINT até o maior entre dezembro do ano, o mês atual (se no ano seguinte) e o último término; no máximo 24 */
  const ult=[hj.slice(0,7),...LY.map(r=>r.d.slice(0,7))].sort().pop(),fimM=ult>y+'-12'?ult:y+'-12',MS=[];
  for(let k=y+'-01';k<=fimM&&MS.length<24;){MS.push(k);const a=+k.slice(0,4),m=+k.slice(5,7);k=m===12?(a+1)+'-01':a+'-'+String(m+1).padStart(2,'0')}
@@ -3632,31 +3643,38 @@ function indHoras(W){
  const leg=`<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:4px 0 6px">${S.map(x=>`<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:14px;height:3px;background:${x.c};display:inline-block;border-radius:2px"></i>${esc(x.n)}</span>`).join('')}<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:14px;height:10px;background:#2E7D4F;opacity:.25;display:inline-block"></i>faixa ${Math.round(IND_HFX[0]*100)}–${Math.round(IND_HFX[1]*100)}%</span></div>`;
  const tot=S.map(x=>{const u=x.pts.filter(p=>p.v!=null).pop();return u?`${x.n} <b>${pc(u.v)}</b>`:null}).filter(Boolean).join(' · ');
  const nAud=new Set(LY.map(r=>r.a.id)).size;
- return dshPainel('inHr',T,sub0+` PAINT ${y}: ${tot} (${LY.length} fases de ${nAud} auditorias até agora).`,chips+leg+svg)}
+ return dshPainel('inHr',T,sub0+` PAINT ${y}${IND_HVERT?' – '+IND_HVERT:''}: ${tot} (${LY.length} fases de ${nAud} auditorias até agora).`,chips+leg+svg)}
 /* Indicador 4 (pedido do usuário 04/12; refeito no mesmo dia): ocupação REALIZADA da equipe e equilíbrio entre os auditores.
    O previsto se define uma vez no PAINT; o que se acompanha no ano é o realizado (horas lançadas na aba Equipe — eqAloca('real'),
    espalhadas pelo período real da fase). Membros = coordenadores e auditores ativos com horas (previstas ou lançadas) no ano
-   (Auxiliar Técnico fora). Referência do mês = Σ meta (meta anual − reserva, rateada pelos dias úteis livres — eqCap().M.meta).
+   (Auxiliar Técnico fora). Referência do mês = Σ meta CHEIA (meta anual sem descontar a reserva, rateada pelos dias úteis livres — eqCap().M.metaBruta; v1.17.0, 08/12). Faixa 75–110%.
    Linha forte = realizado ÷ meta (até o mês atual); linha fina clara = previsto ÷ meta (referência). Barrinha = 1º ao 3º quartil do
    realizado ÷ meta de cada auditor; mínimo, máximo e quantos sem horas ficam na dica. Mês com DADO INCOMPLETO (ponto vazado) = há fase
    de alguma auditoria não cancelada passando por ele sem as horas de todos os membros lançadas.
    Equilíbrio do ano = coeficiente de variação do realizado ÷ meta de cada auditor, somado até o mês atual. */
-const IND_OFX=[0.8,1.0],IND_CV=[0.15,0.25];let IND_OANO='';
+const IND_OFX=[0.75,1.10],IND_CV=[0.15,0.25];let IND_OANO='',IND_OVERT='',IND_HVERT='',IND_FVERT='',IND_RVERT='',IND_RFVERT='';
+/* v1.18.0: botões Todas / Avaliação / Consultoria (/ Apuração) dos indicadores; attr = data-* que o clique usa */
+const indVerts=()=>['Avaliação','Consultoria','Apuração'].filter(v=>(DADOS.auditorias||[]).some(a=>vertDe(a)===v));
+const indVChips=(atual,attr)=>{const VT=indVerts();return VT.length>1?`<div class="ds-anos" role="group" aria-label="Vertente">${['',...VT].map(v=>`<button type="button" class="ds-ano${v===atual?' on':''}" ${attr}="${esc(v)}" aria-pressed="${v===atual}">${v||'Todas'}</button>`).join('')}</div>`:''};
 function indOcup(W){
  const T='Ocupação da equipe e distribuição das horas',hj=hoje(),anoH=hj.slice(0,4),X0=eqAtivos().filter(x=>eqFun(x)!=='Auxiliar');
  const pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%',hh=v=>Math.round(v).toLocaleString('pt-BR')+' h';
- const sub0=`Horas realizadas (lançadas na aba Equipe) ÷ meta de horas, por mês. Entram coordenadores e auditores com horas no ano; a meta de cada um é a meta anual menos a reserva, rateada pelos dias úteis livres. 100% = na meta. Linha forte: realizado da equipe; linha fina: previsto, só como referência. A barrinha mostra a metade do meio da equipe no realizado (do 1º ao 3º quartil) — curta = trabalho bem repartido. Ponto vazado = dado incompleto (fase em andamento ou horas ainda não lançadas). Faixa adequada: ${Math.round(IND_OFX[0]*100)}% a ${Math.round(IND_OFX[1]*100)}%. Equilíbrio do ano = coeficiente de variação do realizado entre os auditores (até ${Math.round(IND_CV[0]*100)}% bem distribuído; acima de ${Math.round(IND_CV[1]*100)}% desequilibrado).`;
+ const sub0=`Horas realizadas (lançadas na aba Equipe) ÷ meta de horas, por mês. Entram coordenadores e auditores com horas no ano; a meta de cada um é a meta anual cheia (a reserva entra na conta), rateada pelos dias úteis livres. 100% = na meta; a faixa vai além de 100% para acomodar o uso da reserva. Linha forte: realizado da equipe; linha fina: previsto, só como referência. A barrinha mostra a metade do meio da equipe no realizado (do 1º ao 3º quartil) — curta = trabalho bem repartido. Ponto vazado = dado incompleto (fase em andamento ou horas ainda não lançadas). Faixa adequada: ${Math.round(IND_OFX[0]*100)}% a ${Math.round(IND_OFX[1]*100)}%. Equilíbrio do ano = coeficiente de variação do realizado entre os auditores (até ${Math.round(IND_CV[0]*100)}% bem distribuído; acima de ${Math.round(IND_CV[1]*100)}% desequilibrado).`;
  if(!X0.length)return dshPainel('inOc',T,sub0,dshVazio('Cadastre os membros na aba Equipe.'));
- const AP=eqAloca('prev'),AR=eqAloca('real'),ks=new Set();X0.forEach(x=>[AP,AR].forEach(A=>Object.keys(A[x.id]||{}).forEach(k=>ks.add(k.slice(0,4)))));
- const anos=[...ks].sort();if(!anos.length)return dshPainel('inOc',T,sub0,dshVazio('Nenhuma hora na aba Equipe.'));
+ /* v1.18.0 (08/12, pedido do usuário): botões Todas / Avaliação / Consultoria — a SCAIG vê tudo; cada divisão vê só a sua vertente */
+ if(IND_OVERT&&!indVerts().includes(IND_OVERT))IND_OVERT='';
+ const IDS=IND_OVERT?new Set((DADOS.auditorias||[]).filter(a=>vertDe(a)===IND_OVERT).map(a=>String(a.id))):null;
+ const vchips=indVChips(IND_OVERT,'data-indovt');
+ const AP=eqAloca('prev',IDS),AR=eqAloca('real',IDS),ks=new Set();X0.forEach(x=>[AP,AR].forEach(A=>Object.keys(A[x.id]||{}).forEach(k=>ks.add(k.slice(0,4)))));
+ const anos=[...ks].sort();if(!anos.length)return dshPainel('inOc',T,sub0,vchips+dshVazio('Nenhuma hora na aba Equipe'+(IND_OVERT?' nas auditorias de '+IND_OVERT:'')+'.'));
  if(!IND_OANO||!anos.includes(IND_OANO))IND_OANO=anos.includes(anoH)?anoH:anos[anos.length-1];const y=IND_OANO;
  const temH=(A,x)=>Object.entries(A[x.id]||{}).some(([k,v])=>k.slice(0,4)===y&&(v.h||0)>0),X=X0.filter(x=>temH(AP,x)||temH(AR,x));
- if(!X.length)return dshPainel('inOc',T,sub0,dshVazio('Nenhuma hora em '+y+'.'));
- const chips=`<div class="ds-anos" role="group" aria-label="Ano">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indoano="${a}" aria-pressed="${a===y}">${a}</button>`).join('')}</div>`;
- const CAP=new Map(X.map(x=>[x.id,eqCap(x,y).M.map(c=>c.meta)])),ateR=y<anoH?11:y>anoH?-1:+hj.slice(5,7)-1;
+ if(!X.length)return dshPainel('inOc',T,sub0,vchips+dshVazio('Nenhuma hora em '+y+(IND_OVERT?' nas auditorias de '+IND_OVERT:'')+'.'));
+ const chips=`<div class="ind-flt">${vchips}<div class="ds-anos ind-anos" role="group" aria-label="Ano">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indoano="${a}" aria-pressed="${a===y}">${a}</button>`).join('')}</div></div>`;
+ const CAP=new Map(X.map(x=>[x.id,eqCap(x,y).M.map(c=>c.metaBruta)])),ateR=y<anoH?11:y>anoH?-1:+hj.slice(5,7)-1;
  /* meses com dado incompleto: fase (período real) que passa pelo mês sem horas de todos os membros */
  const INC=DSH_MES.map(()=>new Set());
- DADOS.auditorias.filter(a=>!a.cancelada).forEach(a=>{const M=eqContam(a);if(!M.length)return;
+ DADOS.auditorias.filter(a=>!a.cancelada&&(!IDS||IDS.has(String(a.id)))).forEach(a=>{const M=eqContam(a);if(!M.length)return;
   eqFases(a).F.forEach(f=>{if(!f.ini||!f.fim||M.every(m=>eqHr(a,m.id,f.f)!=null))return;
    for(let m=0;m<=ateR;m++){const k0=y+'-'+String(m+1).padStart(2,'0')+'-01',k1=y+'-'+String(m+1).padStart(2,'0')+'-31';if(f.ini<=k1&&f.fim>=k0&&f.ini<=hj)INC[m].add(curto(a))}})});
  const pts=DSH_MES.map((n,m)=>{const k=y+'-'+String(m+1).padStart(2,'0');let cap=0,P=0,Q=0;const ind=[];
@@ -3687,7 +3705,7 @@ function indOcup(W){
  const sp=(h,t)=>`<span style="display:inline-flex;align-items:center;gap:5px">${h}${t}</span>`;
  const leg=`<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:4px 0 6px;align-items:center">${sp('<i style="width:14px;height:3px;background:#D9822B;display:inline-block"></i>','Realizado')}${sp('<i style="width:14px;height:0;border-top:2px dashed #0B3D91;opacity:.5;display:inline-block"></i>','Previsto (referência)')}${sp('<i style="width:9px;height:9px;border:2px solid #D9822B;border-radius:50%;display:inline-block;box-sizing:border-box"></i>','dado incompleto')}${sp('<i style="width:5px;height:14px;background:#8a948f;opacity:.5;display:inline-block;border-radius:3px"></i>','metade do meio da equipe')}${sp('<i style="width:14px;height:10px;background:#2E7D4F;opacity:.25;display:inline-block"></i>',`faixa ${Math.round(IND_OFX[0]*100)}–${Math.round(IND_OFX[1]*100)}%`)}<span style="margin-left:auto">Equilíbrio (realizado): <b style="color:${cvC}">${cvTx}</b>${cvSit?' — '+cvSit:''}</span></div>`;
  let C=0,Q=0;pts.forEach(p=>{if(p.real){C+=p.cap;Q+=p.Q}});
- return dshPainel('inOc',T,sub0+` ${y}${y===anoH?' até '+DSH_MES[ateR]:''}: ocupação realizada <b>${C?pc(Q/C):'—'}</b>; equilíbrio <b>${cvTx}</b> (${occA.length} auditores).`,chips+leg+svg)}
+ return dshPainel('inOc',T,sub0+(IND_OVERT?` <b>Só ${IND_OVERT}:</b> horas das auditorias dessa vertente ÷ meta de quem tem horas nelas (o tempo desses membros em outra vertente não entra).`:'')+` ${y}${y===anoH?' até '+DSH_MES[ateR]:''}${IND_OVERT?' ('+IND_OVERT+')':''}: ocupação realizada <b>${C?pc(Q/C):'—'}</b>; equilíbrio <b>${cvTx}</b> (${occA.length} auditores).`,chips+leg+svg)}
 function renderInd(){if($('pgInd').hidden)return;const el=$('inCorpo'),W=Math.max(420,Math.min(760,(el.clientWidth||1100)/2-40));
  el.innerHTML=`<div class="ds-g">${IND_QUADROS.map(f=>{try{return f(W)}catch(e){return''}}).join('')}</div>`}
 (()=>{const tip=document.createElement('div');tip.className='ds-tip';tip.hidden=true;document.body.appendChild(tip);const pg=$('pgInd');
@@ -3695,7 +3713,7 @@ function renderInd(){if($('pgInd').hidden)return;const el=$('inCorpo'),W=Math.ma
   tip.textContent=t.dataset.tip;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;
   let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px'});
  pg.addEventListener('mouseleave',()=>{tip.hidden=true});
- pg.addEventListener('click',e=>{const ia=e.target.closest('[data-indano]');if(ia){IND_FANO=ia.dataset.indano;renderInd();return}const ro=e.target.closest('[data-indoano]');if(ro){IND_OANO=ro.dataset.indoano;renderInd();return}const rh=e.target.closest('[data-indhano]');if(rh){IND_HANO=rh.dataset.indhano;renderInd();return}const rr=e.target.closest('[data-indrano]');if(rr){IND_RANO=rr.dataset.indrano;renderInd();return}const ra=e.target.closest('[data-rfano]');if(ra){DSH_RFANO=ra.dataset.rfano;renderInd()}})})();
+ pg.addEventListener('click',e=>{const ia=e.target.closest('[data-indano]');if(ia){IND_FANO=ia.dataset.indano;renderInd();return}const fv=e.target.closest('[data-indfvt],[data-indrvt],[data-indrfvt]');if(fv){if(fv.dataset.indfvt!==undefined)IND_FVERT=fv.dataset.indfvt;else if(fv.dataset.indrvt!==undefined)IND_RVERT=fv.dataset.indrvt;else IND_RFVERT=fv.dataset.indrfvt;renderInd();return}const rhv=e.target.closest('[data-indhvt]');if(rhv){IND_HVERT=rhv.dataset.indhvt;renderInd();return}const rv=e.target.closest('[data-indovt]');if(rv){IND_OVERT=rv.dataset.indovt;renderInd();return}const ro=e.target.closest('[data-indoano]');if(ro){IND_OANO=ro.dataset.indoano;renderInd();return}const rh=e.target.closest('[data-indhano]');if(rh){IND_HANO=rh.dataset.indhano;renderInd();return}const rr=e.target.closest('[data-indrano]');if(rr){IND_RANO=rr.dataset.indrano;renderInd();return}const ra=e.target.closest('[data-rfano]');if(ra){DSH_RFANO=ra.dataset.rfano;renderInd()}})})();
 {const ir=irPara;irPara=function(p){const r=ir(p);if(p==='indicadores')renderInd();return r}}
 {const r1=render;render=function(){const x=r1.apply(this,arguments);try{renderInd()}catch(e){}return x}}
 function dshPrazo(pz,W){
