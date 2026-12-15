@@ -416,7 +416,7 @@ legend.lg-id .chk{padding:0;font-size:13px;color:var(--tx);font-weight:600;displ
 html.ro #novo,html.ro #ctBtn,html.ro #aCfg,html.ro #aMat,html.ro #aNovo,html.ro #pnPaint,html.ro #raeEcgu,html.ro #raeCfgB,html.ro [data-ed],html.ro [data-each],html.ro #stIm,html.ro #stMan,html.ro .rae-a label{display:none!important}
 #roTag{background:#fff4e0;color:#8a5200;border:1px solid #f0c98a;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;margin-right:8px}
 :root[data-theme="dark"] #roTag{background:#3a2c14;color:#f0c98a;border-color:#6b4f1e}
-html.ro .pg-tabs [data-page="auditorias"],html.ro .pg-tabs [data-page="achados"],html.ro .pg-tabs [data-page="equipe"]{display:none!important}
+html.ro .pg-tabs [data-page="paint"],html.ro .pg-tabs [data-page="auditorias"],html.ro .pg-tabs [data-page="achados"],html.ro .pg-tabs [data-page="equipe"]{display:none!important}
 /* consulta pública sem login (v1.15.0, 06/12): só Datas e Prazos, Painéis de Gestão e Indicadores; nada que edite ou exporte */
 /* v1.18.0: filtros dos indicadores — vertentes à esquerda, anos à direita */
 .ind-flt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:4px}
@@ -430,8 +430,8 @@ html.ro .pg-tabs [data-page="auditorias"],html.ro .pg-tabs [data-page="achados"]
 /* v1.17.0: prazos por tipo */
 #ppTb .pp-dif{background:#fff4d6;border-color:#d9a400}
 .pp-t{font-size:12px;font-weight:600}
-html.pub .pg-tabs [data-page]:not([data-page="auditorias"]):not([data-page="equipe"]):not([data-page="dashboard"]):not([data-page="indicadores"]){display:none!important}
-html.ro.pub .pg-tabs [data-page="auditorias"],html.ro.pub .pg-tabs [data-page="equipe"]{display:inline-flex!important}
+html.pub .pg-tabs [data-page]:not([data-page="paint"]):not([data-page="auditorias"]):not([data-page="equipe"]):not([data-page="dashboard"]):not([data-page="indicadores"]){display:none!important}
+html.ro.pub .pg-tabs [data-page="paint"],html.ro.pub .pg-tabs [data-page="auditorias"],html.ro.pub .pg-tabs [data-page="equipe"]{display:inline-flex!important}
 html.pub #eqTabs [data-eqt]:not([data-eqt="escala"]):not([data-eqt="cap"]){display:none!important}
 html.pub .nv-av,html.pub #stOut,html.pub #stRe,html.pub #stEx,html.pub #stIm,html.pub #cfgBtn,html.pub #tarAtr{display:none!important}
 /* catalogação agrupada por auditoria (06/11) */
@@ -592,7 +592,37 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 .ds-eq-lg .ds-anos{margin-left:auto}
 .eq-addb{margin:10px 0 4px}.eq-addp{border:1px solid var(--g);border-radius:12px;padding:10px 14px 14px;margin:12px 0;background:var(--sf)}.eq-addh{display:flex;align-items:center;justify-content:space-between;gap:10px}.eq-addh .btn{padding:4px 10px;font-size:12.5px}.eq-addp h3{margin-top:12px}
 .eq-lastb{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.eq-last{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu)}.eq-last input{width:90px}
-@media print{#siteNav,#stBar{display:none!important}body{padding:0}}
+/* v2.0.0 (14/12, pedido do usuário): aba PAINT (tarefas de cada PAINT), antes da aba Auditorias */
+.ds-pt>.ds-lb{font-weight:800;fill:var(--g)}
+.pt-anos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}.pt-novo{display:inline-flex;gap:6px;align-items:center}.pt-novo .in{width:96px}
+.pt-card{padding:16px 18px}.pt-cab{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}.pt-cab h2{margin:0;font-size:19px}
+.pt-tab tbody tr[data-ptt]{cursor:pointer}.pt-tab tbody tr[data-ptt]:hover td{background:var(--n)}.pt-acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}.pt-vazio{padding:18px 4px;color:var(--mu)}
+html.ro .pt-acoes,html.ro .pt-novo{display:none!important}html.ro .pt-tab tbody tr[data-ptt]{cursor:default}html.pub .pt-tab .pt-priv{display:none}
+.pm-tab{table-layout:fixed;width:100%}.pm-tab td{padding:4px}.pm-tab .in{width:100%;min-width:0;padding-left:8px;padding-right:4px}.pm-tab th:nth-child(1){width:13%}.pm-tab th:nth-child(3){width:128px}.pm-tab th:nth-child(4){width:62px}.pm-tab th:nth-child(5){width:78px}.pm-tab th:nth-child(1){width:16%}.pm-tab th:nth-child(6){width:132px}.pm-tab th:nth-child(7){width:86px}
+/* v2.0.0 (14/12, pedido do usuário): barra de abas na lateral esquerda, em trilho compacto (ícone em cima, nome embaixo). Em telas estreitas continua em cima. */
+@media (min-width:901px){
+ body{padding-left:96px}#siteNav{margin-left:-96px}
+ .pg-tabs,.pg-tabs.preso{position:fixed;top:var(--navh,64px);left:0;bottom:0;z-index:11;width:96px;max-width:none;margin:0;padding:14px 6px 70px;flex-direction:column;align-items:stretch;gap:4px;border-bottom:0;border-right:1px solid var(--ln);background:var(--sf);box-shadow:none;clip-path:none;overflow-y:auto}
+ .pg-tabs button{position:relative;flex-direction:column;gap:5px;padding:8px 2px 9px;border:0;margin:0;border-radius:12px;font-size:11.5px;line-height:1.2;text-align:center;white-space:normal}
+ .pg-tabs button svg{width:22px;height:22px;padding:5px 16px;border-radius:999px;box-sizing:content-box;transition:background .15s}
+ .pg-tabs button:hover{background:none;color:var(--tx)}.pg-tabs button:hover svg{background:var(--n)}
+ .pg-tabs button[aria-current="page"]{color:var(--g)}.pg-tabs button[aria-current="page"] svg{background:var(--gs)}
+ .pg-tabs .nav-al{position:absolute;top:2px;left:calc(50% + 14px);margin:0}
+}
+/* v2.0.0 (14/12, pedido do usuário): no celular, a mesma forma reduzida vira barra embaixo, que rola para o lado */
+@media (max-width:900px){
+ :root{--mbar:76px}
+ .pg-tabs,.pg-tabs.preso{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;max-width:none;margin:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));gap:2px;border-bottom:0;border-top:1px solid var(--ln);background:var(--sf);box-shadow:0 -4px 12px -8px rgba(0,0,0,.2);clip-path:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .pg-tabs.fim{-webkit-mask-image:none;mask-image:none}
+ .pg-tabs::-webkit-scrollbar{display:none}
+ .pg-tabs button{position:relative;flex:0 0 auto;width:80px;flex-direction:column;gap:3px;padding:6px 2px 5px;border:0;margin:0;border-radius:12px;font-size:11px;line-height:1.15;text-align:center;white-space:normal;scroll-snap-align:start}
+ .pg-tabs button svg{width:21px;height:21px;padding:4px 14px;border-radius:999px;box-sizing:content-box}
+ .pg-tabs button:hover{background:none}
+ .pg-tabs button[aria-current="page"]{color:var(--g)}.pg-tabs button[aria-current="page"] svg{background:var(--gs)}
+ .pg-tabs .nav-al{position:absolute;top:1px;left:calc(50% + 12px);margin:0}
+}
+@media print{#siteNav,#stBar,.pg-tabs{display:none!important}body{padding:0}}
 .ad-av{display:block;margin-top:4px;font-size:12.5px;font-weight:500;color:#B3261E}
 .incl-l{margin-top:3px;line-height:1}.incl{font-size:11px;color:var(--mu);border:1px solid var(--ln);border-radius:6px;padding:0 4px;white-space:nowrap}.tf-retro{margin-top:14px;border-top:1px solid var(--n);padding-top:10px}.tf-rl{max-height:220px;overflow:auto;margin:6px 0;padding-left:18px;font-size:13px}
 .cu-lk{margin:8px 0 0}.cu-lk a{display:inline-flex;align-items:center;gap:6px;color:var(--g);font-weight:600}.cu-lk svg{width:18px;height:18px}
@@ -610,7 +640,8 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 </nav>
 
 <nav class="pg-tabs" aria-label="Páginas">
- <button type="button" data-page="auditorias" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>Datas e Prazos</button>
+ <button type="button" data-page="paint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m8.5 13 2 2 4.5-4.5"/></svg>PAINT<span class="nav-al" id="ptNavAl" hidden aria-label="tarefas do PAINT atrasadas">⚠</span></button>
+ <button type="button" data-page="auditorias" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>Auditorias</button>
  <button type="button" data-page="achados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v19"/><path d="M16.5 6.5c-.6-1.5-2.3-2.4-4.5-2.4-2.7 0-4.5 1.4-4.5 3.4 0 4.6 9.2 2.6 9.2 7.4 0 2-1.9 3.5-4.7 3.5-2.4 0-4.2-1-4.8-2.7"/></svg>Achados e Benefícios<span class="nav-al" id="abNavAl" hidden title="Há auditoria com Relatório Final enviado sem recomendações cadastradas (veja a sub-aba Benefícios)" aria-label="recomendações a cadastrar">⚠</span></button>
  <button type="button" data-page="analise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Análise Preliminar</button>
  <button type="button" data-page="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Equipe<span class="nav-al" id="eqNavAl" hidden title="Há pedido de horas realizadas com prazo de resposta vencido (veja a Escala)" aria-label="pendência vencida">⚠</span></button>
@@ -619,6 +650,11 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
  <button type="button" data-page="rae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>RAE</button>
 </nav>
 <main id="pgAP" data-pg="analise" hidden></main>
+<main id="pgPaint" data-pg="paint" hidden>
+ <h1>PAINT</h1>
+ <p class="lead">Tarefas de cada PAINT: elaboração, aprovação, publicação e RAINT. Clique numa tarefa para editar.</p>
+ <section id="ptTar" aria-label="Tarefas do PAINT"></section>
+</main>
 <main id="pgAud" data-pg="auditorias">
  <div class="aud-cab"><div class="aud-cab-t">
  <h1>Auditorias</h1>
@@ -722,6 +758,21 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
  <div id="raeLista" class="rae-g"></div>
 </main>
 
+<dialog id="ptt" class="dlg2" aria-labelledby="pttT">
+ <form id="pttF" method="dialog" autocomplete="off" novalidate>
+  <div class="ed-h"><h2 id="pttT">Nova tarefa do PAINT</h2><button type="button" class="ed-x" data-fecha aria-label="Fechar">×</button></div>
+  <div class="ed-c"><fieldset><legend>Tarefa</legend><div class="gr">
+   <label class="s4">Tarefa *<input class="in" data-p="nome" required placeholder="Ex.: Envio da proposta do PAINT à CGU"></label>
+   <label class="s2">Grupo<span id="ptGW" style="display:block"></span></label>
+   <label class="s4" id="ptAposL">Depois de<select class="in" id="ptApos"></select><span class="sub" style="font-weight:400">A nova tarefa entra logo depois da escolhida, com o grupo e a data prevista dela; se você mudar a data, ela passa a seguir a ordem das datas.</span></label>
+   <label>Data prevista *<input class="in" data-p="prev" type="date" required></label>
+   <label>Data realizada<input class="in" data-p="real" type="date"></label>
+   <label class="s4">Link<span class="lkf"><input class="in" type="url" inputmode="url" data-p="link" placeholder="https://…"></span></label>
+   <label class="s4">Observações<textarea class="in" data-p="obs" rows="3"></textarea></label>
+  </div></fieldset></div>
+  <div class="ed-f"><button type="button" class="del" id="pttDel">Excluir tarefa</button><button type="button" class="btn" data-fecha>Cancelar</button><button type="submit" class="btn pri">Salvar</button></div>
+ </form>
+</dialog>
 <dialog id="ach" class="dlg2" aria-labelledby="achT">
  <form id="achF" method="dialog" autocomplete="off" novalidate>
   <div class="ed-h"><h2 id="achT">Novo achado</h2><button type="button" class="ed-x" data-fecha aria-label="Fechar">×</button></div>
@@ -931,7 +982,7 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 <dialog id="ct" aria-labelledby="ctT">
  <form id="ctF" method="dialog" novalidate autocomplete="off">
   <div class="ed-h"><h2 id="ctT">Configurações</h2><span class="sub cfg-so">Só o e-mail principal vê e altera estas configurações.</span><button type="button" class="ed-x" id="ctX" aria-label="Fechar">×</button></div>
-  <div class="cfg-tabs" role="tablist" id="cfgG"><button type="button" role="tab" data-grp="ge" aria-selected="true">Geral</button><button type="button" role="tab" data-grp="dp" aria-selected="false">Datas e Prazos</button><button type="button" role="tab" data-grp="ca" aria-selected="false">Achados e Benefícios</button><button type="button" role="tab" data-grp="ra" aria-selected="false">RAE</button></div>
+  <div class="cfg-tabs" role="tablist" id="cfgG"><button type="button" role="tab" data-grp="ge" aria-selected="true">Geral</button><button type="button" role="tab" data-grp="pm" aria-selected="false">PAINT</button><button type="button" role="tab" data-grp="dp" aria-selected="false">Auditorias</button><button type="button" role="tab" data-grp="ca" aria-selected="false">Achados e Benefícios</button><button type="button" role="tab" data-grp="ra" aria-selected="false">RAE</button></div>
   <div class="cfg-sub" id="cfgS"><button type="button" data-tab="ac" id="acTabB">Usuários</button><button type="button" data-tab="av">Avisos e contatos</button><button type="button" data-tab="pz">Prazos padrão – Avaliação</button><button type="button" data-tab="pa">Prazos padrão – Assessoramento</button><button type="button" data-tab="pt">Prazos padrão – Treinamento</button><button type="button" data-tab="hh" hidden>HH padrão</button></div>
   <div class="ed-c">
    <div data-pane="pz" hidden>
@@ -942,6 +993,13 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
     <p class="sub">A tarefa incluída conta a partir da tarefa que vem antes dela (dá para trocar em <b>Conta a partir de</b>). Nas auditorias já cadastradas ela entra com o prazo padrão e nenhuma outra data prevista muda. Ao excluir uma tarefa, quem contava a partir dela passa a contar da tarefa de referência dela, sem mudar as datas previstas já existentes. No ✎ dá para trocar o nome, a fase e a posição (Depois de) de qualquer tarefa, menos o <span id="tfInicio">Início da auditoria</span>. Tudo só vale ao <b>Salvar</b>.</p>
     <div id="tfExc"></div>
     <div class="tf-retro"><p class="sub"><b>Tarefas incluídas depois:</b> quando uma tarefa nova entra num ponto por onde a auditoria já passou (há tarefa depois dela com data realizada), ela recebe a data realizada igual à prevista, com uma observação. Isso é feito sozinho ao salvar a inclusão. Para as tarefas incluídas antes desta regra, use o botão.</p><button type="button" class="btn" id="tfRetro">Procurar tarefas incluídas sem data realizada</button><div id="tfRetroR"></div></div>
+   </div>
+   <div data-pane="pm" hidden>
+    <p class="aviso">Tarefas que entram em cada PAINT ao clicar em <b>Aplicar modelo padrão</b> na aba PAINT. <b>Ano</b> é em relação ao ano do PAINT (a elaboração do PAINT 2027 é em 2026, o RAINT em 2028). <b>Último dia útil</b> considera sábados, domingos e os feriados cadastrados em Equipe › Configurações. Mudar aqui não altera as tarefas já incluídas nos PAINT.</p>
+    <table class="dtab pm-tab"><thead><tr><th>Grupo</th><th>Tarefa</th><th>Prazo</th><th>Dia</th><th>Mês</th><th>Ano</th><th></th></tr></thead><tbody id="pmTb"></tbody></table>
+    <div class="tf-add"><b>Incluir tarefa</b><input class="in" id="pmNome" placeholder="Nome da tarefa" maxlength="160" style="flex:1 1 240px"><label>Depois de <select class="in" id="pmApos" style="max-width:300px"></select></label><button type="button" class="btn" id="pmInc">Incluir</button></div>
+    <p class="sub">A tarefa entra logo depois da escolhida, com o mesmo grupo e a mesma data dela; ajuste o prazo na linha. Para tirar uma tarefa do modelo, use <b>Excluir</b> na linha. Nada muda até clicar em <b>Salvar</b>.</p>
+    <p style="margin:10px 0 0"><button type="button" class="btn pt-mais" id="pmPad">Restaurar padrão</button></p>
    </div>
    <div data-pane="hh" hidden>
     <p class="aviso">Horas de trabalho de <b>cada pessoa</b> envolvida em cada tarefa. É o valor que já vem preenchido em cada auditoria; quem alterou o HH numa auditoria mantém o valor dela.</p>
@@ -1062,7 +1120,7 @@ const XL= {
 
 
 /* ===== Identidade do app ===== */
-const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 1.19.0 - 11/12/2026'};
+const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 2.0.0 - 15/12/2026'};
 document.title=APP.nome;document.getElementById('appNome').textContent=APP.nome;document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Regras dos avisos por e-mail (o mesmo código roda na página e no Google Apps Script) =====
@@ -1519,7 +1577,7 @@ function mesclar(L,R,B){
  const trL=L.treina||{},trR=R.treina||{},trp=String(trL.prazosPadraoEm||'')>=String(trR.prazosPadraoEm||'')?trL:trR,
   trt=String((trL.tarefasCfg||{}).em||'')>=String((trR.tarefasCfg||{}).em||'')?trL.tarefasCfg:trR.tarefasCfg;
  const treina={prazosPadrao:trp.prazosPadrao||{},prazosPadraoEm:trp.prazosPadraoEm||'',basesPadrao:trp.basesPadrao||{},tarefasCfg:trt};
- return Object.assign({},R,L,{pedidosHoras:Object.assign({},R.pedidosHoras||{},L.pedidosHoras||{}),/* v1.12.0: gravado pelo script do e-mail */auditorias:aud,excluidas:exc,prazosPadrao:pp.prazosPadrao||{},prazosPadraoTipo:pp.prazosPadraoTipo||{},prazosPadraoEm:pp.prazosPadraoEm||'',basesPadrao:pp.basesPadrao||{},contatos:ct,avisos:av,hhPadrao:hp.hhPadrao||{},hhPadraoEm:hp.hhPadraoEm||'',achados:junta(L.achados,R.achados,B&&B.achados),recomendacoes:junta(L.recomendacoes,R.recomendacoes,B&&B.recomendacoes),/* v1.14.0 */cfgBen:String((L.cfgBen||{}).em||'')>=String((R.cfgBen||{}).em||'')?L.cfgBen:R.cfgBen,oficios:junta(L.oficios,R.oficios,B&&B.oficios),listasAch:la,raeCfg:rc,tarefasCfg:tc,assess,treina,equipe:(()=>{const El=L.equipe||{},Er=R.equipe||{},m={};(Er.auditores||[]).concat(El.auditores||[]).forEach(x=>{const o=m[x.id];if(!o||String(x.alterado||'')>=String(o.alterado||''))m[x.id]=x});const cl=El.cfg||{},cr=Er.cfg||{};return{auditores:Object.values(m),cfg:String(cl.em||'')>=String(cr.em||'')?cl:cr}})(),paints:(()=>{const o=Object.assign({},R.paints||{});for(const[k,v] of Object.entries(L.paints||{}))if(!o[k]||String((v||{}).em||'')>=String((o[k]||{}).em||''))o[k]=v;return o})()});
+ return Object.assign({},R,L,{pedidosHoras:Object.assign({},R.pedidosHoras||{},L.pedidosHoras||{}),/* v1.12.0: gravado pelo script do e-mail */auditorias:aud,excluidas:exc,prazosPadrao:pp.prazosPadrao||{},prazosPadraoTipo:pp.prazosPadraoTipo||{},prazosPadraoEm:pp.prazosPadraoEm||'',basesPadrao:pp.basesPadrao||{},contatos:ct,avisos:av,hhPadrao:hp.hhPadrao||{},hhPadraoEm:hp.hhPadraoEm||'',achados:junta(L.achados,R.achados,B&&B.achados),recomendacoes:junta(L.recomendacoes,R.recomendacoes,B&&B.recomendacoes),/* v1.14.0 */cfgBen:String((L.cfgBen||{}).em||'')>=String((R.cfgBen||{}).em||'')?L.cfgBen:R.cfgBen,oficios:junta(L.oficios,R.oficios,B&&B.oficios),/* v1.20.0 */paintTar:junta(L.paintTar,R.paintTar,B&&B.paintTar),paintModelo:String((L.paintModelo||{}).em||'')>=String((R.paintModelo||{}).em||'')?L.paintModelo:R.paintModelo,paintExcl:Object.assign({},R.paintExcl||{},L.paintExcl||{}),listasAch:la,raeCfg:rc,tarefasCfg:tc,assess,treina,equipe:(()=>{const El=L.equipe||{},Er=R.equipe||{},m={};(Er.auditores||[]).concat(El.auditores||[]).forEach(x=>{const o=m[x.id];if(!o||String(x.alterado||'')>=String(o.alterado||''))m[x.id]=x});const cl=El.cfg||{},cr=Er.cfg||{};return{auditores:Object.values(m),cfg:String(cl.em||'')>=String(cr.em||'')?cl:cr}})(),paints:(()=>{const o=Object.assign({},R.paints||{});for(const[k,v] of Object.entries(L.paints||{}))if(!o[k]||String((v||{}).em||'')>=String((o[k]||{}).em||''))o[k]=v;return o})()});
 }
 const $=id=>document.getElementById(id);
 /* Rodapé: data e hora da última gravação da base (por qualquer usuário) */
@@ -1808,6 +1866,7 @@ function render(){
 <td><span class="sit${sit==='Concluída'?' fim':sit==='Início atrasado'?' atr':sit==='Aguardando início'||sit==='Cancelada'?' agu':''}">${esc(sit)}</span></td>
 <td class="c">${lnk(a.link,'Abrir a auditoria no e-CGU')||'<span class="sub">—</span>'}</td></tr>`+(ab?`<tr class="det"><td colspan="${COLS}">${detalhe(a)}</td></tr>`:'')}).join('')
   ||`<tr><td class="vazio" colspan="${COLS}">${A.length?'Nenhuma auditoria encontrada com esses filtros.':'Nenhuma auditoria cadastrada ainda. Clique em “Nova auditoria”.'}</td></tr>`;
+ if(window.PT_PRONTO)ptTarTela();
 }
 function alternar(id){ABERTAS.has(id)?ABERTAS.delete(id):ABERTAS.add(id);render()}
 $('tb').onclick=e=>{
@@ -2109,13 +2168,13 @@ $('acTb').addEventListener('click',async e=>{const b=e.target.closest('[data-acx
 (()=>{const ED=['ed','ach','ct','cfa','mat','ptd','raee','rac'],sm=HTMLDialogElement.prototype.showModal;
  HTMLDialogElement.prototype.showModal=function(){if(window.BASE_RO&&ED.includes(this.id))return;return sm.call(this)}})();
 /* Leitor vê só Painéis de Gestão (antigo Dashboard), Slides e RAE (pedido do usuário 06/11): Datas e Prazos e Catalogação somem e não abrem */
-const RO_FORA=['auditorias','achados','analise','equipe'];
+const RO_FORA=['paint','auditorias','achados','analise','equipe'];
 /* consulta pública: só estas três páginas */
-const PUB_OK=['auditorias','equipe','dashboard','indicadores'],ehPub=()=>document.documentElement.classList.contains('pub'),foraRO=p=>ehPub()?!PUB_OK.includes(p):(window.BASE_RO&&RO_FORA.includes(p));
+const PUB_OK=['paint','auditorias','equipe','dashboard','indicadores'],ehPub=()=>document.documentElement.classList.contains('pub'),foraRO=p=>ehPub()?!PUB_OK.includes(p):(window.BASE_RO&&RO_FORA.includes(p));
 (()=>{const ir=irPara;irPara=function(p){if(foraRO(p))p=ehPub()?'auditorias':'dashboard';return ir(p)}})();
 window.aoMudarAcesso=()=>{pintaCtBtn();if(!window.BASE_RO)return;document.querySelectorAll('dialog[open]').forEach(d=>{if(['ed','ach','ct','cfa','mat','ptd','raee','rac'].includes(d.id))d.close()});
  const at=document.querySelector('main[data-pg]:not([hidden])');if(ehPub()){if(!at||foraRO(at.dataset.pg))setTimeout(()=>{const b=document.querySelector('.pg-tabs [data-page="auditorias"]');if(b)b.click()},0)}else if(!at||RO_FORA.includes(at.dataset.pg))setTimeout(()=>{const b=document.querySelector('.pg-tabs [data-page="dashboard"]');if(b)b.click()},0)};
-const CFG_GRP={ge:['ac'],dp:['av','pz','pa','pt','hh'],ca:['la'],ra:['rae']};
+const CFG_GRP={ge:['ac'],pm:['pm'],dp:['av','pz','pa','pt','hh'],ca:['la'],ra:['rae']};
 const cfgGrpDe=t=>Object.keys(CFG_GRP).find(g=>CFG_GRP[g].includes(t));
 function cfgTab(t){if(t in CFG_GRP)t=CFG_GRP[t][0]
  const g=cfgGrpDe(t),C=$('ct');
@@ -2202,7 +2261,7 @@ function tabelasPadrao(){Object.keys(STL).forEach(k=>delete STL[k]);PZL='av';$('
  $('hpTb').innerHTML=HH.map(x=>`<tr><td class="sub">${x.s}</td><td class="dn">${esc(x.n)}</td><td class="sub">${x.t?esc(x.t):'Todos'}</td><td><input class="in pp" type="number" min="0" max="999" step="0.5" inputmode="decimal" data-hp="${x.s}" value="${hhPad(x.s)}"></td></tr>`).join('');
 }
 function abrirCT(){if(!souPrincipal())return;tabelasPadrao();const acOk=!!(window.Acessos&&Acessos.pode());$('acSem').hidden=acOk;$('acCom').hidden=!acOk;cfgTab(acOk?'ge':'dp');if(acOk)acListar();
- if(typeof listasTela==='function')listasTela();if(typeof raeCfgTela==='function')raeCfgTela();CT=JSON.parse(JSON.stringify(DADOS.contatos||{}));usaLista('av');AVD=(DADOS.avisos&&Array.isArray(DADOS.avisos.docs))?DADOS.avisos.docs.slice():DOCS.map(d=>d.k);docsCT();$('ctNovoN').value='';$('ctNovoE').value='';linhasCT();previaCT();$('ct').showModal()}
+ if(typeof listasTela==='function')listasTela();if(typeof raeCfgTela==='function')raeCfgTela();pmCarrega();CT=JSON.parse(JSON.stringify(DADOS.contatos||{}));usaLista('av');AVD=(DADOS.avisos&&Array.isArray(DADOS.avisos.docs))?DADOS.avisos.docs.slice():DOCS.map(d=>d.k);docsCT();$('ctNovoN').value='';$('ctNovoE').value='';linhasCT();previaCT();$('ct').showModal()}
 $('ctDocs').addEventListener('change',e=>{const k=e.target.dataset.avd;if(!k)return;usaLista('av');AVD=DOCS.map(d=>d.k).filter(x=>x===k?e.target.checked:AVD.includes(x));previaCT()});
 $('ctX').onclick=$('ctCan').onclick=()=>$('ct').close();
 $('ctTb').addEventListener('input',e=>{if(e.target.dataset.nome!==undefined){e.target.classList.toggle('falta',!e.target.value.trim());guardaCT();previaCT()}});
@@ -2244,7 +2303,7 @@ function salvaLista(k,st){usaLista(k);const C=cfgL(),nb=st.PB,auds=DADOS.auditor
    DOCS.forEach((d,i)=>{if(!i||antVis.has(d.k))return;const x=a.docs[d.k];if(x.exec||!Pn[d.k]||ehSimples(a))return;
     if(jaPassou(a,i,e=>antVis.has(e.k))){marcaIncl(x,Pn[d.k]);m=true}});
    if(m)a.alterado=agora})}}
-$('ctF').onsubmit=e=>{e.preventDefault();guardaCT();
+$('ctF').onsubmit=e=>{e.preventDefault();guardaCT();if(!pmSalva())return;
  const erro=(i,tab,m)=>{cfgTab(tab);i.focus();i.setCustomValidity(m);i.reportValidity();i.setCustomValidity('')};
  const hp={};
  /* prazos padrão: confere as duas listas (Avaliação e Assessoramento) que foram abertas */
@@ -2454,6 +2513,152 @@ $('achF').onsubmit=e=>{e.preventDefault();
  o.alterado=agora;$('ach').close();renderAch();Store.touch()};
 $('achDel').onclick=()=>{const b=$('achDel');if(!b.dataset.armado){b.dataset.armado='1';b.textContent='Clique de novo para confirmar';return}
  DADOS.excluidas=DADOS.excluidas||{};DADOS.excluidas[achEd]=new Date().toISOString();DADOS.achados=DADOS.achados.filter(x=>x.id!==achEd);$('ach').close();renderAch();Store.touch()};
+
+/* ===== v2.0.0 (14/12, pedido do usuário): aba PAINT — tarefas de cada PAINT =====
+   DADOS.paintTar = [{id, paint:'2027', g (grupo), nome, prev, real, link, obs, mk (chave da tarefa do modelo), criado, alterado}]
+   DADOS.paintModelo = {em, itens:[{k, g, nome, tipo:'dia'|'ult', d, m, dy, ref}]} — sem modelo salvo, vale PT_PADRAO.
+   dy = ano da data − ano do PAINT (ex.: proposta do PAINT 2027 enviada em 2026 → −1); tipo 'ult' = último dia útil do mês m. */
+/* v2.0.0 (14/12): modelo pela minuta da NPA do PAINT (tarefas PA01–PA34 do fluxograma, sem os códigos nos nomes) e pela IN SFC nº 5/2021 (RAINT); prazos sem fonte são sugeridos */
+const PT_PADRAO=[
+ {k:'pa01',g:'Levantamento',nome:'Solicitar aos ODGSA/CISET manifestação sobre demandas',tipo:'dia',d:31,m:7,dy:-1},
+ {k:'pa02',g:'Levantamento',nome:'Solicitar às subchefias manifestação sobre demandas',tipo:'dia',d:31,m:7,dy:-1},
+ {k:'pa04',g:'Levantamento',nome:'Solicitar informações sobre PGMQ à ASGOV',tipo:'dia',d:31,m:7,dy:-1},
+ {k:'pa05',g:'Levantamento',nome:'Solicitar levantamento de homem-hora das atividades de rotina',tipo:'dia',d:31,m:7,dy:-1},
+ {k:'pa06',g:'Levantamento',nome:'Solicitar proposta de capacitação à AGCA',tipo:'dia',d:31,m:7,dy:-1},
+ {k:'pa07',g:'Levantamento',nome:'Solicitar informações sobre tamanho do efetivo ao Gabinete',tipo:'dia',d:31,m:7,dy:-1},
+ {k:'pa03',g:'Levantamento',nome:'Receber as informações dos ODGSA/CISET',tipo:'dia',d:31,m:8,dy:-1},
+ {k:'pa08',g:'Levantamento',nome:'Levantar demandas residuais dos PAINT anteriores',tipo:'dia',d:31,m:8,dy:-1},
+ {k:'pa09',g:'Seleção e proposta',nome:'Consolidar demandas externas e internas',tipo:'dia',d:15,m:9,dy:-1},
+ {k:'pa11',g:'Seleção e proposta',nome:'Concluir a Matriz de Risco',tipo:'dia',d:31,m:10,dy:-1},
+ {k:'pa12',g:'Seleção e proposta',nome:'Validar a lista de trabalhos (SCAIG, Vice-Chefe e Chefe do CENCIAR)',tipo:'dia',d:7,m:11,dy:-1},
+ {k:'pa15',g:'Seleção e proposta',nome:'Incluir trabalhos obrigatórios e estimar horas, recursos e cronograma',tipo:'dia',d:14,m:11,dy:-1},
+ {k:'pa17',g:'Seleção e proposta',nome:'Elaborar a minuta da proposta de PAINT',tipo:'dia',d:18,m:11,dy:-1},
+ {k:'pa18',g:'Seleção e proposta',nome:'Revisar e analisar a proposta de PAINT (SCAIG, Vice-Chefe e Chefe do CENCIAR)',tipo:'dia',d:25,m:11,dy:-1},
+ {k:'pa21',g:'CISET-MD e aprovação',nome:'Enviar a proposta de PAINT à CISET-MD',tipo:'ult',d:0,m:11,dy:-1},
+ {k:'pa22',g:'CISET-MD e aprovação',nome:'Receber a manifestação da CISET-MD',tipo:'dia',d:15,m:12,dy:-1},
+ {k:'aloc',g:'CISET-MD e aprovação',nome:'Realizar a reunião de alocação dos auditores por área',tipo:'dia',d:15,m:12,dy:-1},
+ {k:'pa23',g:'CISET-MD e aprovação',nome:'Avaliar as recomendações e ajustar a proposta',tipo:'dia',d:20,m:12,dy:-1},
+ {k:'pa24',g:'CISET-MD e aprovação',nome:'Submeter o PAINT à aprovação do Comandante',tipo:'dia',d:22,m:12,dy:-1},
+ {k:'pa25',g:'CISET-MD e aprovação',nome:'Aprovar e publicar o PAINT em BCA',tipo:'dia',d:31,m:12,dy:-1},
+ {k:'pa29',g:'Pós-publicação',nome:'Publicar o PAINT no Portal do CENCIAR',tipo:'dia',d:15,m:1,dy:0},
+ {k:'pa30',g:'Pós-publicação',nome:'Revisar os formulários de mitigação de risco de objetividade',tipo:'dia',d:31,m:1,dy:0},
+ {k:'pa27',g:'Pós-publicação',nome:'Elaborar a minuta de ciência da versão final à CISET-MD',tipo:'dia',d:15,m:2,dy:0},
+ {k:'pa31',g:'Pós-publicação',nome:'Elaborar e publicar a escala de auditoria',tipo:'dia',d:15,m:2,dy:0},
+ {k:'pa32',g:'Pós-publicação',nome:'Cadastrar as auditorias no e-CGU/SISAR',tipo:'dia',d:15,m:2,dy:0},
+ {k:'pa33',g:'Pós-publicação',nome:'Comunicar aos ODGSA as auditorias previstas e as datas',tipo:'dia',d:20,m:2,dy:0},
+ {k:'pa33c',g:'Pós-publicação',nome:'Comunicar aos Órgãos Centrais as auditorias previstas e as datas',tipo:'dia',d:20,m:2,dy:0},
+ {k:'pa34',g:'Pós-publicação',nome:'Lançar as auditorias do PAINT no controle (aba Auditorias)',tipo:'dia',d:20,m:2,dy:0},
+ {k:'pa28',g:'Pós-publicação',nome:'Dar ciência da versão final à CISET-MD',tipo:'ult',d:0,m:2,dy:0},
+ {k:'elra',g:'RAINT',nome:'Elaborar o RAINT',tipo:'dia',d:28,m:2,dy:1},
+ {k:'comr',g:'RAINT',nome:'Comunicar o RAINT ao dirigente máximo',tipo:'dia',d:15,m:3,dy:1},
+ {k:'envr',g:'RAINT',nome:'Enviar o RAINT à CISET-MD',tipo:'ult',d:0,m:3,dy:1},
+ {k:'pubr',g:'RAINT',nome:'Publicar o RAINT no site',tipo:'ult',d:0,m:3,dy:1}];
+const MESES_C=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+let PT_SEL='',PT_NOVO='',pttEd=null;
+const ptTars=()=>DADOS.paintTar||(DADOS.paintTar=[]);
+const ptModelo=()=>{const m=DADOS.paintModelo;return m&&Array.isArray(m.itens)?m.itens:PT_PADRAO};
+/* PAINT excluídos na aba (DADOS.paintExcl = {ano: quando}) não aparecem, mesmo com dados em Painéis › PAINT do ano; voltam com “+ Novo PAINT” */
+const ptAnos=()=>{const ex=DADOS.paintExcl||{};return[...new Set(ptTars().map(t=>String(t.paint)).concat(Object.keys(paints()).filter(a=>!ex[a])).concat(PT_NOVO?[PT_NOVO]:[]))].filter(Boolean).sort()};
+const ptAtr=t=>!t.real&&t.prev&&t.prev<hoje();
+const isoD=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+/* data de uma tarefa do modelo no PAINT do ano informado */
+function ptDataModelo(it,ano){const y=+ano+(+it.dy||0),m=Math.min(12,Math.max(1,+it.m||1)),fim=new Date(y,m,0).getDate();
+ if(it.tipo==='ult'){let fer;try{fer=eqFer()}catch(e){fer=new Set()}for(let d=fim;d>=1;d--){const x=new Date(y,m-1,d),w=x.getDay(),iso=isoD(y,m,d);if(w!==0&&w!==6&&!fer.has(iso))return iso}return isoD(y,m,fim)}
+ return isoD(y,m,Math.min(fim,Math.max(1,+it.d||1)))}
+const ptQuando=it=>(it.tipo==='ult'?'último dia útil de '+MESES_C[(+it.m||1)-1]:String(+it.d||1).padStart(2,'0')+'/'+String(+it.m||1).padStart(2,'0'))+((+it.dy||0)?` (${+it.dy>0?'+':''}${+it.dy} ano)`:'');
+/* grupo: lista suspensa com os grupos existentes + “Novo grupo…” (que vira campo de texto). Antes era campo com sugestões, que só mostrava a opção já escrita. */
+const ptGrupos=extra=>[...new Set(ptModelo().map(x=>x.g).concat(ptTars().map(x=>x.g)).concat(extra||[]).filter(Boolean))];
+const grpSel=(v,attr,gs)=>`<select class="in" ${attr}><option value=""${v?'':' selected'}>(sem grupo)</option>${gs.map(g=>`<option value="${esc(g)}"${g===v?' selected':''}>${esc(g)}</option>`).join('')}<option value="__novo">+ Novo grupo…</option></select>`;
+function grpNovo(sel){if(sel.value!=='__novo')return;const i=document.createElement('input');i.className='in';[...sel.attributes].forEach(a=>{if(a.name!=='class')i.setAttribute(a.name,a.value)});i.placeholder='Nome do novo grupo';i.maxLength=60;sel.replaceWith(i);i.focus()}
+/* ordem de exibição: grupos pela 1ª data; dentro do grupo, pela data prevista e, na mesma data, pela posição (ord) */
+const ptCmp=(a,b)=>String(a.prev||'9').localeCompare(String(b.prev||'9'))||((a.ord??1e9)-(b.ord??1e9))||String(a.nome).localeCompare(String(b.nome));
+function ptGruposDe(ano){const L=ptTars().filter(t=>String(t.paint)===ano).sort(ptCmp),G=[];L.forEach(t=>{const g=t.g||'';let x=G.find(y=>y.g===g);if(!x)G.push(x={g,ts:[]});x.ts.push(t)});return G}
+function ptTarTela(){
+ const T=ptTars(),natr=T.filter(ptAtr).length,al=$('ptNavAl');if(al){al.hidden=!natr;al.title=natr+(natr===1?' tarefa atrasada':' tarefas atrasadas')+' nos PAINT'}
+ const anos=ptAnos();
+ if(!anos.includes(PT_SEL)){const comAtr=anos.filter(a=>T.some(t=>String(t.paint)===a&&ptAtr(t)));const abertos=anos.filter(a=>T.some(t=>String(t.paint)===a&&!t.real));PT_SEL=comAtr[0]||abertos[abertos.length-1]||anos[anos.length-1]||''}
+ const ano=PT_SEL,G=ptGruposDe(ano),L=G.flatMap(x=>x.ts);
+ const feitas=L.filter(t=>t.real).length,atr=L.filter(ptAtr).length,prox=L.find(t=>!t.real&&t.prev);
+ const mod=ptModelo(),ro=document.documentElement.classList.contains('ro'),faltam=mod.filter(m=>!L.some(t=>t.mk===m.k||String(t.nome).trim().toLowerCase()===String(m.nome).trim().toLowerCase())).length;
+ const anosH=anos.map(a=>`<button type="button" class="btn${a===ano?' pri':''}" data-ptano="${esc(a)}" aria-pressed="${a===ano}">PAINT ${esc(a)}</button>`).join('')+`<span class="pt-novo"><input class="in" id="ptaNovoAno" type="number" min="2000" max="2100" step="1" placeholder="AAAA" aria-label="Ano do novo PAINT"><button type="button" class="btn" id="ptaNovoB">+ Novo PAINT</button></span>`;
+ let corpo;
+ if(!ano)corpo=`<p class="pt-vazio">Nenhum PAINT ainda. Informe o ano ao lado e clique em “+ Novo PAINT”.</p>`;
+ else{
+  const linhas=G.map(x=>(G.length>1||x.g?`<tr class="fsr"><td colspan="6">${esc(x.g||'Sem grupo')}</td></tr>`:'')+x.ts.map(t=>{const s=atraso({plan:t.prev,exec:t.real});
+   return`<tr data-ptt="${t.id}"${ro?'':' tabindex="0" title="Clique para editar"'}><td class="dn">${esc(t.nome)}</td><td>${dt(t.prev)||'<span class="sub">—</span>'}</td><td>${t.real?`<span class="ok">${dt(t.real)}</span>`:'<span class="sub">—</span>'}</td><td><span class="${s.c}">${esc(s.t)}</span></td><td class="dd pt-priv">${t.obs?esc(t.obs):'<span class="sub">—</span>'}</td><td class="c pt-priv">${lnk(t.link,'Abrir o documento')||'<span class="sub">—</span>'}</td></tr>`}).join('')).join('');
+  corpo=`<div class="card pt-card"><div class="pt-cab"><h2>PAINT ${esc(ano)}</h2><span class="sub">${pl(L.length,'tarefa','tarefas')} · ${feitas} realizada${feitas===1?'':'s'}</span>${atr?`<span class="late">${pl(atr,'atrasada','atrasadas')}</span>`:''}${prox?`<span class="sub">· próxima: ${esc(prox.nome)} em ${dt(prox.prev)}</span>`:''}</div>`+
+   (L.length?`<table class="dtab pt-tab"><thead><tr><th>Tarefa</th><th>Prevista</th><th>Realizada</th><th>Status</th><th class="pt-priv">Observações</th><th class="c pt-priv">Link</th></tr></thead><tbody>${linhas}</tbody></table>`:`<p class="pt-vazio">Nenhuma tarefa neste PAINT. Use “Aplicar modelo padrão” para trazer as ${mod.length} tarefas do modelo (Configurações › PAINT), ou inclua uma a uma.</p>`)+
+   `<div class="pt-acoes"><button type="button" class="btn pri" id="ptNova">+ Nova tarefa</button>${faltam?`<button type="button" class="btn" id="ptAplica" title="Inclui as tarefas do modelo (Configurações › PAINT) que ainda não estão neste PAINT, com as datas do ano ${esc(ano)}">Aplicar modelo padrão (${faltam} ${faltam===1?'tarefa':'tarefas'})</button>`:''}<span class="sub" id="ptMsgT"></span><button type="button" class="btn" id="ptExc" style="margin-left:auto;color:#b3261e" title="Exclui o PAINT ${esc(ano)} desta aba, com todas as suas tarefas">Excluir PAINT ${esc(ano)}</button></div></div>`}
+ $('ptTar').innerHTML=`<div class="pt-anos" role="group" aria-label="PAINT">${anosH}</div>${corpo}`;
+}
+$('ptTar').onclick=e=>{const t=e.target;let b;
+ if(b=t.closest('[data-ptano]')){PT_SEL=b.dataset.ptano;ptTarTela();return}
+ if(t.closest('#ptaNovoB')){const i=$('ptaNovoAno'),a=String(parseInt(i.value,10)||'');if(!/^\d{4}$/.test(a)){i.focus();i.setCustomValidity('Informe o ano do PAINT (4 dígitos).');i.reportValidity();i.setCustomValidity('');return}PT_NOVO=a;PT_SEL=a;if(DADOS.paintExcl&&DADOS.paintExcl[a]){delete DADOS.paintExcl[a];Store.touch()}ptTarTela();return}
+ if(t.closest('#ptNova')){ptAbreTar(null);return}
+ if(t.closest('#ptAplica')){const ano=PT_SEL,L=ptTars().filter(x=>String(x.paint)===ano),ag=new Date().toISOString();let n=0;
+  ptModelo().forEach((m,i)=>{if(L.some(x=>x.mk===m.k||String(x.nome).trim().toLowerCase()===String(m.nome).trim().toLowerCase()))return;
+   ptTars().push({id:Date.now()*100+i,paint:ano,g:m.g||'',nome:m.nome,prev:ptDataModelo(m,ano),mk:m.k,ord:i,criado:ag,alterado:ag});n++});
+  ptTarTela();$('ptMsgT').textContent=n?pl(n,'tarefa incluída','tarefas incluídas')+' do modelo.':'Todas as tarefas do modelo já estão neste PAINT.';if(n)Store.touch();return}
+ if(b=t.closest('#ptExc')){const ano=PT_SEL,L=ptTars().filter(x=>String(x.paint)===ano);
+  if(!b.dataset.armado){b.dataset.armado='1';b.style.background='#C0392B';b.style.color='#fff';b.textContent=L.length?`Excluir o PAINT ${ano} e as ${L.length} tarefas? Clique de novo`:`Excluir o PAINT ${ano}? Clique de novo`;return}
+  const ag=new Date().toISOString();DADOS.excluidas=DADOS.excluidas||{};L.forEach(x=>{DADOS.excluidas[x.id]=ag});DADOS.paintTar=ptTars().filter(x=>String(x.paint)!==ano);
+  DADOS.paintExcl=DADOS.paintExcl||{};DADOS.paintExcl[ano]=ag;if(PT_NOVO===ano)PT_NOVO='';PT_SEL='';ptTarTela();Store.touch();return}
+ if(t.closest('a'))return;
+ if(b=t.closest('[data-ptt]')){if(document.documentElement.classList.contains('ro'))return;ptAbreTar(+b.dataset.ptt)}};
+$('ptTar').onkeydown=e=>{if(e.key!=='Enter')return;const b=e.target.closest('[data-ptt]');if(b&&!document.documentElement.classList.contains('ro'))ptAbreTar(+b.dataset.ptt)};
+const fP=k=>$('pttF').querySelector(`[data-p="${k}"]`);
+function ptAposAplica(){const v=$('ptApos').value,ord=ptGruposDe(PT_SEL).flatMap(x=>x.ts),x=v?ord.find(t=>String(t.id)===v):ord[0];if(!x)return;
+ const sel=fP('g');if(sel.tagName==='SELECT'){if(![...sel.options].some(o=>o.value===(x.g||'')))sel.insertAdjacentHTML('afterbegin',`<option value="${esc(x.g)}">${esc(x.g)}</option>`);sel.value=x.g||''}
+ fP('prev').value=x.prev||''}
+function ptAbreTar(id){if(document.documentElement.classList.contains('ro'))return;pttEd=id;const t=id?ptTars().find(x=>x.id===id)||{}:{};
+ ['nome','prev','real','link','obs'].forEach(k=>fP(k).value=t[k]||'');
+ $('ptGW').innerHTML=grpSel(t.g||'','data-p="g" aria-label="Grupo"',ptGrupos([t.g]));fP('g').onchange=e=>grpNovo(e.target);
+ {const ap=$('ptApos'),ord=ptGruposDe(PT_SEL).flatMap(x=>x.ts);$('ptAposL').hidden=!!id||!ord.length;
+  ap.innerHTML='<option value="">(no início)</option>'+ord.map(x=>`<option value="${x.id}">${esc(x.nome)}${x.prev?' — '+dt(x.prev):''}</option>`).join('');
+  if(!id&&ord.length){ap.value=String(ord[ord.length-1].id);ptAposAplica()}}
+ $('pttT').textContent=(id?'Editar tarefa':'Nova tarefa')+' — PAINT '+PT_SEL;const d=$('pttDel');d.hidden=!id;delete d.dataset.armado;d.textContent='Excluir tarefa';
+ $('ptt').showModal();fP('nome').focus()}
+$('ptApos').onchange=ptAposAplica;
+$('pttF').onsubmit=e=>{e.preventDefault();
+ for(const[k,m] of [['nome','Informe a tarefa.'],['prev','Informe a data prevista.']]){const i=fP(k);if(!String(i.value).trim()){i.focus();i.setCustomValidity(m);i.reportValidity();i.setCustomValidity('');return}}
+ const ag=new Date().toISOString(),T=ptTars(),o={paint:PT_SEL};['nome','g','prev','real','link','obs'].forEach(k=>{let v=String(fP(k).value).trim();if(v==='__novo')v='';if(k==='link'&&v)v=safeUrl(v)||v;if(v)o[k]=v});
+ if(pttEd){const i=T.findIndex(x=>x.id===pttEd);o.id=pttEd;o.paint=T[i].paint;o.criado=T[i].criado;if(T[i].mk)o.mk=T[i].mk;if(T[i].ord!=null)o.ord=T[i].ord;T[i]=o}
+ else{o.id=Date.now()*100+Math.floor(Math.random()*100);o.criado=ag;
+  /* posição: logo depois da tarefa escolhida em “Depois de”, entre ela e a seguinte de mesma data */
+  const ord=ptGruposDe(PT_SEL).flatMap(x=>x.ts),v=$('ptApos').value,k=v?ord.findIndex(t=>String(t.id)===v):-1,a=ord[k],b=ord[k+1];
+  const oa=a?(a.ord??k):(ord[0]?(ord[0].ord??0)-1:0);o.ord=b&&(b.ord??k+1)>oa?(oa+(b.ord??k+1))/2:oa+1;
+  T.push(o)}
+ o.alterado=ag;$('ptt').close();ptTarTela();Store.touch()};
+$('pttDel').onclick=()=>{const b=$('pttDel');if(!b.dataset.armado){b.dataset.armado='1';b.textContent='Clique de novo para confirmar';return}
+ DADOS.excluidas=DADOS.excluidas||{};DADOS.excluidas[pttEd]=new Date().toISOString();DADOS.paintTar=ptTars().filter(x=>x.id!==pttEd);$('ptt').close();ptTarTela();Store.touch()};
+/* ----- Configurações › PAINT: modelo de tarefas (cópia de trabalho PMW; só vale ao Salvar) ----- */
+let PMW=[];
+const pmLinha=(it,i)=>`<tr data-pm="${i}"><td>${grpSel(it.g||'','data-f="g" aria-label="Grupo"',[...new Set(PMW.map(x=>x.g).filter(Boolean))])}</td><td><input class="in" data-f="nome" value="${esc(it.nome||'')}" required></td>
+ <td><select class="in pm-s" data-f="tipo"><option value="dia"${it.tipo!=='ult'?' selected':''}>Dia fixo</option><option value="ult"${it.tipo==='ult'?' selected':''}>Último dia útil</option></select></td>
+ <td><input class="in pm-d" data-f="d" type="number" min="1" max="31" value="${it.tipo==='ult'?'':(+it.d||'')}"${it.tipo==='ult'?' disabled':''}></td>
+ <td><select class="in" data-f="m">${MESES_C.map((n,k)=>`<option value="${k+1}"${+it.m===k+1?' selected':''}>${n}</option>`).join('')}</select></td>
+ <td><select class="in pm-s" data-f="dy">${[-1,0,1].map(v=>`<option value="${v}"${(+it.dy||0)===v?' selected':''}>${v<0?'Ano anterior':v>0?'Ano seguinte':'Ano do PAINT'}</option>`).join('')}</select></td>
+ <td class="c"><button type="button" class="btn pt-mais" data-pmx="${i}" title="Tirar esta tarefa do modelo">Excluir</button></td></tr>`;
+function pmTela(){const ap=$('pmApos'),v=ap.value;ap.innerHTML='<option value="-1">(no início)</option>'+PMW.map((it,i)=>`<option value="${i}">${esc(it.nome||'(sem nome)')}</option>`).join('');ap.value=v!==''&&+v<PMW.length?v:String(PMW.length-1);
+ $('pmTb').innerHTML=PMW.map(pmLinha).join('')}
+function pmGuarda(){$('pmTb').querySelectorAll('tr[data-pm]').forEach(tr=>{const it=PMW[+tr.dataset.pm];if(!it)return;tr.querySelectorAll('[data-f]').forEach(i=>{const f=i.dataset.f;let v=i.value;if(v==='__novo')v='';if(f==='d'||f==='m'||f==='dy')v=v===''?0:+v;it[f]=typeof v==='string'?v.trim():v})})}
+function pmCarrega(){PMW=JSON.parse(JSON.stringify(ptModelo()));pmTela()}
+$('pmTb').addEventListener('change',e=>{if(e.target.dataset.f==='g'&&e.target.value==='__novo'){grpNovo(e.target);return}if(e.target.dataset.f==='tipo'){pmGuarda();pmTela()}});
+$('pmTb').addEventListener('click',e=>{const b=e.target.closest('[data-pmx]');if(!b)return;pmGuarda();PMW.splice(+b.dataset.pmx,1);pmTela()});
+$('pmInc').onclick=()=>{const n=$('pmNome');if(!n.value.trim()){n.focus();n.setCustomValidity('Informe o nome da tarefa.');n.reportValidity();n.setCustomValidity('');return}
+ pmGuarda();const a=+$('pmApos').value,b=PMW[a]||PMW[0]||{g:'',tipo:'dia',d:1,m:1,dy:0};const it={k:'u'+Date.now().toString(36),g:b.g||'',nome:n.value.trim(),tipo:b.tipo==='ult'?'ult':'dia',d:+b.d||1,m:+b.m||1,dy:+b.dy||0};
+ PMW.splice(a+1,0,it);n.value='';$('pmApos').value=String(a+1);pmTela();const tr=$('pmTb').querySelector(`tr[data-pm="${a+1}"]`);if(tr){tr.scrollIntoView({block:'nearest'});tr.querySelector('[data-f="d"]:not([disabled]),[data-f="m"]').focus()}};
+$('pmPad').onclick=()=>{PMW=JSON.parse(JSON.stringify(PT_PADRAO));pmTela()};
+/* chamado no Salvar das Configurações: confere e grava o modelo se mudou */
+function pmSalva(){if(!$('pmTb').children.length&&!PMW.length)return true;pmGuarda();
+ for(let i=0;i<PMW.length;i++){const it=PMW[i];if(!it.nome){cfgTab('pm');const x=$('pmTb').querySelector(`tr[data-pm="${i}"] [data-f="nome"]`);x.focus();x.setCustomValidity('Informe a tarefa ou exclua a linha.');x.reportValidity();x.setCustomValidity('');return false}
+  if(it.tipo!=='ult'&&!(+it.d>=1&&+it.d<=31)){cfgTab('pm');const x=$('pmTb').querySelector(`tr[data-pm="${i}"] [data-f="d"]`);x.focus();x.setCustomValidity('Informe o dia (1 a 31).');x.reportValidity();x.setCustomValidity('');return false}}
+ const lim=PMW.map(it=>({k:it.k||('u'+Math.random().toString(36).slice(2,8)),g:it.g||'',nome:it.nome,tipo:it.tipo==='ult'?'ult':'dia',d:it.tipo==='ult'?0:+it.d,m:+it.m||1,dy:+it.dy||0}));
+ if(JSON.stringify(lim)!==JSON.stringify(ptModelo()))DADOS.paintModelo={em:new Date().toISOString(),itens:lim};
+ return true}
+window.PT_PRONTO=1;
+/* v2.0.0: some o esmaecido da direita quando a barra de baixo chega ao fim */
+{const nv=document.querySelector('.pg-tabs');if(nv){const f=()=>nv.classList.toggle('fim',nv.scrollLeft+nv.clientWidth>=nv.scrollWidth-4);nv.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,500)}}
 /* ----- cadastro de ofício ----- */
 function alertaAch(t,erro){$('aCnt').innerHTML=`<span class="${erro?'late':'ok'}">${esc(t)}</span>`;setTimeout(()=>renderAch(),6000)}
 /* ===================== ACHADOS E BENEFÍCIOS › BENEFÍCIOS (v1.14.0, pedido do usuário 03/12) =====================
@@ -3438,7 +3643,7 @@ function renderDash(forcar){
 
  /* 5. cronograma */
  const dshLegGt=`<span class="ds-lg"><span><i style="background:${DSH_PREV}"></i>Previsto</span><span><i style="background:${DSH_REAL}"></i>Realizado</span><span><i class="ds-esp-i"></i><em>Esperado</em> (o que falta)</span></span>`;
- const g4=dshPainel('dsGt',uma?'Cronograma por fase — '+uma.sg:'Cronograma: previsto × realizado',uma?'Da 1ª à última data de cada fase; tracejado, o que falta pela data esperada. A linha vertical é hoje.':'Previsto × realizado de cada auditoria; tracejado, o que falta pela data esperada (a mesma conta do e-mail). A linha vertical é hoje. Clique no nome ou na barra para filtrar; no › para abrir as fases ali mesmo.',dshGantt(R,uma,ref,WG,DSH.ano||R.map(r=>r.ano).filter(Boolean).sort()[0]||ref.slice(0,4)),uma?`<div class="ds-pa">${dshLegGt}<button type="button" class="btn ds-todas" data-f="aud" data-v="${uma.id}">← Ver todas as auditorias</button></div>`:dshLegGt);
+ const g4=dshPainel('dsGt',uma?'Cronograma por fase — '+uma.sg:'Cronograma: previsto × realizado',uma?'Da 1ª à última data de cada fase; tracejado, o que falta pela data esperada. A linha vertical é hoje.':'Previsto × realizado de cada auditoria e, no topo, de cada PAINT (sem filtros além do ano); tracejado, o que falta pela data esperada (a mesma conta do e-mail). A linha vertical é hoje. Clique no nome ou na barra para filtrar; no › para abrir as fases ali mesmo.',(uma?'':dshGtChips(R))+dshGantt(R,uma,ref,WG,DSH.ano||R.map(r=>r.ano).filter(Boolean).sort()[0]||ref.slice(0,4)),uma?`<div class="ds-pa">${dshLegGt}<button type="button" class="btn ds-todas" data-f="aud" data-v="${uma.id}">← Ver todas as auditorias</button></div>`:dshLegGt);
 
  /* 6. custos */
  const cu=uma?[['Diárias de militares','dmPrev','dmReal'],['Diárias de civis','dcPrev','dcReal'],['Passagens','psPrev','psReal']].map(([n,p,r])=>({rot:n,p:+uma.c[p]||0,r:+uma.c[r]||0}))
@@ -3537,6 +3742,12 @@ function indFasesDados(){const out=[];
   [PL,EX,CO].forEach(f=>{const T=DOCS.filter(d=>d.fase===f);if(!T.length)return;const P=T.map(d=>doc(a,d.k).plan).filter(Boolean);if(!P.length)return;
    const E=T.map(d=>doc(a,d.k).exec);out.push({a,sg:curto(a),f,prev:P.sort().pop(),real:E.every(Boolean)?E.sort().pop():''})})});
  usaLista(LANT);return out}
+/* v1.20.0 (13/12, pedido do usuário): regra comum dos eixos em % — começa no múltiplo de 10% logo acima de (menor valor − 20 pontos) */
+const indLo=vs=>{vs=vs.filter(v=>v!=null&&isFinite(v));return vs.length?Math.max(0,Math.ceil(Math.round(Math.min(...vs)*1000-200)/100)/10):0},
+ /* mínimo de 4 divisões (13/12): o maior passo que ainda dá 4 ou mais intervalos */
+ indStp=sp=>[0.4,0.2,0.1,0.05,0.025].find(t=>sp/t>=4-1e-9)||0.025,
+ indTicks=(lo,hi,stp)=>{const o=[];for(let v=lo;v<=hi+1e-9;v=Math.round((v+stp)*1000)/1000)o.push(v);return o},
+ indPctAx=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%';
 function indFases(W){
  if(IND_FVERT&&!indVerts().includes(IND_FVERT))IND_FVERT='';const vch=indVChips(IND_FVERT,'data-indfvt');
  const L=indFasesDados().filter(x=>!IND_FVERT||vertDe(x.a)===IND_FVERT),hj=hoje(),anoH=hj.slice(0,4),anos=[...new Set(L.map(x=>x.prev.slice(0,4)))].sort();
@@ -3549,11 +3760,11 @@ function indFases(W){
  const vals=pts.filter(p=>p.v!=null);
  const premF=`Fases das auditorias ${IND_FVERT?'de '+IND_FVERT:'(avaliações e consultorias com tarefas; consultorias só com início e fim ficam fora)'}: Planejamento, Execução e Comunicação dos resultados. Acumulado no ano: em cada mês, fases concluídas até o fim do mês ÷ fases que deveriam estar concluídas (fim previsto) de janeiro até ele; no mês corrente, até hoje. Uma fase está concluída quando todas as suas tarefas têm data realizada. Meta: ${Math.round(IND_META*100)}%. Ponto verde: na meta ou acima; vermelho: abaixo.`;
  if(!vals.length)return indPainel('inFa','Acompanhamento da execução do PAINT',premF,`${y}: sem fases previstas até agora.`,chips+dshVazio('Nenhuma fase com fim previsto em '+y+(IND_FVERT?' nas auditorias de '+IND_FVERT:'')+' até agora.'));
- const H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/12,mx=1,ys=v=>pt+(H-pt-pb)*(1-v/mx),xs=m=>pl+cw*m+cw/2,pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%';
+ const H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/12,mx=1,/* (12/12, pedido do usuário): eixo começa no múltiplo de 10% logo acima de (menor mês − 20 pontos) */ lo=indLo(vals.map(p=>p.v)),ys=v=>pt+(H-pt-pb)*(1-(v-lo)/(mx-lo)),xs=m=>pl+cw*m+cw/2,pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%';
  let svg=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Acompanhamento da execução do PAINT: percentual acumulado de fases concluídas em relação às previstas, por mês, com a meta de ${Math.round(IND_META*100)}%">`;
- [0,.25,.5,.75,1].forEach(v=>{svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${v*100}%</text>`});
+ indTicks(lo,1,indStp(1-lo)).forEach(v=>{svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${indPctAx(v)}</text>`});
  DSH_MES.forEach((n,i)=>{svg+=`<text class="ds-ax" x="${xs(i)}" y="${H-8}" text-anchor="middle">${n}</text>`});
- svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(IND_META)}" y2="${ys(IND_META)}" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-pr}" y="${ys(IND_META)-6}" text-anchor="end" font-size="11" fill="#C0392B" font-weight="700">Meta ${Math.round(IND_META*100)}%</text>`;
+ svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(IND_META)}" y2="${ys(IND_META)}" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 5"/><text x="${pl+4}" y="${ys(IND_META)+14}" text-anchor="start" font-size="11" font-weight="700" style="fill:#C0392B;paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px">Meta ${Math.round(IND_META*100)}%</text>`;
  let d='';vals.forEach((p,i)=>{d+=(i&&pts[p.m-1]&&pts[p.m-1].v!=null?'L':'M')+xs(p.m)+','+ys(p.v)});
  svg+=`<path d="${d}" fill="none" stroke="#0B3D91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
  vals.forEach(p=>{const abaixo=p.v<IND_META;
@@ -3590,9 +3801,9 @@ function indRecs(W){
  const sub0=`Recomendações com resultado final — as da aba Benefícios e os achados da aba Achados marcados como recomendação (cada um = uma recomendação; os marcados "só recorrência" não entram) —, por mês, sem acumular: (Finalizado / Implementada no Preliminar + Implementada + ½ × Implementada parcialmente) ÷ total com resultado final. Mês do resultado: Envio do RF realizado (resolvidas no Preliminar) ou Término do monitoramento realizado (demais). Meta: ${Math.round(IND_RMETA*100)}%.`;
  const premR=sub0+' O número dentro da barra é a quantidade de recomendações do mês. Eixo de 80% a 100%; mês abaixo de 80% aparece com a barra mínima e o valor em cima. Barra verde: na meta; vermelha: abaixo.';
  if(!vals.length)return indPainel('inRec',T,premR,`${y}: nenhuma recomendação com resultado final.`,chips+dshVazio('Nenhuma recomendação com resultado final em '+y+(IND_RVERT?' nas auditorias de '+IND_RVERT:'')+'.'));
- const H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/12,LO=0.8,ys=v=>pt+(H-pt-pb)*(1-(Math.max(v,LO)-LO)/(1-LO)),xs=m=>pl+cw*m+cw/2,bw=Math.min(34,cw*0.62);
+ const H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/12,LO=indLo(vals.map(p=>p.v)),ys=v=>pt+(H-pt-pb)*(1-(Math.max(v,LO)-LO)/(1-LO)),xs=m=>pl+cw*m+cw/2,bw=Math.min(34,cw*0.62);
  let svg=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Percentual mensal de recomendações implementadas, com a meta de ${Math.round(IND_RMETA*100)}%">`;
- [.8,.85,.9,.95,1].forEach(v=>{svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${Math.round(v*100)}%</text>`});
+ indTicks(LO,1,indStp(1-LO)).forEach(v=>{svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${indPctAx(v)}</text>`});
  DSH_MES.forEach((n,i)=>{svg+=`<text class="ds-ax" x="${xs(i)}" y="${H-8}" text-anchor="middle">${n}</text>`});
  svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(IND_RMETA)}" y2="${ys(IND_RMETA)}" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 5"/><text x="${pl+4}" y="${ys(IND_RMETA)-6}" font-size="11" fill="#C0392B" font-weight="700">Meta ${Math.round(IND_RMETA*100)}%</text>`;
  vals.forEach(p=>{const ok=p.v>=IND_RMETA,top=ys(p.v),ex=p.R.filter(r=>r.c==='nao'||r.c==='parc');
@@ -3632,11 +3843,12 @@ function indHoras(W){
  const S=IND_HF.map(([f,n,c])=>{const pts=[];for(let m=0;m<=lim;m++){const k=MS[m],fim=k===hj.slice(0,7)?hj:k+'-31',R=LY.filter(r=>r.f===f&&r.d<=fim);
   const P=R.reduce((t,r)=>t+r.prev,0),Q=R.reduce((t,r)=>t+r.real,0);pts.push({m,n:R.length,P,Q,v:P?Q/P:null,novas:R.filter(r=>r.d.slice(0,7)===k)})}return{f,n,c,pts}});
  const vals=S.flatMap(x=>x.pts.filter(p=>p.v!=null).map(p=>p.v));
- const lo=Math.min(0.6,Math.floor(Math.min(...vals)*10)/10),hi=Math.max(1.4,Math.ceil(Math.max(...vals)*10)/10),stp=(hi-lo)>1.2?0.4:0.2;
+ const lo=indLo(vals),hi=Math.max(1.4,Math.ceil(Math.max(...vals)*10)/10),stp=indStp(hi-lo);
  const H=270,pl=44,pr=30,pb=26,pt=14,cw=(W-pl-pr)/N,ys=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo)),xs=m=>pl+cw*m+cw/2;
  let svg=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Aderência das horas realizadas às previstas no PAINT ${y}, acumulada, por fase">`;
- svg+=`<rect x="${pl}" y="${ys(IND_HFX[1])}" width="${W-pl-pr}" height="${ys(IND_HFX[0])-ys(IND_HFX[1])}" fill="#2E7D4F" opacity="0.12"/>`;
- for(let v=Math.round(lo*10)/10;v<=hi+1e-9;v=Math.round((v+stp)*10)/10)svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"${Math.abs(v-1)<1e-9?' stroke-dasharray="4 3"':''}/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${Math.round(v*100)}%</text>`;
+ if(IND_HFX[1]>lo)svg+=`<rect x="${pl}" y="${ys(IND_HFX[1])}" width="${W-pl-pr}" height="${ys(Math.max(lo,IND_HFX[0]))-ys(IND_HFX[1])}" fill="#2E7D4F" opacity="0.12"/>`;
+ if(lo<1&&!indTicks(lo,hi,stp).some(v=>Math.abs(v-1)<1e-9))svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(1)}" y2="${ys(1)}" stroke="var(--ln)" stroke-width="1" stroke-dasharray="4 3"/>`;
+ indTicks(lo,hi,stp).forEach(v=>svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"${Math.abs(v-1)<1e-9?' stroke-dasharray="4 3"':''}/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${indPctAx(v)}</text>`);
  if(N>12){const x=pl+cw*12;svg+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="var(--ln)" stroke-width="1" stroke-dasharray="2 3"/>`}
  MS.forEach((k,i)=>{if(N<=12||i%2===0||k.slice(5,7)==='01')svg+=`<text class="ds-ax" x="${xs(i)}" y="${H-8}" text-anchor="middle">${rot(k)}</text>`});
  const ROT=[];
@@ -3695,11 +3907,12 @@ function indOcup(W){
  const occA=X.map(x=>{const M=CAP.get(x.id);let c=0,h=0;for(let m=0;m<=ateR;m++){c+=M[m];h+=((AR[x.id]||{})[y+'-'+String(m+1).padStart(2,'0')]||{}).h||0}return c>0?h/c:null}).filter(v=>v!=null);
  const med=occA.reduce((t,v)=>t+v,0)/(occA.length||1),cv=occA.length>1&&med>0?Math.sqrt(occA.reduce((t,v)=>t+(v-med)**2,0)/occA.length)/med:null;
  const cvTx=cv==null?'—':pc(cv),cvC=cv==null?'':cv<=IND_CV[0]?'#2E7D4F':cv>IND_CV[1]?'#C0392B':'#b26a00',cvSit=cv==null?'':cv<=IND_CV[0]?'bem distribuído':cv>IND_CV[1]?'desequilibrado':'atenção';
- const mxv=Math.max(1.2,...pts.map(p=>Math.max(p.q3||0,p.vp||0,(p.vr||0)+0.08))),hi=Math.ceil(mxv*5)/5,stp=hi>1.6?0.4:0.2;
- const H=270,pl=44,pr=12,pb=26,pt=14,cw=(W-pl-pr)/12,ys=v=>pt+(H-pt-pb)*(1-v/hi),xs=m=>pl+cw*m+cw/2;
+ const mxv=Math.max(1.2,...pts.map(p=>Math.max(p.q3||0,p.vp||0,(p.vr||0)+0.08))),hi=Math.ceil(mxv*5)/5,lo=indLo(pts.flatMap(p=>[p.q1,p.vp,p.vr])),stp=indStp(hi-lo);
+ const H=270,pl=44,pr=12,pb=26,pt=14,cw=(W-pl-pr)/12,ys=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo)),xs=m=>pl+cw*m+cw/2;
  let svg=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ocupação mensal realizada da equipe em relação à meta, com a dispersão entre auditores">`;
  /* v1.19.0 (11/12, pedido do usuário): sem faixa desenhada — o ponto do mês fica VERMELHO quando o realizado sai de 90–110% do previsto, com o % do previsto acima dele */
- for(let v=0;v<=hi+1e-9;v=Math.round((v+stp)*10)/10)svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"${Math.abs(v-1)<1e-9?' stroke-dasharray="4 3"':''}/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${Math.round(v*100)}%</text>`;
+ if(lo<1&&!indTicks(lo,hi,stp).some(v=>Math.abs(v-1)<1e-9))svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(1)}" y2="${ys(1)}" stroke="var(--ln)" stroke-width="1" stroke-dasharray="4 3"/>`;
+ indTicks(lo,hi,stp).forEach(v=>svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"${Math.abs(v-1)<1e-9?' stroke-dasharray="4 3"':''}/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${indPctAx(v)}</text>`);
  DSH_MES.forEach((n,i)=>{svg+=`<text class="ds-ax" x="${xs(i)}" y="${H-8}" text-anchor="middle">${n}</text>`});
  pts.forEach(p=>{if(p.q1==null)return;svg+=`<line x1="${xs(p.m)}" x2="${xs(p.m)}" y1="${ys(p.q1)}" y2="${ys(p.q3)}" stroke="#8a948f" stroke-width="6" stroke-linecap="round" opacity="0.45"/>`});
  const caminho=k=>{let d='';pts.forEach(p=>{if(p[k]==null)return;d+=(d&&pts[p.m-1]&&pts[p.m-1][k]!=null?'L':'M')+xs(p.m)+','+ys(p[k])});return d};
@@ -3756,18 +3969,34 @@ function dshEsp(id,ref){const a=audDe(id);if(!a)return null;if(ehSimples(a))retu
  const pend=DOCS.map((d,i)=>({fase:d.fase,d:(e[d.k]||{}).d||'',p:!doc(a,d.k).exec&&i>ult})).filter(x=>x.p&&x.d);
  /* fase que começa no documento-base (elaboração do RF): o começo esperado entra na fase */
  DOCS.forEach((d,i)=>{if(!AV_INI_FASE[d.k])return;const b=d.base||DOCS[i-1].k,j=DOCS.findIndex(x=>x.k===b);if(!doc(a,b).exec&&j>ult&&(e[b]||{}).d)pend.push({fase:d.fase,d:e[b].d,p:true})});return pend}
+/* v2.0.0 (15/12, pedido do usuário): filtros próprios do cronograma — ano (período jan–dez: ficam as auditorias/PAINT e fases com alguma tarefa prevista, realizada ou esperada no ano; o eixo vira o ano) e vertente (Todas, vertentes, PAINT) */
+let DSH_GTANO='',DSH_GTVT='';
+function dshGtAnos(R){const ys=new Set();R.forEach(r=>(r.docs||[]).forEach(d=>[d.iniPlan,d.plan,d.iniExec,d.exec].forEach(x=>{if(x)ys.add(x.slice(0,4))})));if(typeof ptTars==='function')ptTars().forEach(t=>[t.prev,t.real].forEach(x=>{if(x)ys.add(x.slice(0,4))}));return[...ys].sort()}
+function dshGtChips(R){const VT=['',...indVerts()];if(typeof ptTars==='function'&&ptTars().length)VT.push('PAINT');const AN=['',...dshGtAnos(R)];
+ return`<div class="ind-flt">${VT.length>2?`<div class="ds-anos" role="group" aria-label="Vertente">${VT.map(v=>`<button type="button" class="ds-ano${v===DSH_GTVT?' on':''}" data-gtvt="${esc(v)}" aria-pressed="${v===DSH_GTVT}">${v||'Todas'}</button>`).join('')}</div>`:''}<div class="ds-anos ind-anos" role="group" aria-label="Período">${AN.map(a=>`<button type="button" class="ds-ano${a===DSH_GTANO?' on':''}" data-gtano="${a}" aria-pressed="${a===DSH_GTANO}">${a||'Todos'}</button>`).join('')}</div></div>`}
 function dshGantt(R,uma,ref,W,anoIni){
+ const P0=DSH_GTANO&&!uma?DSH_GTANO+'-01-01':'',P1=P0?DSH_GTANO+'-12-31':'',noP=x=>x&&x>=P0&&x<=P1,
+  temP=(ds,pe)=>!P0||(ds||[]).some(d=>[d.iniPlan,d.plan,d.iniExec,d.exec].some(noP))||(pe||[]).some(q=>noP(q.d));
+ if(!uma&&DSH_GTVT)R=DSH_GTVT==='PAINT'?[]:R.filter(r=>r.vert===DSH_GTVT);
  const faixa=(ds,pend)=>{const p=ds.flatMap(d=>[d.iniPlan,d.plan]).filter(Boolean).sort(),e=ds.flatMap(d=>[d.iniExec,d.exec]).filter(Boolean).sort(),q=(pend||[]).map(x=>x.d).sort();
   const o={p0:p[0],p1:p[p.length-1],e0:e[0],e1:e[e.length-1]};if(q.length){o.q1=q[q.length-1];o.q0=o.e1&&o.e1>q[0]?o.e1:(o.e1||q[0])}return o};
  let rows;
  if(uma){const pe=dshEsp(uma.id,ref)||[];rows=FASES.map(f=>Object.assign({rot:f},faixa(uma.docs.filter(d=>d.fase===f),pe.filter(x=>x.fase===f)))).filter(r=>r.p0||r.e0||r.q0)}
  else{
-  const base=R.filter(r=>r.status!=='CANCELADA').map(r=>{const pe=dshEsp(r.id,ref)||[];return Object.assign({rot:r.sg,nome:r.titulo,id:r.id,docs:r.docs,pe},faixa(r.docs,pe))}).filter(r=>r.p0||r.e0).sort((a,b)=>(a.p0||a.e0).localeCompare(b.p0||b.e0));
-  rows=[];base.forEach(r=>{rows.push(r);if(DSH_EXP===r.id)FASES.forEach(f=>{const x=Object.assign({rot:f,nome:r.sg+' — '+f,sub:true},faixa(r.docs.filter(d=>d.fase===f),r.pe.filter(y=>y.fase===f)));if(x.p0||x.e0||x.q0)rows.push(x)})});
+  const base=R.filter(r=>r.status!=='CANCELADA').map(r=>{const pe=dshEsp(r.id,ref)||[];return Object.assign({rot:r.sg,nome:r.titulo,id:r.id,docs:r.docs,pe},faixa(r.docs,pe))}).filter(r=>(r.p0||r.e0)&&temP(r.docs,r.pe)).sort((a,b)=>(a.p0||a.e0).localeCompare(b.p0||b.e0));
+  rows=[];
+  /* v2.0.0 (15/12, pedido do usuário): os PAINT entram no topo (tarefas da aba PAINT), só sem filtros além do ano; ano filtrado Y → PAINT Y e Y+1 */
+  if((!DSH_GTVT||DSH_GTVT==='PAINT')&&!['coord','aux','aud','vert','tipo','etapa','status','assunto'].some(k=>DSH[k])&&typeof ptTars==='function'){
+   const anos=[...new Set(ptTars().map(t=>String(t.paint)))].filter(a=>P0||!DSH.ano||a===String(DSH.ano)||a===String(+DSH.ano+1)).sort();
+   anos.forEach(a=>{const T=ptTars().filter(t=>String(t.paint)===a),dd=T.map(t=>({plan:t.prev,exec:t.real})),pe=T.filter(t=>!t.real&&t.prev).map(t=>({d:t.prev<ref?ref:t.prev,g:t.g||''}));
+    const id='p'+a,r=Object.assign({rot:'PAINT '+a,nome:'PAINT '+a+' — '+T.length+' tarefas ('+T.filter(t=>t.real).length+' realizadas)',id,paint:a},faixa(dd,pe));if(!(r.p0||r.e0)||!temP(dd,pe))return;rows.push(r);
+    if(DSH_EXP===id)ptGruposDe(a).forEach(x=>{const xd=x.ts.map(t=>({plan:t.prev,exec:t.real})),xp=pe.filter(q=>q.g===(x.g||'')),y=Object.assign({rot:x.g||'Sem grupo',nome:'PAINT '+a+' — '+(x.g||'Sem grupo'),sub:true,ptSub:true},faixa(xd,xp));if((y.p0||y.e0||y.q0)&&temP(xd,xp))rows.push(y)})})}
+  base.forEach(r=>{rows.push(r);if(DSH_EXP===r.id)FASES.forEach(f=>{const ds=r.docs.filter(d=>d.fase===f),pf=r.pe.filter(y=>y.fase===f),x=Object.assign({rot:f,nome:r.sg+' — '+f,sub:true},faixa(ds,pf));if((x.p0||x.e0||x.q0)&&temP(ds,pf))rows.push(x)})});
  }
- if(!rows.length)return dshVazio();
- const ini=anoIni+'-01-01',all=rows.flatMap(r=>[r.p0,r.p1,r.e0,r.e1,r.q1]).filter(Boolean).concat([ref]).sort(),t0=Date.parse(ini),t1=Math.max(Date.parse(all[all.length-1]),t0+30*864e5);
- const lab=uma?170:200,bh=6,gap=12,TOP=24,H=rows.length*(bh*2+2+gap)+TOP+4,sx=d=>lab+(Math.max(Date.parse(d),t0)-t0)/Math.max(864e5,t1-t0)*(W-lab-12);
+ if(!rows.length)return dshVazio(P0||DSH_GTVT?'Nada com tarefa nesse período/vertente.':undefined);
+ /* o eixo é das auditorias: as linhas do PAINT (e suas fases) não o esticam; o que passa das bordas fica cortado (as datas completas estão na dica) */
+ const ini=P0||anoIni+'-01-01',rAx=rows.filter(r=>!r.paint&&!r.ptSub),all=(rAx.length?rAx:rows).flatMap(r=>[r.p0,r.p1,r.e0,r.e1,r.q1]).filter(Boolean).concat([ref]).sort(),t0=Date.parse(ini),t1=P1?Date.parse(P1):Math.max(Date.parse(all[all.length-1]),t0+30*864e5);
+ const lab=uma?170:200,bh=6,gap=12,TOP=24,H=rows.length*(bh*2+2+gap)+TOP+4,sx=d=>lab+(Math.min(Math.max(Date.parse(d),t0),t1)-t0)/Math.max(864e5,t1-t0)*(W-lab-12);
  let s=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cronograma previsto e realizado">`;
  /* marcas de mês */
  const d0=new Date(t0+43200000),m=new Date(d0.getFullYear(),0,1),nm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -3777,13 +4006,13 @@ function dshGantt(R,uma,ref,W,anoIni){
  rows.forEach((r,i)=>{const y=TOP+i*(bh*2+2+gap)+3;
   const tip=`${r.nome||r.rot}\nPrevisto: ${r.p0?dt(r.p0)+' a '+dt(r.p1):'—'}\nRealizado: ${r.e0?dt(r.e0)+' a '+dt(r.e1):'—'}${r.q1?`\nEsperado (o que falta): até ${dt(r.q1)}${r.p1&&r.q1>r.p1?` (+${dias(r.q1,r.p1)} d além do previsto)`:''}`:''}`;
   const ab=r.id&&DSH_EXP===r.id;
-  s+=`<g class="ds-row${r.id?' ds-cl':''}${r.sub?' ds-sub':''}${ab?' ds-ab':''}"${r.id?` data-f="aud" data-v="${r.id}"`:''} data-tip="${esc(tip)}"><rect class="ds-hit" x="0" y="${y-gap/2}" width="${W}" height="${bh*2+2+gap}"/>`
+  s+=`<g class="ds-row${r.id?' ds-cl':''}${r.sub?' ds-sub':''}${ab?' ds-ab':''}${r.paint?' ds-pt':''}"${r.paint?` data-irp="${r.paint}"`:r.id?` data-f="aud" data-v="${r.id}"`:''} data-tip="${esc(tip+(r.paint?'\nClique para abrir na aba PAINT':''))}"><rect class="ds-hit" x="0" y="${y-gap/2}" width="${W}" height="${bh*2+2+gap}"/>`
    +(r.id&&!uma?`<g class="ds-exp" data-exp="gt:${r.id}" role="button" aria-label="${ab?'Recolher':'Expandir'} as fases de ${esc(r.rot)}"><rect x="0" y="${y-gap/2}" width="24" height="${bh*2+2+gap}" fill="transparent"/><path class="ds-chev" d="${ab?`M5,${y+bh-2} l4,4 l4,-4`:`M7,${y+bh-3} l4,4 l-4,4`}"/></g>`:'')
    +`<text class="ds-lb" x="${lab-8}" y="${y+bh+1}" text-anchor="end" dominant-baseline="central">${esc(r.rot)}</text>`
    +(r.p0?`<rect x="${sx(r.p0)}" y="${y}" width="${Math.max(3,sx(r.p1)-sx(r.p0))}" height="${bh}" rx="3" fill="${DSH_PREV}"/>`:'')
    +(r.q0?`<rect class="ds-esp" x="${sx(r.q0)+0.5}" y="${y+bh+2.5}" width="${Math.max(3,sx(r.q1)-sx(r.q0))-1}" height="${bh-1}" rx="2.5"/>`:'')
    +(r.e0?`<rect x="${sx(r.e0)}" y="${y+bh+2}" width="${Math.max(3,sx(r.e1)-sx(r.e0))}" height="${bh}" rx="3" fill="${DSH_REAL}"/>`:'')+'</g>'});
- const xh=sx(ref);s+=`<line class="ds-hoje" x1="${xh}" x2="${xh}" y1="${TOP-6}" y2="${H}"/>`;
+ const xh=sx(ref);if(!P0||(ref>=P0&&ref<=P1))s+=`<line class="ds-hoje" x1="${xh}" x2="${xh}" y1="${TOP-6}" y2="${H}"/>`;
  return s+'</svg>';
 }
 
@@ -3796,16 +4025,18 @@ function dshGantt(R,uma,ref,W,anoIni){
  pg.addEventListener('mouseleave',()=>{tip.hidden=true});
  pg.addEventListener('click',e=>{const ra=e.target.closest('[data-rfano]');if(ra){DSH_RFANO=ra.dataset.rfano;renderDash(true);return}
   const ea=e.target.closest('[data-eqano]');if(ea&&ea.closest('#dsEq')){tip.hidden=true;DSH_EQANO=ea.dataset.eqano;renderDash(true);return}
+  const gv=e.target.closest('[data-gtvt],[data-gtano]');if(gv){const t0=$('dsGt').getBoundingClientRect().top;if(gv.dataset.gtvt!==undefined)DSH_GTVT=gv.dataset.gtvt;else DSH_GTANO=gv.dataset.gtano;renderDash(true);const n=$('dsGt');if(n)window.scrollBy(0,n.getBoundingClientRect().top-t0);return}
   const pv=e.target.closest('[data-prv]');if(pv){DSH_PRV=pv.dataset.prv;renderDash(true);return}
   const pa=e.target.closest('[data-prano]');if(pa){DSH_PRANO=pa.dataset.prano;renderDash(true);return}
   const em=e.target.closest('[data-dsem]');if(em){tip.hidden=true;DSH_EQM=em.dataset.dsem;const t0=$('dsEq')?$('dsEq').getBoundingClientRect().top:0;renderDash(true);const n=$('dsEq');if(n)window.scrollBy(0,n.getBoundingClientRect().top-t0);return}
   const ir=e.target.closest('[data-ir]');if(ir){dshAbrirAud(+ir.dataset.ir);return}
+  const ip=e.target.closest('[data-irp]');if(ip&&!e.target.closest('[data-exp]')){const H=document.documentElement.classList;if(H.contains('ro')&&!H.contains('pub'))return;tip.hidden=true;PT_SEL=ip.dataset.irp;irPara('paint');ptTarTela();window.scrollTo(0,0);return}
   const dz=e.target.closest('[data-desf]');if(dz){const pn=dz.closest('.ds-p'),pid=pn&&pn.id,t0=pn?pn.getBoundingClientRect().top:0;dz.dataset.desf.split(',').forEach(k=>DSH[k]='');try{sessionStorage.setItem('dash_f',JSON.stringify(DSH))}catch(x){}renderDash(true);const p2=pid&&document.getElementById(pid);if(p2)window.scrollBy(0,p2.getBoundingClientRect().top-t0);return}
   const ex=e.target.closest('[data-exp]'),t=ex||e.target.closest('[data-f]');if(!t||!pg.contains(t)||t.tagName==='SELECT')return;tip.hidden=true;
   /* mantém o quadro clicado no mesmo lugar da tela depois de redesenhar */
   const pn=t.closest('.ds-p'),pid=pn&&pn.id,top0=pn?pn.getBoundingClientRect().top:0;
   if(ex){const v=ex.dataset.exp,i=v.indexOf(':'),q=v.slice(0,i),k=v.slice(i+1);
-   if(q==='gt'){const id=+k;DSH_EXP=DSH_EXP===id?null:id}else DSH_EXPB[q]=DSH_EXPB[q]===k?null:k;renderDash(true)}else{if(pid)DSH_ORIG[t.dataset.f]=pid;else delete DSH_ORIG[t.dataset.f];dshSet(t.dataset.f,t.dataset.v)}
+   if(q==='gt'){const id=/^\d+$/.test(k)?+k:k;DSH_EXP=DSH_EXP===id?null:id}else DSH_EXPB[q]=DSH_EXPB[q]===k?null:k;renderDash(true)}else{if(pid)DSH_ORIG[t.dataset.f]=pid;else delete DSH_ORIG[t.dataset.f];dshSet(t.dataset.f,t.dataset.v)}
   const pn2=pid&&document.getElementById(pid);if(pn2)window.scrollBy(0,pn2.getBoundingClientRect().top-top0)});
  pg.addEventListener('keydown',e=>{const ir=e.target.closest('[data-ir]');if(ir&&(e.key==='Enter'||e.key===' ')){e.preventDefault();dshAbrirAud(+ir.dataset.ir)}});
  [['dsAno','ano'],['dsCoord','coord'],['dsVert','vert'],['dsTipo','tipo'],['dsEtapa','etapa'],['dsSt','status']].forEach(([id,k])=>$(id).addEventListener('change',e=>{DSH[k]=e.target.value;try{sessionStorage.setItem('dash_f',JSON.stringify(DSH))}catch(x){}renderDash(true)}));
@@ -4294,6 +4525,8 @@ function raeCfgTela(){
 /* ===== Navegação (a aba aberta volta ao recarregar) ===== */
 function irPara(p){document.querySelectorAll('main[data-pg]').forEach(m=>m.hidden=m.dataset.pg!==p);
  document.querySelectorAll('.pg-tabs [data-page]').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ /* v2.0.0: na barra de baixo do celular, a aba atual fica sempre à vista */
+ {const nv=document.querySelector('.pg-tabs'),at=nv&&nv.querySelector('[aria-current="page"]');if(nv&&at&&nv.scrollWidth>nv.clientWidth+2){const l=at.offsetLeft-nv.clientWidth/2+at.offsetWidth/2;nv.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
  try{sessionStorage.setItem('app_pg',p)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll('.pg-tabs [data-page]').forEach(b=>b.onclick=()=>irPara(b.dataset.page));
 try{const p=sessionStorage.getItem('app_pg');if(p&&document.querySelector(`main[data-pg="${p}"]`))irPara(p)}catch(e){}
