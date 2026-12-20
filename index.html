@@ -550,6 +550,8 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 .ds-eq-lg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 6px}.ds-eqv{padding:4px 10px;font-size:12.5px}
 
 .eq-imp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mu)}.eq-imp label{display:flex;align-items:center;gap:6px}.eq-imp input{width:auto}
+.rlin.rsub td:first-child{padding-left:30px}.rlin.rcat td:first-child b{font-weight:700}
+.la-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.la-ct{border:1px solid var(--ln);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}.la-ct .la-ch{display:flex;gap:6px;align-items:center}.la-ct .la-ch b{min-width:22px;color:var(--mu)}.la-ct .la-ch .in{flex:1}.la-ct textarea{min-height:96px}
 .ta-b{margin:2px 0 0}.ta-w{position:relative;display:inline-block}.ta-m{position:absolute;left:0;top:calc(100% + 4px);z-index:20;display:flex;flex-direction:column;min-width:210px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:4px}.ta-m[hidden]{display:none}.ta-m button{all:unset;cursor:pointer;padding:9px 12px;border-radius:7px;font-size:14px}.ta-m button:hover,.ta-m button:focus-visible{background:var(--n)}.vt-b{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.ab-al{margin-left:6px;font-weight:700}.ab-al.am{color:#b26a00}.ab-al.vm{color:#B3261E}.ben-pend{margin:0 0 12px;font-size:13.5px;line-height:1.7}.ben-pend button{border:0;background:none;padding:0 2px;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.ben-pend .am{color:#b26a00}.ben-pend .vm{color:#B3261E}.ri-tab td{vertical-align:top}.ri-tab input.in{width:100%;min-width:260px}.ri-tab td.ri-tx{max-width:360px;font-size:12px}#recImp label.ck{display:flex;align-items:center;gap:8px;flex-direction:row}
 #eqPrint{display:none}
 @media print{
@@ -594,6 +596,7 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 .eq-lastb{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.eq-last{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu)}.eq-last input{width:90px}
 /* v2.0.0 (14/12, pedido do usuário): aba PAINT (tarefas de cada PAINT), antes da aba Auditorias */
 .ds-pt>.ds-lb{font-weight:800;fill:var(--g)}
+.ind-lgx{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:6px;font-size:12.5px;color:var(--mu)}.ind-lgx span{display:inline-flex;align-items:center;gap:6px}.ind-lgx i{width:11px;height:11px;border-radius:3px;display:inline-block}
 .pt-anos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}.pt-novo{display:inline-flex;gap:6px;align-items:center}.pt-novo .in{width:96px}
 .pt-card{padding:16px 18px}.pt-cab{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}.pt-cab h2{margin:0;font-size:19px}
 .pt-tab tbody tr[data-ptt]{cursor:pointer}.pt-tab tbody tr[data-ptt]:hover td{background:var(--n)}.pt-acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}.pt-vazio{padding:18px 4px;color:var(--mu)}
@@ -688,7 +691,7 @@ html.ro .pt-acoes,html.ro .pt-novo{display:none!important}html.ro .pt-tab tbody 
  <div id="abA">
  <div class="bar">
   <label>Auditoria<select id="aAud" class="in"><option value="">Todas</option></select></label>
-  <label>Assunto<select id="aAss" class="in"><option value="">Todos</option></select></label>
+  <label>Categoria / subcategoria<select id="aAss" class="in"><option value="">Todas</option></select></label>
   <label class="q">Buscar<input id="aQ" class="in" type="search" placeholder="Síntese, critério, sistema, observações…"></label>
   <button type="button" class="btn" id="aMat" title="Ler a matriz de achados (.xlsx) de uma auditoria e cadastrar os achados">Importar matriz de achados</button>
   <button type="button" class="btn pri" id="aNovo">+ Novo achado</button>
@@ -703,7 +706,7 @@ html.ro .pt-acoes,html.ro .pt-novo{display:none!important}html.ro .pt-tab tbody 
  <div data-v="rec" hidden>
   <p class="cnt" id="rCnt"></p>
   <div class="card lst"><table class="tl hm" id="rTbl"></table></div>
-  <p class="nota">Cada célula mostra quantos achados do assunto foram registrados na auditoria; quanto mais escura, maior a quantidade. Em destaque, os assuntos presentes em pelo menos metade das auditorias com achados.</p>
+  <p class="nota">Cada célula mostra quantos achados da subcategoria foram registrados na auditoria; quanto mais escura, maior a quantidade. Em destaque, as subcategorias presentes em pelo menos metade das auditorias com achados.</p>
  </div>
  </div>
  </div>
@@ -781,7 +784,7 @@ html.ro .pt-acoes,html.ro .pt-novo{display:none!important}html.ro .pt-tab tbody 
     <label class="s3">Auditoria *<select class="in" data-a="aud" required></select></label>
     <label>Nº do achado *<input class="in" data-a="n" type="number" min="1" inputmode="numeric" required></label>
     <label>Sistema<input class="in" data-a="sistema" list="lSis" placeholder="Ex.: SISADM"><datalist id="lSis"></datalist></label>
-    <label class="s3">Assunto *<select class="in" data-a="assunto" required></select></label>
+    <label class="s3">Categoria *<select class="in" id="aCat" required></select></label><label class="s3">Subcategoria *<select class="in" data-a="assunto" required></select></label>
     <label class="s4">Síntese específica do achado *<textarea class="in" data-a="sintese" rows="3" required></textarea></label>
     <label class="s4">Critério principal<input class="in" data-a="criterio" placeholder="Ex.: Manual Eletrônico SISADM, itens 6.6.29 e 6.6.30"></label>
     <label class="s4">Link do achado<span class="lkf"><input class="in" type="url" inputmode="url" data-a="linkAch" placeholder="https://… (ex.: achado no e-CGU)"><a class="lk" data-tl="a" target="_blank" rel="noopener noreferrer" title="Testar o link" aria-label="Testar o link" hidden></a></span></label>
@@ -1017,7 +1020,9 @@ html.ro .pt-acoes,html.ro .pt-novo{display:none!important}html.ro .pt-tab tbody 
    </div>
    <div data-pane="la" hidden>
     <p class="aviso">Opções que aparecem no cadastro de achados. Escreva <b>uma por linha</b>. Tirar uma opção da lista não muda os achados que já a usam.</p>
-    <div class="gr la-g"><label>Assuntos<textarea class="in" id="laAss" rows="16"></textarea></label><label>Situações<textarea class="in" id="laSit" rows="16"></textarea></label><label>Sistemas<textarea class="in" id="laSis" rows="16"></textarea></label></div>
+    <h3 class="pt-h">Categorias e subcategorias</h3><p class="dica">Cada categoria agrupa as suas subcategorias (uma por linha). No cadastro do achado, a subcategoria só mostra as da categoria escolhida. Uma subcategoria não pode estar em duas categorias.</p>
+    <div id="laCat" class="la-cat"></div><p style="margin:8px 0 16px"><button type="button" class="btn" id="laCatMais">+ Categoria</button> <button type="button" class="btn" id="laCatPad">Restaurar padrão</button></p>
+    <div class="gr la-g"><label>Situações<textarea class="in" id="laSit" rows="16"></textarea></label><label>Sistemas<textarea class="in" id="laSis" rows="16"></textarea></label></div>
     <h3 class="pt-h">Prazos entre as ações</h3><p class="dica">Dias corridos usados para calcular o prazo do próximo passo de cada achado. Mudar aqui recalcula o status de todos os achados.</p>
     <table class="dtab la-pz"><thead><tr><th>Próximo passo</th><th class="n">Dias</th><th>Contados a partir de</th></tr></thead><tbody id="laPz"></tbody></table>
     <h3 class="pt-h">Prazos entre as ações — Benefícios (recomendações)</h3><p class="dica">Dias corridos usados para calcular o prazo do próximo passo de cada recomendação na aba Benefícios.</p>
@@ -1120,7 +1125,7 @@ const XL= {
 
 
 /* ===== Identidade do app ===== */
-const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 2.0.1 - 16/12/2026'};
+const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 2.1.0 - 20/12/2026'};
 document.title=APP.nome;document.getElementById('appNome').textContent=APP.nome;document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Regras dos avisos por e-mail (o mesmo código roda na página e no Google Apps Script) =====
@@ -1867,6 +1872,7 @@ function render(){
 <td class="c">${lnk(a.link,'Abrir a auditoria no e-CGU')||'<span class="sub">—</span>'}</td></tr>`+(ab?`<tr class="det"><td colspan="${COLS}">${detalhe(a)}</td></tr>`:'')}).join('')
   ||`<tr><td class="vazio" colspan="${COLS}">${A.length?'Nenhuma auditoria encontrada com esses filtros.':'Nenhuma auditoria cadastrada ainda. Clique em “Nova auditoria”.'}</td></tr>`;
  if(window.PT_PRONTO)ptTarTela();
+ if(typeof achMigraCat==='function'&&DADOS.achados&&DADOS.achados.length)achMigraCat();
 }
 function alternar(id){ABERTAS.has(id)?ABERTAS.delete(id):ABERTAS.add(id);render()}
 $('tb').onclick=e=>{
@@ -2312,7 +2318,11 @@ $('ctF').onsubmit=e=>{e.preventDefault();guardaCT();if(!pmSalva())return;
   for(const d of L.slice(1)){const v=parseInt(st.PZ[d.k],10);if(st.PZ[d.k]===undefined)continue;if(String(st.PZ[d.k]).trim()===''||!Number.isFinite(v)){cfgTab(k==='as'?'pa':k==='tr'?'pt':'pz');const i=$('ppTb').querySelector(`[data-pp="${d.k}"]`);if(i){i.focus();i.setCustomValidity('Informe os dias.');i.reportValidity();i.setCustomValidity('')}return}}}
  for(const i of $('hpTb').querySelectorAll('[data-hp]')){const v=parseFloat(String(i.value).replace(',','.'));if(i.value===''||!(v>=0)){erro(i,'hh','Informe as horas (0 ou mais).');return}hp[i.dataset.hp]=v}
  for(const i of $('ctTb').querySelectorAll('[data-nome]')){const v=i.value.trim();if(v&&!emailOk(v)){cfgTab('av');i.focus();i.setCustomValidity('E-mail inválido.');i.reportValidity();i.setCustomValidity('');return}}
- const nl=typeof listasLidas==='function'?listasLidas():null;if(nl&&!nl.assuntos.length){erro($('laAss'),'la','Informe pelo menos um assunto.');return}
+ const nl=typeof listasLidas==='function'?listasLidas():null;if(nl){const C=nl.categorias,semN=C.findIndex(c=>!c.nome),semS=C.findIndex(c=>!c.subs.length),cont={};C.forEach(c=>c.subs.forEach(x=>cont[x]=(cont[x]||0)+1));const dup=Object.keys(cont).find(k=>cont[k]>1);
+  if(!C.length||!nl.assuntos.length){erro($('laCatMais'),'la','Cadastre pelo menos uma categoria com uma subcategoria.');return}
+  if(semN>=0){erro($('laCat').querySelectorAll('[data-lcn]')[semN],'la','Dê um nome à '+(semN+1)+'ª categoria.');return}
+  if(semS>=0){erro($('laCat').querySelectorAll('[data-lcs]')[semS],'la','A categoria '+C[semS].nome+' está sem subcategorias.');return}
+  if(dup){erro($('laCatMais'),'la','A subcategoria “'+dup+'” está em mais de uma categoria.');return}}
  if(nl)listasGrava(nl);if(window.__benOk)pzBenGrava();if(typeof raeCfgGrava==='function')raeCfgGrava();
  DADOS.contatos=CT;const ant=(DADOS.avisos||{}).docs;if(!ant||ant.join()!==AVD.join())DADOS.avisos={docs:AVD.slice(),em:new Date().toISOString()};
  /* v8.5/v9.0: para cada lista aberta (Avaliação, Assessoramento): lista de tarefas e tarefa-base. As datas previstas já existentes NÃO mudam:
@@ -2335,7 +2345,31 @@ $('ctF').onsubmit=e=>{e.preventDefault();guardaCT();if(!pmSalva())return;
    Calculado: status do achado (statusAch, abaixo). */
 const LISTAS_ACH={assuntos:[],situacoes:['Relatório Preliminar','Finalizado Preliminar','Monitoramento','Recomendação implementada','Recomendação implementada parcialmente','Recomendação não implementada'],sistemas:[]};
 const COR_SIT={'Recomendação não implementada':'#B3261E','Relatório Preliminar':'#5b6761','Finalizado Preliminar':'#0B3D91','Monitoramento':'#b26a00','Recomendação implementada parcialmente':'#7B4DB0','Recomendação implementada':'#2E7D4F'};
-const listas=()=>{const L=DADOS.listasAch||{},S=L.situacoes&&L.situacoes.length?L.situacoes:LISTAS_ACH.situacoes;return{assuntos:L.assuntos&&L.assuntos.length?L.assuntos:LISTAS_ACH.assuntos,
+/* v2.1.0 (18/12, pedido do usuário): o assunto do achado passa a ser SUBCATEGORIA, agrupada em CATEGORIAS (planilha Catalogação Unificada
+   atualizada, aba Listas). Guardado em DADOS.listasAch.categorias = [{nome, subs:[...]}]; o achado continua com o campo "assunto" = subcategoria;
+   códigos (01, 01.1…) vêm da ordem. "Sistemas/Registros/Informação" saiu da lista. */
+const CAT_PADRAO=[
+ {nome:'Governança e Controles Internos',subs:['Governança e Planejamento','Gestão de Riscos e Controles','Normatização e Processos','Conformidade Documental']},
+ {nome:'Gestão Administrativa e Contratual',subs:['Contratações e Licitações','Gestão e Fiscalização Contratual']},
+ {nome:'Gestão de Pessoas',subs:['Pessoal, Benefícios e Pagamentos','Capacitação/Segregação de funções']},
+ {nome:'Gestão Orçamentária, Financeira e Contábil',subs:['Execução Orçamentária e Financeira','Contabilidade e Demonstrações Financeiras','Ressarcimento ao Erário']},
+ {nome:'Gestão Patrimonial e de Infraestrutura',subs:['Patrimônio, Estoques e Material','Infraestrutura e Manutenção']},
+ {nome:'Gestão Operacional e Segurança',subs:['Segurança e Saúde Ocupacional','Subsistência e Segurança Alimentar']}];
+const ASS_MIGRA={'Gestão/Fiscalização Contratual':'Gestão e Fiscalização Contratual','Capacitação/Segregação de Funções':'Capacitação/Segregação de funções','Execução Orçamentária/Financeira':'Execução Orçamentária e Financeira','Infraestrutura/Manutenção':'Infraestrutura e Manutenção','Segurança e Prevenção':'Segurança e Saúde Ocupacional','Subsistência/Segurança Alimentar':'Subsistência e Segurança Alimentar'};
+const cats=()=>{const c=(DADOS.listasAch||{}).categorias;return c&&c.length?c:CAT_PADRAO},catCod=i=>String(i+1).padStart(2,'0');
+const catDe=sub=>{const C=cats();for(let i=0;i<C.length;i++){const j=C[i].subs.indexOf(sub);if(j>=0)return{i,j,cat:C[i].nome,cod:catCod(i)+'.'+(j+1)}}return null};
+/* 18/12 (pedido do usuário): sem códigos numéricos na tela — só o texto */
+const subRot=sub=>sub||'';
+/* migração única: nomes antigos → subcategorias novas (achados e palavras-chave da sugestão) */
+function achMigraCat(){const L=DADOS.listasAch||{};if(L.catMig)return;const ag=new Date().toISOString();
+ (DADOS.achados||[]).forEach(x=>{const n=ASS_MIGRA[x.assunto];if(n){x.assunto=n;x.alterado=ag}});
+ const pw=Object.assign({},L.palavras||{});Object.keys(ASS_MIGRA).forEach(k=>{if(pw[k]){pw[ASS_MIGRA[k]]=((pw[ASS_MIGRA[k]]||'')+' '+pw[k]).trim();delete pw[k]}});
+ DADOS.listasAch=Object.assign({},L,{categorias:L.categorias&&L.categorias.length?L.categorias:JSON.parse(JSON.stringify(CAT_PADRAO)),palavras:pw,catMig:1,em:ag});
+ if(!window.BASE_RO&&!document.documentElement.classList.contains('pub'))try{Store.touch()}catch(e){}}
+/* opções de subcategoria agrupadas por categoria (optgroup); extra = valor fora da lista (achado antigo) */
+const subOpts=(v,soCat)=>{const C=cats();let h='';C.forEach((c,i)=>{if(soCat!=null&&soCat!==i)return;h+=`<optgroup label="${esc(c.nome)}">${c.subs.map(s2=>`<option value="${esc(s2)}"${s2===v?' selected':''}>${esc(s2)}</option>`).join('')}</optgroup>`});
+ if(v&&!catDe(v))h+=`<optgroup label="Fora da lista"><option value="${esc(v)}" selected>${esc(v)}</option></optgroup>`;return h};
+const listas=()=>{const L=DADOS.listasAch||{},S=L.situacoes&&L.situacoes.length?L.situacoes:LISTAS_ACH.situacoes;return{assuntos:cats().flatMap(c=>c.subs),
   /* as situações que movem o status estão sempre na lista (as de Configurações vêm antes) */
   situacoes:S.concat(SIT_FIXAS.filter(f=>!S.some(s=>sitTipo(s)===sitTipo(f)&&norm(s)===norm(f))&&!(sitTipo(f)!=='fim'&&S.some(s=>sitTipo(s)===sitTipo(f))))),sistemas:L.sistemas&&L.sistemas.length?L.sistemas:LISTAS_ACH.sistemas}};
 const audDe=id=>DADOS.auditorias.find(a=>a.id===id);
@@ -2398,7 +2432,7 @@ document.querySelector('#pgAch .vis').onclick=e=>{const b=e.target.closest('[dat
 document.querySelectorAll('#aTbl th[data-ao]').forEach(th=>th.onclick=()=>{const k=th.dataset.ao;if(AFIL.ord===k)AFIL.dir=-AFIL.dir;else{AFIL.ord=k;AFIL.dir=1}guardaAF();renderAch()});
 function filtraAch(semSit){
  const q=norm(AFIL.q).trim().split(/\s+/).filter(Boolean),aud=AFIL.aud?+AFIL.aud:null;
- return(DADOS.achados||[]).filter(x=>{if(aud&&x.aud!==aud)return false;if(AFIL.ass&&x.assunto!==AFIL.ass)return false;if(!semSit&&AFIL.sit&&x.situacao!==AFIL.sit)return false;
+ return(DADOS.achados||[]).filter(x=>{if(aud&&x.aud!==aud)return false;if(AFIL.ass&&(AFIL.ass.startsWith('cat:')?((catDe(x.assunto)||{}).cat!==AFIL.ass.slice(4)):x.assunto!==AFIL.ass))return false;if(!semSit&&AFIL.sit&&x.situacao!==AFIL.sit)return false;
   if(q.length){const t=norm([curto(audDe(x.aud)),(audDe(x.aud)||{}).titulo,x.n,x.sistema,x.assunto,x.sintese,x.criterio,x.situacao,x.beneficio,x.docResp,x.obs,(audDe(x.aud)||{}).sigla].join(' | '));if(!q.every(w=>t.includes(w)))return false}return true});
 }
 const pillSit=s=>s?`<span class="pill" style="--pc:${COR_SIT[s]||'#5b6761'}">${esc(s)}</span>`:'<span class="sub">—</span>';
@@ -2409,8 +2443,8 @@ function renderAch(){if(window.__benOk){abSub();if(BFIL.sub==='ben')renderBen()}
  // filtros
  const auds=[...new Set(A.map(x=>x.aud))].map(audDe).filter(Boolean).sort((a,b)=>curto(a).localeCompare(curto(b),'pt-BR'));
  $('aAud').innerHTML='<option value="">Todas</option>'+auds.map(a=>`<option value="${a.id}">${esc(curto(a))}</option>`).join('');$('aAud').value=AFIL.aud;
- const ass=[...new Set(L.assuntos.concat(A.map(x=>x.assunto).filter(Boolean)))];
- $('aAss').innerHTML='<option value="">Todos</option>'+ass.map(s=>`<option>${esc(s)}</option>`).join('');$('aAss').value=AFIL.ass;
+ achMigraCat();const fora=[...new Set(A.map(x=>x.assunto).filter(v=>v&&!catDe(v)))];
+ $('aAss').innerHTML='<option value="">Todas</option>'+cats().map(c=>`<optgroup label="${esc(c.nome)}"><option value="cat:${esc(c.nome)}">Toda a categoria</option>${c.subs.map(s2=>`<option value="${esc(s2)}">${esc(s2)}</option>`).join('')}</optgroup>`).join('')+(fora.length?`<optgroup label="Fora da lista">${fora.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</optgroup>`:'');$('aAss').value=AFIL.ass;if($('aAss').value!==AFIL.ass){AFIL.ass='';$('aAss').value=''}
  $('aNL').textContent=A.length;
  document.querySelectorAll('#pgAch .vis [data-vis]').forEach(b=>b.setAttribute('aria-selected',b.dataset.vis===AFIL.vis));
  document.querySelectorAll('#pgAch [data-v]').forEach(d=>d.hidden=d.dataset.v!==AFIL.vis);
@@ -2437,9 +2471,9 @@ function renderAch(){if(window.__benOk){abSub();if(BFIL.sub==='ben')renderBen()}
    <td class="px">${g.todosConc?'<span class="ok">Todos concluídos</span>':T&&T.passo?esc(T.passo)+(g.mesmo>1?` <span class="sub">(${g.mesmo} achados)</span>`:''):'<span class="sub">—</span>'}</td><td>${T&&T.prazo&&!g.todosConc?dt(T.prazo):'<span class="sub">—</span>'}</td><td>${T&&!g.todosConc?stHtml(T):''}</td><td class="lkc">${g.au&&g.au.link?lnk(g.au.link,'Abrir a auditoria no e-CGU'):'<span class="sub">—</span>'}</td></tr>`;
   if(!ab)return linha;
   const sub=g.L.map(x=>{const xa=ABERTOS.has(x.id),S=statusAch(x);
-   return`<tr class="lin ach${xa?' aberta':''}" data-ach="${x.id}" tabindex="0"><td class="cv">${xa?'▾':'▸'}</td><td class="n">${esc(x.n)}</td><td>${esc(x.sistema||'—')}</td><td>${esc(x.assunto||'—')}</td><td class="sin">${esc(x.sintese||'')}</td><td>${pillSit(x.situacao)}</td><td class="px">${esc(S.passo)||'<span class="sub">—</span>'}</td><td>${dt(S.prazo)||'<span class="sub">—</span>'}</td><td>${stHtml(S)}</td><td class="lkc">${x.linkAch?lnk(x.linkAch,'Abrir o achado'):''}</td></tr>`
+   return`<tr class="lin ach${xa?' aberta':''}" data-ach="${x.id}" tabindex="0"><td class="cv">${xa?'▾':'▸'}</td><td class="n">${esc(x.n)}</td><td>${esc(x.sistema||'—')}</td><td title="${esc((catDe(x.assunto)||{}).cat||'')}">${esc(subRot(x.assunto)||'—')}</td><td class="sin">${esc(x.sintese||'')}</td><td>${pillSit(x.situacao)}</td><td class="px">${esc(S.passo)||'<span class="sub">—</span>'}</td><td>${dt(S.prazo)||'<span class="sub">—</span>'}</td><td>${stHtml(S)}</td><td class="lkc">${x.linkAch?lnk(x.linkAch,'Abrir o achado'):''}</td></tr>`
    +(xa?`<tr class="det"><td colspan="10">${detAch(x)}</td></tr>`:'')}).join('');
-  return linha+`<tr class="grp-det"><td colspan="8"><table class="tl tl-ach"><thead><tr><th class="cv"></th><th class="n">Nº</th><th>Sistema</th><th>Assunto</th><th>Síntese do achado</th><th>Situação</th><th>Próximo passo</th><th>Prazo</th><th>Status</th><th class="lkc">Link</th></tr></thead><tbody>${sub}</tbody></table></td></tr>`}).join('')
+  return linha+`<tr class="grp-det"><td colspan="8"><table class="tl tl-ach"><thead><tr><th class="cv"></th><th class="n">Nº</th><th>Sistema</th><th>Subcategoria</th><th>Síntese do achado</th><th>Situação</th><th>Próximo passo</th><th>Prazo</th><th>Status</th><th class="lkc">Link</th></tr></thead><tbody>${sub}</tbody></table></td></tr>`}).join('')
   ||`<tr><td colspan="8" class="vazio">${A.length?'Nenhum achado com esses filtros.':'Nenhum achado cadastrado ainda. Clique em “+ Novo achado” ou em “Importar achados”.'}</td></tr>`;
  $('aCnt').textContent=pl(F.length,'achado','achados')+' em '+pl(grupos.length,'auditoria','auditorias')+(F.length!==A.length?' (de '+A.length+' achados)':'');
  // recorrência
@@ -2448,8 +2482,14 @@ function renderAch(){if(window.__benOk){abSub();if(BFIL.sub==='ben')renderBen()}
  const porA=[...new Set(R.map(x=>x.assunto))].map(s=>{const c=new Map(objs.map(o=>[o.id,R.filter(x=>x.assunto===s&&x.aud===o.id).length]));return{s,c,tot:R.filter(x=>x.assunto===s).length,no:[...c.values()].filter(Boolean).length}}).sort((a,b)=>b.no-a.no||b.tot-a.tot);
  const mx=Math.max(1,...porA.flatMap(a=>[...a.c.values()]));
  const rec=porA.filter(a=>a.no>=lim);
- $('rCnt').textContent=objs.length?`${porA.length} assuntos em ${pl(objs.length,'auditoria','auditorias')}. `+(rec.length?`${rec.length} aparecem em ${lim} ou mais auditorias; o mais disseminado é “${rec[0].s}”.`:`Nenhum assunto aparece em ${lim} ou mais auditorias.`):'Sem achados para mostrar.';
- $('rTbl').innerHTML=objs.length?`<thead><tr><th>Assunto</th>${objs.map(o=>`<th class="n" title="${esc(o.titulo)}">${esc(curto(o))}</th>`).join('')}<th class="n">Total</th><th class="n">Auditorias</th></tr></thead><tbody>`+porA.map(a=>{const ab=REC_AB.has(a.s||'');return`<tr class="rlin${a.no>=lim?' rec':''}${ab?' aberta':''}" data-ras="${esc(a.s||'')}" tabindex="0" title="Clique para ver os achados deste assunto"><td><span class="rcv">${ab?'▾':'▸'}</span>${esc(a.s||'(sem assunto)')}</td>${objs.map(o=>{const v=a.c.get(o.id);if(!v)return'<td class="cel"></td>';const k=14+76*v/mx;return`<td class="cel" style="background:color-mix(in srgb,#0B3D91 ${k}%,#fff)${k>52?';color:#fff':''}">${v}</td>`}).join('')}<td class="tot">${a.tot}</td><td class="n">${pillN(a.no,objs.length,a.no>=lim)}</td></tr>`+(ab?recDet(R.filter(x=>(x.assunto||'')===(a.s||'')),objs.length+3):'')}).join('')+'</tbody>':'';
+ $('rCnt').textContent=objs.length?`${porA.length} subcategorias em ${pl(objs.length,'auditoria','auditorias')}. `+(rec.length?`${rec.length} aparecem em ${lim} ou mais auditorias; a mais disseminada é “${subRot(rec[0].s)}”.`:`Nenhuma subcategoria aparece em ${lim} ou mais auditorias.`):'Sem achados para mostrar.';
+ /* 18/12 (pedido do usuário): agrupado por CATEGORIA; a categoria abre as subcategorias e a subcategoria abre os achados */
+ const catOf=x=>(catDe(x)||{}).cat||'(sem categoria)',celas=c=>objs.map(o=>{const v=c.get(o.id);if(!v)return'<td class="cel"></td>';const k=14+76*v/mx;return`<td class="cel" style="background:color-mix(in srgb,#0B3D91 ${k}%,#fff)${k>52?';color:#fff':''}">${v}</td>`}).join('');
+ const porC=[...new Set(porA.map(a=>catOf(a.s)))].map(cn=>{const S=porA.filter(a=>catOf(a.s)===cn),c=new Map(objs.map(o=>[o.id,S.reduce((t,a)=>t+(a.c.get(o.id)||0),0)]));return{cn,S,c,tot:S.reduce((t,a)=>t+a.tot,0),no:[...c.values()].filter(Boolean).length}}).sort((a,b)=>b.no-a.no||b.tot-a.tot);
+ const mxC=Math.max(1,...porC.flatMap(a=>[...a.c.values()])),celC=c=>objs.map(o=>{const v=c.get(o.id);if(!v)return'<td class="cel"></td>';const k=14+76*v/mxC;return`<td class="cel" style="background:color-mix(in srgb,#0B3D91 ${k}%,#fff)${k>52?';color:#fff':''}">${v}</td>`}).join('');
+ $('rTbl').innerHTML=objs.length?`<thead><tr><th>Categoria / subcategoria</th>${objs.map(o=>`<th class="n" title="${esc(o.titulo)}">${esc(curto(o))}</th>`).join('')}<th class="n">Total</th><th class="n">Auditorias</th></tr></thead><tbody>`+porC.map(g=>{const kc='c:'+g.cn,abC=REC_AB.has(kc);
+  return`<tr class="rlin rcat${g.no>=lim?' rec':''}${abC?' aberta':''}" data-ras="${esc(kc)}" tabindex="0" title="Clique para ver as subcategorias"><td><span class="rcv">${abC?'▾':'▸'}</span><b>${esc(g.cn)}</b></td>${celC(g.c)}<td class="tot">${g.tot}</td><td class="n">${pillN(g.no,objs.length,g.no>=lim)}</td></tr>`+
+   (abC?g.S.map(a=>{const ab=REC_AB.has(a.s||'');return`<tr class="rlin rsub${a.no>=lim?' rec':''}${ab?' aberta':''}" data-ras="${esc(a.s||'')}" tabindex="0" title="Clique para ver os achados desta subcategoria"><td><span class="rcv">${ab?'▾':'▸'}</span>${esc(a.s||'(sem subcategoria)')}</td>${celas(a.c)}<td class="tot">${a.tot}</td><td class="n">${pillN(a.no,objs.length,a.no>=lim)}</td></tr>`+(ab?recDet(R.filter(x=>(x.assunto||'')===(a.s||'')),objs.length+3):'')}).join(''):'')}).join('')+'</tbody>':'';
 }
 /* Recorrência: cada assunto abre a lista dos seus achados (pedido do usuário 10/11, v8.1) */
 const REC_AB=new Set();
@@ -2482,12 +2522,19 @@ const fA=k=>$('achF').querySelector(`[data-a="${k}"]`);
 function achRecUi(){const n=fA('rec').value==='nao';$('achF').querySelectorAll('.ach-sorec').forEach(e=>{e.hidden=n});$('achRecTx').textContent=n?'Situação e ofícios de validação ficam na aba Benefícios; este achado não entra no indicador de recomendações.':'Mesma lógica de antes: situação, ofícios de validação e indicador de recomendações.'}
 function calcAch(){achRecUi();const x={rec:fA('rec').value,aud:+fA('aud').value||null,situacao:fA('situacao').value,ofVal:fA('ofVal').value,ofResp:fA('ofResp').value,ofCom:fA('ofCom').value,ofBen:fA('ofBen').value,benVal:fA('benVal').value},S=statusAch(x);
  $('achCalc').innerHTML=S.passo?`Próximo passo: <b>${esc(S.passo)}</b>${S.prazo?` — prazo <b>${dt(S.prazo)}</b>`:''} · ${stHtml(S)}${S.nota?` <span class="sub">(${esc(S.nota)})</span>`:''}`:'Escolha a auditoria e a situação para ver o próximo passo.'}
+function achCatTela(sub){const c=sub?catDe(sub):null;
+ $('aCat').innerHTML='<option value=""></option>'+cats().map((k,i)=>`<option value="${i}">${esc(k.nome)}</option>`).join('');$('aCat').value=c?String(c.i):'';
+ achSubTela(sub)}
+function achSubTela(sub){const ci=$('aCat').value,sel=fA('assunto');
+ sel.innerHTML=ci===''?(sub&&!catDe(sub)?`<option value="${esc(sub)}" selected>${esc(sub)} (fora da lista)</option>`:'<option value="">Escolha antes a categoria</option>'):'<option value=""></option>'+subOpts(sub,+ci);
+ if(sub&&(ci===''||catDe(sub)&&String(catDe(sub).i)===ci))sel.value=sub}
+$('aCat').onchange=()=>achSubTela('');
 const ACH_CAMPOS=['n','sistema','sintese','criterio','linkAch','beneficio','ofVal','ofValLink','ofResp','ofRespLink','ofCom','ofComLink','ofBen','ofBenLink','benVal','obs'];  /* v8.1: saiu "Comunicação à unidade" (link, prazoResp, docResp ficam guardados) */
 function proxN(aud){return Math.max(0,...(DADOS.achados||[]).filter(x=>x.aud===aud&&x.id!==achEd).map(x=>+x.n||0))+1}
 function abrirAch(id,audPadrao){
  const x=id?(DADOS.achados||[]).find(a=>a.id===id):null;achEd=x?x.id:null;const L=listas();
  $('achT').textContent=x?'Editar achado':'Novo achado';$('achDel').hidden=!x;delete $('achDel').dataset.armado;$('achDel').textContent='Excluir achado';
- opcAud(fA('aud'));opc(fA('assunto'),L.assuntos,x&&x.assunto);opc(fA('situacao'),L.situacoes,x?x.situacao:sitPadrao());
+ opcAud(fA('aud'));achCatTela(x&&x.assunto);opc(fA('situacao'),L.situacoes,x?x.situacao:sitPadrao());
  $('lSis').innerHTML=[...new Set(L.sistemas.concat((DADOS.achados||[]).map(a=>a.sistema).filter(Boolean)))].map(s=>`<option value="${esc(s)}">`).join('');
  ACH_CAMPOS.forEach(k=>{fA(k).value=x&&x[k]!=null?x[k]:''});testaLinks();
  const a=x?x.aud:(audPadrao||(AFIL.aud?+AFIL.aud:''));fA('aud').value=a||'';if(!x&&a)fA('n').value=proxN(a);
@@ -2501,7 +2548,7 @@ fA('aud').onchange=()=>{if(!achEd&&fA('aud').value){fA('n').value=proxN(+fA('aud
 $('aNovo').onclick=()=>abrirAch(null);
 $('achF').onsubmit=e=>{e.preventDefault();
  const req=(k,m)=>{const i=fA(k);if(!String(i.value).trim()){i.focus();i.setCustomValidity(m);i.reportValidity();i.setCustomValidity('');return false}return true};
- if(!req('aud','Escolha a auditoria.')||!req('n','Informe o nº do achado.')||!req('assunto','Escolha o assunto.')||!req('sintese','Descreva o achado.'))return;
+ if(!req('aud','Escolha a auditoria.')||!req('n','Informe o nº do achado.')||!req('assunto','Escolha a categoria e a subcategoria.')||!req('sintese','Descreva o achado.'))return;
  const aud=+fA('aud').value,n=parseInt(fA('n').value,10);
  if((DADOS.achados||[]).some(x=>x.aud===aud&&+x.n===n&&x.id!==achEd)){const i=fA('n');i.focus();i.setCustomValidity('Já existe o achado nº '+n+' nesta auditoria.');i.reportValidity();i.setCustomValidity('');return}
  /* campos que saíram da tela (data limite, última manifestação, nº do documento) continuam guardados no achado */
@@ -2925,7 +2972,7 @@ function tarAtrDados(){const h=hoje(),out=[];
   if(it.length)out.push({a,it,sit:(()=>{try{return situacao(a)}catch(e){return''}})()})});
  usaLista('av');
  return out.sort((p,q)=>String(p.a.coordenador||'~').localeCompare(String(q.a.coordenador||'~'),'pt-BR')||curto(p.a).localeCompare(curto(q.a),'pt-BR'))}
-/* v2.0.1 (16/12, pedido do usuário): escolha ao clicar — por coordenador, por Auxiliar Técnico ou por auditoria */
+/* v2.1.0 (16/12, pedido do usuário): escolha ao clicar — por coordenador, por Auxiliar Técnico ou por auditoria */
 function tarAtrImprime(modo){modo=modo||'aux';
  const L=tarAtrDados(),agora=new Date(),dh=agora.toLocaleDateString('pt-BR')+' às '+agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  const nAt=L.reduce((s,o)=>s+o.it.filter(t=>t.at).length,0),nPu=L.reduce((s,o)=>s+o.it.filter(t=>!t.at).length,0);
@@ -2978,11 +3025,17 @@ function testaLinks(){document.querySelectorAll('[data-tl]').forEach(a=>{const i
 ['achF'].forEach(f=>$(f).addEventListener('input',e=>{if(e.target.type==='url')testaLinks()}));
 /* ----- Configurações da catalogação (listas) ----- */
 /* agora na engrenagem do cabeçalho (Configurações › Catalogação de Achados) */
-function listasTela(){const LA=listas();$('laAss').value=LA.assuntos.join('\n');$('laSit').value=LA.situacoes.join('\n');$('laSis').value=LA.sistemas.join('\n');pzAchTela(k=>pzAch(k));if(window.__benOk)pzBenTela(k=>pzBen(k))}
+let LCAT=[];
+function laCatTela(){$('laCat').innerHTML=LCAT.map((c,i)=>`<div class="la-ct" data-lc="${i}"><div class="la-ch"><input class="in" data-lcn value="${esc(c.nome)}" placeholder="Nome da categoria" aria-label="Categoria ${i+1}"><button type="button" class="btn" data-lcx="${i}" title="Tirar esta categoria">Excluir</button></div><textarea class="in" data-lcs rows="5" placeholder="Subcategorias, uma por linha" aria-label="Subcategorias da categoria ${i+1}">${esc(c.subs.join('\n'))}</textarea></div>`).join('')}
+function laCatLe(){LCAT=[...$('laCat').querySelectorAll('[data-lc]')].map(d=>({nome:d.querySelector('[data-lcn]').value.trim(),subs:[...new Set(d.querySelector('[data-lcs]').value.split('\n').map(t=>t.trim().replace(/^\d{2}\.\d+\s+/,'')).filter(Boolean))]}));return LCAT}
+$('laCatMais').onclick=()=>{laCatLe();LCAT.push({nome:'',subs:[]});laCatTela();const L=$('laCat').querySelectorAll('[data-lcn]');L[L.length-1].focus()};
+$('laCatPad').onclick=()=>{LCAT=JSON.parse(JSON.stringify(CAT_PADRAO));laCatTela()};
+$('laCat').addEventListener('click',e=>{const b=e.target.closest('[data-lcx]');if(!b)return;laCatLe();LCAT.splice(+b.dataset.lcx,1);laCatTela()});
+function listasTela(){const LA=listas();LCAT=JSON.parse(JSON.stringify(cats()));laCatTela();$('laSit').value=LA.situacoes.join('\n');$('laSis').value=LA.sistemas.join('\n');pzAchTela(k=>pzAch(k));if(window.__benOk)pzBenTela(k=>pzBen(k))}
 function pzAchTela(v){$('laPz').innerHTML=PZ_ACH_TX.map(([k,p,t])=>`<tr><td class="dn">${esc(p)}</td><td class="n"><input class="in pp" type="number" min="0" max="999" step="1" data-pzach="${k}" value="${v(k)}"></td><td class="sub">${esc(t)}${v(k)!==PZ_ACH0[k]?'':''} <span class="sub">(padrão ${PZ_ACH0[k]})</span></td></tr>`).join('')}
 $('laPzPadrao').onclick=()=>{pzAchTela(k=>PZ_ACH0[k]);if(window.__benOk)pzBenTela(k=>PZ_BEN0[k])};
-function listasLidas(){const linhas=id=>[...new Set($(id).value.split('\n').map(t=>t.trim()).filter(Boolean))];const pz={};document.querySelectorAll('#laPz [data-pzach]').forEach(i=>{const n=parseInt(i.value,10);pz[i.dataset.pzach]=isNaN(n)||n<0?PZ_ACH0[i.dataset.pzach]:n});return{assuntos:linhas('laAss'),situacoes:linhas('laSit'),sistemas:linhas('laSis'),prazos:pz}}
-function listasGrava(nl){const LA=listas(),pzMud=Object.keys(PZ_ACH0).some(k=>nl.prazos&&nl.prazos[k]!==pzAch(k));if(pzMud||['assuntos','situacoes','sistemas'].some(k=>nl[k].join('|')!==LA[k].join('|')))DADOS.listasAch=Object.assign({},DADOS.listasAch||{},nl,{em:new Date().toISOString()})}
+function listasLidas(){const linhas=id=>[...new Set($(id).value.split('\n').map(t=>t.trim()).filter(Boolean))];const pz={};document.querySelectorAll('#laPz [data-pzach]').forEach(i=>{const n=parseInt(i.value,10);pz[i.dataset.pzach]=isNaN(n)||n<0?PZ_ACH0[i.dataset.pzach]:n});const C=laCatLe().filter(c=>c.nome||c.subs.length);return{categorias:C,assuntos:C.flatMap(c=>c.subs),situacoes:linhas('laSit'),sistemas:linhas('laSis'),prazos:pz}}
+function listasGrava(nl){const LA=listas(),pzMud=Object.keys(PZ_ACH0).some(k=>nl.prazos&&nl.prazos[k]!==pzAch(k));if(pzMud||JSON.stringify(nl.categorias)!==JSON.stringify(cats())||['assuntos','situacoes','sistemas'].some(k=>nl[k].join('|')!==LA[k].join('|')))DADOS.listasAch=Object.assign({},DADOS.listasAch||{},nl,{em:new Date().toISOString()})}
 
 /* ----- Sugestão de assunto pela síntese -----
    Compara o texto com os achados já catalogados (os mais parecidos "votam" no seu assunto) e soma
@@ -3033,7 +3086,7 @@ function desenhaMat(){
 <td class="n"><input class="in" type="number" min="1" data-mf="n" value="${ini+i+1}"><div class="sub">AI${x.ai}</div></td>
 <td><textarea class="in" rows="4" data-mf="sintese">${esc(x.sintese)}</textarea></td>
 <td><textarea class="in" rows="4" data-mf="criterio">${esc(x.criterio)}</textarea></td>
-<td><select class="in" data-mf="assunto"><option value=""></option>${L.map(s=>`<option${x.sug[0]===s?' selected':''}>${esc(s)}</option>`).join('')}</select>${x.sug.length>1?`<div class="sugs">ou: ${x.sug.slice(1).map(s=>`<button type="button" class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}</td>
+<td><select class="in" data-mf="assunto"><option value=""></option>${subOpts(x.sug[0]||"")}</select>${x.sug.length>1?`<div class="sugs">ou: ${x.sug.slice(1).map(s=>`<button type="button" class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}</td>
 <td><textarea class="in" rows="4" data-mf="beneficio">${esc(x.beneficio)}</textarea></td></tr>`).join('')+'</tbody></table>';
 }
 $('mPrev').onclick=e=>{const b=e.target.closest('[data-sug]');if(!b)return;b.closest('tr').querySelector('[data-mf="assunto"]').value=b.dataset.sug};
@@ -3595,7 +3648,7 @@ const dshLegSt=sts=>dshLeg(DSH_ST.filter(s=>!sts||sts.has(s[0])).map(s=>[s[2],s[
    quando algum está ativo, aparece no cabeçalho do quadro um botão para tirá-lo (o cronograma já tem "← Ver todas as auditorias") */
 let DSH_ORIG={};  /* quadro de onde veio cada filtro (o funil só desfaz o que foi clicado nele) */
 const DSH_PFILT={dsEt:['etapa','status'],dsPz:['aud'],dsCo:['coord','status'],dsCu:['aud'],dsHh:['aud'],dsAf:['aud'],dsAs:['assunto'],dsSi:['assunto']};
-const DSH_ROT={ano:'Ano',coord:'Coordenador',aux:'Auxiliar Técnico',aud:'Auditoria',vert:'Vertente',tipo:'Tipo',etapa:'Fase',status:'Status',assunto:'Assunto'};
+const DSH_ROT={ano:'Ano',coord:'Coordenador',aux:'Auxiliar Técnico',aud:'Auditoria',vert:'Vertente',tipo:'Tipo',etapa:'Fase',status:'Status',assunto:'Subcategoria'};
 function dshValRot(k,v){if(k==='aud'){const a=audDe(+v);return a?curto(a):v}return k==='status'?(DSH_NOME[v]||v):v}
 function dshDesfaz(id){const ks=(DSH_PFILT[id]||[]).filter(k=>DSH[k]&&DSH_ORIG[k]===id);if(!ks.length)return'';
  const tit='Desfazer filtro: '+ks.map(k=>DSH_ROT[k]+' '+dshValRot(k,DSH[k])).join(', ');
@@ -3668,11 +3721,11 @@ function renderDash(forcar){
  const g7=dshPainel('dsAf','Relatórios e achados','Achados no relatório preliminar × no relatório final (campos de cada auditoria).',dshPares(af,{w:W,lab:120,fmt:dshN,txt:r=>`${dshN(r.p)} → ${dshN(r.r)}`,aria:'Achados preliminares e finais',vazio:'Nenhuma auditoria com nº de achados informado.'}),dshLegPR('Preliminar','Final'));
 
  /* 9. achados da catalogação por assunto e por situação */
- const porAss=new Map();A.forEach(x=>{const k=x.assunto||'(sem assunto)';const o=porAss.get(k)||{n:0,aud:new Set()};o.n++;o.aud.add(x.sg);porAss.set(k,o)});
+ const porAss=new Map();A.forEach(x=>{const k=x.assunto||'(sem subcategoria)';const o=porAss.get(k)||{n:0,aud:new Set()};o.n++;o.aud.add(x.sg);porAss.set(k,o)});
  const nAud=new Set(A.map(x=>x.aud)).size,lim=Math.max(2,Math.ceil(nAud/2));
- const as=[...porAss].sort((a,b)=>b[1].n-a[1].n).map(([k,o])=>({rot:k.length>34?k.slice(0,33)+'…':k,sel:DSH.assunto===k,f:k==='(sem assunto)'?null:['assunto',k],txt:`${o.n} · ${o.aud.size} aud.`,
-  tip:`${k}\n${o.n} achado(s) em ${o.aud.size} auditoria(s)${o.aud.size>=lim&&nAud>1?' — recorrente':''}\n${[...o.aud].join(', ')}`,segs:[{v:o.n,cor:o.aud.size>=lim&&nAud>1?DSH_REAL:DSH_PREV}]}));
- const g8=dshPainel('dsAs','Achados por assunto',nAud>1?`Catalogação de achados. Em destaque, assuntos presentes em pelo menos metade das auditorias (${lim} de ${nAud}). Clique para filtrar.`:'Catalogação de achados. Clique para filtrar.',dshBarras(as,{w:W,lab:230,txtW:86,aria:'Achados por assunto',vazio:'Nenhum achado catalogado nas auditorias filtradas.'}),dshLeg([[DSH_REAL,'Recorrente'],[DSH_PREV,'Demais']]));
+ const as=[...porAss].sort((a,b)=>b[1].n-a[1].n).map(([k,o])=>{const kr=subRot(k);return{rot:kr.length>34?kr.slice(0,33)+'…':kr,sel:DSH.assunto===k,f:k==='(sem subcategoria)'?null:['assunto',k],txt:`${o.n} · ${o.aud.size} aud.`,
+  tip:`${subRot(k)}${(catDe(k)||{}).cat?'\nCategoria: '+catDe(k).cat:''}\n${o.n} achado(s) em ${o.aud.size} auditoria(s)${o.aud.size>=lim&&nAud>1?' — recorrente':''}\n${[...o.aud].join(', ')}`,segs:[{v:o.n,cor:o.aud.size>=lim&&nAud>1?DSH_REAL:DSH_PREV}]}});
+ const g8=dshPainel('dsAs','Achados por subcategoria',nAud>1?`Catalogação de achados. Em destaque, subcategorias presentes em pelo menos metade das auditorias (${lim} de ${nAud}). Clique para filtrar.`:'Catalogação de achados. Clique para filtrar.',dshBarras(as,{w:W,lab:230,txtW:86,aria:'Achados por subcategoria',vazio:'Nenhum achado catalogado nas auditorias filtradas.'}),dshLeg([[DSH_REAL,'Recorrente'],[DSH_PREV,'Demais']]));
  const ss=(listas().situacoes||[]).concat([...new Set(AA.map(x=>x.situacao))].filter(s=>s&&!(listas().situacoes||[]).includes(s))).map(s=>({rot:s,n:AA.filter(x=>x.situacao===s).length})).filter(x=>x.n)
   .map(x=>({rot:x.rot.length>36?x.rot.slice(0,35)+'…':x.rot,txt:x.n,tip:`${x.rot}: ${x.n} achado(s)`,segs:[{v:x.n,cor:COR_SIT[x.rot]||DSH_PREV}]}));
  const g9=dshPainel('dsSi','Achados por situação'+(DSH.assunto?' — '+DSH.assunto:''),'Situação atual dos achados catalogados.',dshBarras(ss,{w:W,lab:250,aria:'Achados por situação',vazio:'Nenhum achado catalogado nas auditorias filtradas.'}));
@@ -3691,7 +3744,7 @@ function renderDash(forcar){
  const g12=window.BASE_RO||typeof eqAloca!=='function'?'':dshEqH(R,WG);
  h+=`${g4.replace('class="ds-p"','class="ds-p ds-full"')}<div class="ds-g">${g1}${g3}${g2}${g5}${g6}${g7}${g8}${g9}${g13}</div>${g12}${g10}`;
  $('dsCorpo').innerHTML=h;
- $('dsChips').innerHTML=ativos.map(([k,v])=>`<button type="button" class="ds-chip" data-f="${k}" data-v="${esc(v)}" title="Tirar este filtro">${esc({ano:'Ano',coord:'Coordenador',aux:'Auxiliar Técnico',aud:'Auditoria',vert:'Vertente',tipo:'Tipo',etapa:'Fase',status:'Status',assunto:'Assunto'}[k])}: ${esc(k==='aud'?((L.find(r=>String(r.id)===v)||{}).sg||v):k==='status'?DSH_NOME[v]:v)} ×</button>`).join('');
+ $('dsChips').innerHTML=ativos.map(([k,v])=>`<button type="button" class="ds-chip" data-f="${k}" data-v="${esc(v)}" title="Tirar este filtro">${esc({ano:'Ano',coord:'Coordenador',aux:'Auxiliar Técnico',aud:'Auditoria',vert:'Vertente',tipo:'Tipo',etapa:'Fase',status:'Status',assunto:'Subcategoria'}[k])}: ${esc(k==='aud'?((L.find(r=>String(r.id)===v)||{}).sg||v):k==='status'?DSH_NOME[v]:v)} ×</button>`).join('');
 }
 
 /* 16/11 (pedido do usuário): tempo médio entre o Término dos trabalhos de campo e o Envio do Relatório Final.
@@ -3732,33 +3785,20 @@ function dshRf(R,W){
    Aba com quadros "estáticos": cálculos fixos sobre todas as auditorias não canceladas, sem os filtros dos Painéis.
    Primeiro quadro: Término do campo → Envio do RF (dshRf, que saiu dos Painéis de Gestão). Novos indicadores entram em IND_QUADROS. */
 const IND_QUADROS=[
- W=>indFases(W),
- W=>indRecs(W),
+ W=>indFasePar(W,'fa',[PL,EX,CO],'Acompanhamento da execução do PAINT (03/DAUD)','inFa','Fases Planejamento, Execução e Comunicação dos resultados'),
+ W=>indRecPar(W),
+ W=>indFasePar(W,'co',[CO],'Cumprimento total do PAINT (01/DAUD)','inCo','Só a fase Comunicação dos resultados (término previsto no PAINT × realizado)'),
+ W=>indRfPar(W),
  W=>indHoras(W),
- W=>indOcup(W),
- W=>{if(IND_RFVERT&&!indVerts().includes(IND_RFVERT))IND_RFVERT='';const R=DADOS.auditorias.filter(a=>!a.cancelada&&(!IND_RFVERT||vertDe(a)===IND_RFVERT)).map(a=>({id:a.id,sg:curto(a)})),o=dshRf(R,W);let cp=o.corpo,an='';const mm=cp.match(/<div class="ds-anos" role="group" aria-label="Filtrar por ano">[\s\S]*?<\/div>/);if(mm){an=mm[0].replace('class="ds-anos"','class="ds-anos ind-anos"');cp=cp.replace(mm[0],'')}const k=o.sub.search(/ (PAINT \d{4}|Todos os PAINT): média/),premRf=k>0?o.sub.slice(0,k):o.sub,resRf=k>0?o.sub.slice(k+1):'';return indPainel('inRf','Término do campo → Envio do RF',premRf+' Meta: entre 90 e 100 dias (faixa verde). Só auditorias não canceladas; os botões mostram uma vertente só.',resRf,`<div class="ind-flt">${indVChips(IND_RFVERT,'data-indrfvt')}${an}</div>`+cp)}
+ W=>indOcup(W)
 ];
-/* Indicador 1 (pedido do usuário 04/12): fases principais concluídas × previstas, acumulado no ano.
-   Fases: Planejamento, Execução e Comunicação dos resultados (a auditoria se encerra na Comunicação; Monitoramento não entra — 04/12) — só avaliações não canceladas.
-   No mês corrente o corte é hoje (não o fim do mês).
-   Fim previsto da fase = maior data prevista entre as suas tarefas; fim realizado = maior data realizada, quando TODAS
-   as tarefas da fase têm data realizada. Mês M do ano: X = fases com fim previsto até o fim de M (desde janeiro);
-   Y = dessas, as concluídas até o fim de M. Indicador = Y/X. Meta fixa de 90% (IND_META). */
-const IND_META=0.9;let IND_FANO='';
-function indFasesDados(){const out=[];
- /* v1.18.0 (08/12, pedido do usuário): todas as auditorias com tarefas — avaliações e consultorias com lista própria (assessoramento,
-    treinamento); as consultorias simples (só início/fim) ficam fora, porque não têm fases. Botões de vertente no quadro. */
- const LANT=LISTA;DADOS.auditorias.filter(a=>!a.cancelada&&!ehSimples(a)).forEach(a=>{usaLista(kindOf(a));
-  [PL,EX,CO].forEach(f=>{const T=DOCS.filter(d=>d.fase===f);if(!T.length)return;const P=T.map(d=>doc(a,d.k).plan).filter(Boolean);if(!P.length)return;
-   const E=T.map(d=>doc(a,d.k).exec);out.push({a,sg:curto(a),f,prev:P.sort().pop(),real:E.every(Boolean)?E.sort().pop():''})})});
- usaLista(LANT);return out}
 /* v1.20.0 (13/12, pedido do usuário): regra comum dos eixos em % — começa no múltiplo de 10% logo acima de (menor valor − 20 pontos) */
 const indLo=vs=>{vs=vs.filter(v=>v!=null&&isFinite(v));return vs.length?Math.max(0,Math.ceil(Math.round(Math.min(...vs)*1000-200)/100)/10):0},
  /* mínimo de 4 divisões (13/12): o maior passo que ainda dá 4 ou mais intervalos */
  indStp=sp=>[0.4,0.2,0.1,0.05,0.025].find(t=>sp/t>=4-1e-9)||0.025,
  indTicks=(lo,hi,stp)=>{const o=[];for(let v=lo;v<=hi+1e-9;v=Math.round((v+stp)*1000)/1000)o.push(v);return o},
  indPctAx=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%';
-/* v2.0.1 (16/12, pedido do usuário): Execução, Recomendações e Término do campo → RF passam a agrupar pelo ANO DO PAINT da auditoria
+/* v2.1.0 (16/12, pedido do usuário): Execução, Recomendações e Término do campo → RF passam a agrupar pelo ANO DO PAINT da auditoria
    (como a Aderência das horas), não pelo calendário: o eixo começa em janeiro do ano do PAINT e se estende ao ano seguinte quando há dado lá.
    m = índice do mês a partir de jan do ano do PAINT (0 = jan/AAAA, 12 = jan/AAAA+1). */
 const indMi=(d,y)=>(+d.slice(0,4)-y)*12+(+d.slice(5,7)-1),
@@ -3766,72 +3806,109 @@ const indMi=(d,y)=>(+d.slice(0,4)-y)*12+(+d.slice(5,7)-1),
  indMlab=(m,y)=>DSH_MES[m%12]+(m===12&&y!=null?'/'+String(y+1).slice(2):m===12?' (+1)':''),
  indMtip=(m,y)=>DSH_MES[m%12]+'/'+(y+Math.floor(m/12)),
  indMfim=(m,y)=>(y+Math.floor(m/12))+'-'+String(m%12+1).padStart(2,'0')+'-31';
-function indFases(W){
- if(IND_FVERT&&!indVerts().includes(IND_FVERT))IND_FVERT='';const vch=indVChips(IND_FVERT,'data-indfvt');
- const pa=x=>String(x.a.ano||x.prev.slice(0,4)),L=indFasesDados().filter(x=>!IND_FVERT||vertDe(x.a)===IND_FVERT),hj=hoje(),anoH=hj.slice(0,4),anos=[...new Set(L.map(pa))].sort();
- if(!IND_FANO||!anos.includes(IND_FANO))IND_FANO=anos.includes(anoH)?anoH:(anos[anos.length-1]||anoH);
- const y=IND_FANO,Y=+y,LP=L.filter(x=>pa(x)===y),NM=indNm(LP.map(x=>indMi(x.prev,Y))),hi=indMi(hj,Y),ate=Math.min(NM-1,hi),pts=[];
- for(let m=0;m<=ate;m++){const mc=m===hi,fim=mc?hj:indMfim(m,Y);
-  const due=LP.filter(x=>x.prev<=fim),ok=due.filter(x=>x.real&&x.real<=fim);
-  pts.push({m,mc,X:due.length,Y:ok.length,v:due.length?ok.length/due.length:null,pend:due.filter(x=>!(x.real&&x.real<=fim))})}
- const chips=`<div class="ind-flt">${vch}<div class="ds-anos ind-anos" role="group" aria-label="Ano">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indano="${a}" aria-pressed="${a===y}">${a}</button>`).join('')}</div></div>`;
- const vals=pts.filter(p=>p.v!=null);
- const premF=`Fases das auditorias ${IND_FVERT?'de '+IND_FVERT:'(avaliações e consultorias com tarefas; consultorias só com início e fim ficam fora)'}: Planejamento, Execução e Comunicação dos resultados. Agrupado pelo ano do PAINT da auditoria (não pelo calendário): o eixo começa em janeiro do ano do PAINT e vai ao ano seguinte quando alguma fase termina lá. Acumulado no PAINT: em cada mês, fases concluídas até o fim do mês ÷ fases que deveriam estar concluídas (fim previsto) até ele; no mês corrente, até hoje. Uma fase está concluída quando todas as suas tarefas têm data realizada. Meta: ${Math.round(IND_META*100)}%. Ponto verde: na meta ou acima; vermelho: abaixo.`;
- if(!vals.length)return indPainel('inFa','Acompanhamento da execução do PAINT',premF,`PAINT ${y}: sem fases previstas até agora.`,chips+dshVazio('Nenhuma fase com fim previsto no PAINT '+y+(IND_FVERT?' nas auditorias de '+IND_FVERT:'')+' até agora.'));
- const H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/NM,mx=1,/* (12/12, pedido do usuário): eixo começa no múltiplo de 10% logo acima de (menor mês − 20 pontos) */ lo=indLo(vals.map(p=>p.v)),ys=v=>pt+(H-pt-pb)*(1-(v-lo)/(mx-lo)),xs=m=>pl+cw*m+cw/2,pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%';
- let svg=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Acompanhamento da execução do PAINT: percentual acumulado de fases concluídas em relação às previstas, por mês, com a meta de ${Math.round(IND_META*100)}%">`;
- indTicks(lo,1,indStp(1-lo)).forEach(v=>{svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${indPctAx(v)}</text>`});
- for(let i=0;i<NM;i++)svg+=`<text class="ds-ax" x="${xs(i)}" y="${H-8}" text-anchor="middle"${NM>12?' font-size="10"':''}>${indMlab(i,Y)}</text>`;
- svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(IND_META)}" y2="${ys(IND_META)}" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 5"/><text x="${pl+4}" y="${ys(IND_META)+14}" text-anchor="start" font-size="11" font-weight="700" style="fill:#C0392B;paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px">Meta ${Math.round(IND_META*100)}%</text>`;
- let d='';vals.forEach((p,i)=>{d+=(i&&pts[p.m-1]&&pts[p.m-1].v!=null?'L':'M')+xs(p.m)+','+ys(p.v)});
- svg+=`<path d="${d}" fill="none" stroke="#0B3D91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
- vals.forEach(p=>{const abaixo=p.v<IND_META;
-  const tip=`PAINT ${y} — acumulado até ${p.mc?dt(hj):indMtip(p.m,Y)}: ${pc(p.v)}\nFases que deveriam estar concluídas (X): ${p.X}\nConcluídas até ${p.mc?'hoje ('+dt(hj)+')':'o fim do mês'} (Y): ${p.Y}`+(p.pend.length?`\nNão concluídas até ${indMtip(p.m,Y)}:\n`+p.pend.slice(0,15).map(x=>`• ${x.sg} – ${x.f} (prevista ${dt(x.prev)}${x.real?', realizada '+dt(x.real):''})`).join('\n')+(p.pend.length>15?`\n… e mais ${p.pend.length-15}`:''):'');
-  svg+=`<g data-tip="${esc(tip)}"><rect x="${xs(p.m)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" fill="transparent"/><circle cx="${xs(p.m)}" cy="${ys(p.v)}" r="4.5" fill="${abaixo?'#C0392B':'#2E7D4F'}" stroke="#fff" stroke-width="1.5"/><text class="ds-vl" x="${xs(p.m)}" y="${ys(p.v)+(p.v<IND_META?17:-9)}" text-anchor="middle" font-size="11">${Math.round(p.v*100)}%</text></g>`});
- svg+='</svg>';
- const u=vals[vals.length-1];
- const sub=`PAINT ${y}${IND_FVERT?' – '+IND_FVERT:''}, até ${u.mc?dt(hj):indMtip(u.m,Y)}: <b>${u.Y} de ${u.X} fases (${pc(u.v)})</b> — meta ${Math.round(IND_META*100)}%.`;
- return indPainel('inFa','Acompanhamento da execução do PAINT',premF,sub,chips+svg)}
-/* Indicador 2 (pedido do usuário 04/12): recomendações implementadas, MENSAL (não acumulado). Base = achados da aba Achados
-   (cada achado = uma recomendação) com resultado final: Finalizado Preliminar e Recomendação implementada = 1;
-   Recomendação implementada parcialmente = 0,5; Recomendação não implementada = 0. Indicador = soma ÷ quantidade. Meta 95%.
-   Mês do resultado: Finalizado Preliminar → data REALIZADA do Envio do RF; as demais → data REALIZADA do Término do
-   monitoramento. Sem data realizada o resultado ainda não conta. Auditorias canceladas ficam de fora. */
-const IND_RMETA=0.95;let IND_RANO='';
+/* ===== v2.1.0 (18/12, pedido do usuário): indicadores em pares — à esquerda a linha em % (ponto verde dentro da tolerância, vermelho fora),
+   à direita as barras em valor absoluto (previsto × realizado). "Meta" passa a se chamar "tolerância".
+   Execução do PAINT: tolerância 15% · Recomendações: 5% (parcial passa a valer 0) · Término do campo → RF: 10% sobre 90 dias ·
+   Comunicação dos resultados (novo): 10%. Cada par tem os mesmos filtros (vertente e PAINT), que valem para os dois gráficos. */
+const IND_TOL={fa:0.15,rec:0.05,rf:0.10,co:0.10},IND_RFDIAS=90;
+const IND_ST={fa:{ano:'',vert:''},rec:{ano:'',vert:''},rf:{ano:'',vert:''},co:{ano:'',vert:''}};
+const indPc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%',indTolTx=k=>Math.round(IND_TOL[k]*100)+'%';
+/* filtros de um par: vertente (esquerda) e PAINT (direita) */
+function indParChips(k,anos){const S=IND_ST[k];if(S.vert&&!indVerts().includes(S.vert))S.vert='';
+ return`<div class="ind-flt">${indVChips(S.vert,`data-ik="${k}" data-iv`)}<div class="ds-anos ind-anos" role="group" aria-label="PAINT">${anos.map(a=>`<button type="button" class="ds-ano${a===S.ano?' on':''}" data-ik="${k}" data-ia="${a}" aria-pressed="${a===S.ano}">${a}</button>`).join('')}</div></div>`}
+function indParAno(k,anos){const S=IND_ST[k],anoH=hoje().slice(0,4);if(!S.ano||!anos.includes(S.ano))S.ano=anos.includes(anoH)?anoH:(anos[anos.length-1]||anoH);return S.ano}
+/* linha em %: pts [{m,v,tip}] (v de 0 a 1); lim = 1 − tolerância */
+function indLinhaSvg(W,o){const{pts,NM,Y,lim,aria}=o,vals=pts.filter(p=>p.v!=null),H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/NM,mx=1,
+  lo=indLo(vals.map(p=>p.v).concat([lim])),ys=v=>pt+(H-pt-pb)*(1-(v-lo)/(mx-lo)),xs=m=>pl+cw*m+cw/2;
+ let s=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(aria)}">`;
+ indTicks(lo,1,indStp(1-lo)).forEach(v=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${indPctAx(v)}</text>`});
+ for(let i=0;i<NM;i++)s+=`<text class="ds-ax" x="${xs(i)}" y="${H-8}" text-anchor="middle"${NM>12?' font-size="10"':''}>${indMlab(i,Y)}</text>`;
+ s+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(lim)}" y2="${ys(lim)}" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 5"/><text x="${pl+4}" y="${ys(lim)+14}" text-anchor="start" font-size="11" font-weight="700" style="fill:#C0392B;paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px">Tolerância ${Math.round((1-lim)*100)}% (${Math.round(lim*100)}%)</text>`;
+ let d='';vals.forEach((p,i)=>{d+=(i&&vals[i-1].m===p.m-1?'L':'M')+xs(p.m)+','+ys(p.v)});
+ s+=`<path d="${d}" fill="none" stroke="#0B3D91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+ vals.forEach(p=>{const fora=p.v<lim-1e-9;s+=`<g data-tip="${esc(p.tip)}"><rect x="${xs(p.m)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" fill="transparent"/><circle cx="${xs(p.m)}" cy="${ys(p.v)}" r="4.5" fill="${fora?'#C0392B':'#2E7D4F'}" stroke="#fff" stroke-width="1.5"/><text class="ds-vl" x="${xs(p.m)}" y="${ys(p.v)+(fora?17:-9)}" text-anchor="middle" font-size="11">${Math.round(p.v*100)}%</text></g>`});
+ return s+'</svg>'}
+/* barras em valor absoluto: pts [{m,a (previsto; null = sem barra de previsto),b (realizado),ok,tip}]; ref = {v,txt} linha de referência */
+function indBarSvg(W,o){const{pts,NM,Y,aria,ref,un,lim,seg}=o,H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/NM,dois=pts.some(p=>p.a!=null);
+ const top=Math.max(1,...pts.flatMap(p=>[p.a||0,p.b||0]),ref?ref.v:0)*1.15,stp=[1,2,5,10,20,25,50,100,200,250,500,1000].find(t=>top/t<=6)||1000,mx=Math.ceil(top/stp)*stp,
+  ys=v=>pt+(H-pt-pb)*(1-v/mx),bw=Math.min(dois?16:30,cw*(dois?0.36:0.6)),xs=m=>pl+cw*m+cw/2,nf=v=>(Math.round(v*10)/10).toLocaleString('pt-BR');
+ let s=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(aria)}">`;
+ for(let v=0;v<=mx+1e-9;v+=stp)s+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${v.toLocaleString('pt-BR')}</text>`;
+ for(let i=0;i<NM;i++)s+=`<text class="ds-ax" x="${xs(i)}" y="${H-8}" text-anchor="middle"${NM>12?' font-size="10"':''}>${indMlab(i,Y)}</text>`;
+ pts.forEach(p=>{const xa=dois?xs(p.m)-bw-1:0,xb=dois?xs(p.m)+1:xs(p.m)-bw/2;let g='';
+  if(dois&&p.a!=null)g+=`<rect x="${xa}" y="${ys(p.a)}" width="${bw}" height="${Math.max(0,ys(0)-ys(p.a))}" rx="2" fill="${DSH_PREV}"/>${p.a?`<text class="ds-vl" x="${xa+bw}" y="${ys(p.a)-4}" text-anchor="end" font-size="10" style="fill:var(--mu)">${nf(p.a)}</text>`:''}`;
+  if(p.b!=null)g+=`<rect x="${xb}" y="${ys(p.b)}" width="${bw}" height="${Math.max(0,ys(0)-ys(p.b))}" rx="2" fill="${dois?DSH_REAL:p.ok?'#2E7D4F':'#C0392B'}"/><text class="ds-vl" x="${dois?xb+1:xb+bw/2}" y="${ys(p.b)-4}" text-anchor="${dois?'start':'middle'}" font-size="10">${nf(p.b)}</text>`;
+  s+=`<g data-tip="${esc(p.tip)}"><rect x="${xs(p.m)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" fill="transparent"/>${g}</g>`});
+ /* v2.1.0 (18/12, pedido do usuário): com previsto, a tolerância é uma linha que acompanha cada mês: (1 − tolerância) × previsto */
+ /* seg (recomendações, 18/12): em vez da linha ligada, um traço horizontal em cada mês, um pouco além das duas barras */
+ if(dois&&lim&&seg)s+=pts.filter(p=>p.a!=null).map(p=>`<line x1="${xs(p.m)-bw-6}" x2="${xs(p.m)+bw+6}" y1="${ys(p.a*lim)}" y2="${ys(p.a*lim)}" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/>`).join('');
+ else if(dois&&lim){const tp=pts.filter(p=>p.a!=null);let d='';tp.forEach((p,i)=>{d+=(i&&tp[i-1].m===p.m-1?'L':'M')+xs(p.m)+','+ys(p.a*lim)});
+  s+=`<path d="${d}" fill="none" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" pointer-events="none"/>`+tp.map(p=>`<circle cx="${xs(p.m)}" cy="${ys(p.a*lim)}" r="2.5" fill="#C0392B" pointer-events="none"/>`).join('')}
+ if(ref)s+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(ref.v)}" y2="${ys(ref.v)}" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 5"/><text x="${pl+4}" y="${ys(ref.v)-6}" text-anchor="start" font-size="11" font-weight="700" style="fill:#C0392B;paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px">${esc(ref.txt)}</text>`;
+ return s+'</svg>'}
+const indLegX=it=>`<div class="ind-lgx">${it.map(([c,t])=>`<span><i style="background:${c}"></i>${esc(t)}</span>`).join('')}</div>`,
+ indLegPR=(p,r,t)=>indLegX([[DSH_PREV,p],[DSH_REAL,r]])+'';
+const indLegTol=(p,r,tol,seg)=>`<div class="ind-lgx"><span><i style="background:${DSH_PREV}"></i>${esc(p)}</span><span><i style="background:${DSH_REAL}"></i>${esc(r)}</span><span><svg width="22" height="8" aria-hidden="true"><line x1="0" x2="22" y1="4" y2="4" stroke="#C0392B" stroke-width="${seg?2.5:2}"${seg?' stroke-linecap="round"':' stroke-dasharray="5 3"'}/></svg>Tolerância: ${tol} do previsto</span></div>`;
+
+/* ---- fases (Execução do PAINT: Planejamento, Execução e Comunicação; Comunicação dos resultados: só ela) ---- */
+function indFasesDados(fases){const out=[];fases=fases||[PL,EX,CO];
+ const LANT=LISTA;DADOS.auditorias.filter(a=>!a.cancelada&&!ehSimples(a)).forEach(a=>{usaLista(kindOf(a));
+  fases.forEach(f=>{const T=DOCS.filter(d=>d.fase===f);if(!T.length)return;const P=T.map(d=>doc(a,d.k).plan).filter(Boolean);if(!P.length)return;
+   const E=T.map(d=>doc(a,d.k).exec);out.push({a,sg:curto(a),f,prev:P.sort().pop(),real:E.every(Boolean)?E.sort().pop():''})})});
+ usaLista(LANT);return out}
+function indFasePar(W,k,fases,tit,id,descr){
+ const S=IND_ST[k],pa=x=>String(x.a.ano||x.prev.slice(0,4)),L0=indFasesDados(fases);if(S.vert&&!indVerts().includes(S.vert))S.vert='';
+ const L=L0.filter(x=>!S.vert||vertDe(x.a)===S.vert),hj=hoje(),anos=[...new Set(L.map(pa))].sort(),y=indParAno(k,anos),Y=+y,lim=1-IND_TOL[k];
+ const LP=L.filter(x=>pa(x)===y),NM=indNm(LP.map(x=>indMi(x.prev,Y))),hi=indMi(hj,Y),ate=Math.min(NM-1,hi),pts=[];
+ for(let m=0;m<=ate;m++){const mc=m===hi,fim=mc?hj:indMfim(m,Y),due=LP.filter(x=>x.prev<=fim),ok=due.filter(x=>x.real&&x.real<=fim),pend=due.filter(x=>!(x.real&&x.real<=fim));
+  const tip=`PAINT ${y} — acumulado até ${mc?dt(hj):indMtip(m,Y)}\nPrevistas (fim previsto até aqui): ${due.length}\nConcluídas até ${mc?'hoje':'o fim do mês'}: ${ok.length}`+(due.length?` (${indPc(ok.length/due.length)})`:'')+(pend.length?`\nNão concluídas:\n`+pend.slice(0,15).map(x=>`• ${x.sg} – ${x.f} (prevista ${dt(x.prev)}${x.real?', realizada '+dt(x.real):''})`).join('\n')+(pend.length>15?`\n… e mais ${pend.length-15}`:''):'');
+  pts.push({m,mc,X:due.length,Yc:ok.length,v:due.length?ok.length/due.length:null,tip})}
+ const chips=indParChips(k,anos),vals=pts.filter(p=>p.v!=null);
+ const prem=`${descr} das auditorias ${S.vert?'de '+S.vert:'(avaliações e consultorias com tarefas; consultorias só com início e fim ficam fora)'}. Agrupado pelo ano do PAINT da auditoria (não pelo calendário): o eixo começa em janeiro do ano do PAINT e vai ao ano seguinte quando alguma fase termina lá. Acumulado no PAINT: em cada mês, fases concluídas até o fim do mês × fases que deveriam estar concluídas (fim previsto no PAINT) até ele; no mês corrente, até hoje. Uma fase está concluída quando todas as suas tarefas têm data realizada. Tolerância: ${indTolTx(k)} (dentro dela a partir de ${Math.round(lim*100)}% do previsto). Gráfico em %: ponto verde dentro da tolerância, vermelho fora. Gráfico em barras: previstas e concluídas, com a linha tracejada da tolerância (${Math.round(lim*100)}% de cada barra prevista).`;
+ if(!vals.length){const v=chips+dshVazio(`Nenhuma fase com fim previsto no PAINT ${y}${S.vert?' nas auditorias de '+S.vert:''} até agora.`);return indPainel(id,tit+' — %',prem,`PAINT ${y}: sem fases previstas até agora.`,v)+indPainel(id+'B',tit+' — quantidade',prem,`PAINT ${y}: sem fases previstas até agora.`,v)}
+ const u=vals[vals.length-1],res=`PAINT ${y}${S.vert?' – '+S.vert:''}, até ${u.mc?dt(hj):indMtip(u.m,Y)}: <b>${u.Yc} de ${u.X} fases (${indPc(u.v)})</b> — tolerância ${indTolTx(k)}.`;
+ const L1=indLinhaSvg(W,{pts:vals,NM,Y,lim,aria:`${tit}: percentual acumulado de fases concluídas em relação às previstas, por mês, com tolerância de ${indTolTx(k)}`});
+ const B=indBarSvg(W,{pts:vals.map(p=>({m:p.m,a:p.X,b:p.Yc,ok:p.v>=lim-1e-9,tip:p.tip})),NM,Y,lim,aria:`${tit}: fases previstas e concluídas, acumulado por mês, com a linha de tolerância`});
+ return indPainel(id,tit+' — %',prem,res,chips+L1)+indPainel(id+'B',tit+' — quantidade',prem,res,chips+B+indLegTol('Previstas','Concluídas',Math.round(lim*100)+'%'))}
+
+/* ---- recomendações implementadas (mensal, sem acumular); v2.1.0: parcialmente implementada vale 0 ---- */
 const recClasse=s=>{const n=norm(s||'');if(!n)return'';if(/nao implementad/.test(n))return'nao';if(/parcial/.test(n))return'parc';if(/implementad/.test(n))return'impl';if(sitTipo(s)==='fprel')return'fprel';return''};
-function indRecsDados(){const out=[];
- /* v1.15.0 (04/12): soma também as recomendações da aba Benefícios (foco do usuário): Implementada no Preliminar = 1 (mês do Envio do RF),
-    Implementada = 1, Implementada Parcialmente = 0,5, Não Implementada = 0 (mês do Término do monitoramento); Monitoramento ainda não conta */
- const pon=(x,c,orig)=>{const a=audDe(x.aud);if(!a||a.cancelada||(IND_RVERT&&vertDe(a)!==IND_RVERT))return;const k=c==='fprel'?'rf_envio':'mon_fim',d=a.docs&&a.docs[k]&&a.docs[k].exec||'';if(!d)return;
-  out.push({x,a,sg:curto(a),c,d,orig,p:c==='nao'?0:c==='parc'?0.5:1})};
+function indRecsDados(vert){const out=[];
+ const pon=(x,c,orig)=>{const a=audDe(x.aud);if(!a||a.cancelada||(vert&&vertDe(a)!==vert))return;const k=c==='fprel'?'rf_envio':'mon_fim',d=a.docs&&a.docs[k]&&a.docs[k].exec||'';if(!d)return;
+  out.push({x,a,sg:curto(a),c,d,orig,p:c==='nao'||c==='parc'?0:1})};
  (DADOS.recomendacoes||[]).forEach(x=>{const n=norm(x.situacao||''),c=/nao implementad/.test(n)?'nao':/preliminar/.test(n)?'fprel':/parcial/.test(n)?'parc':/implementad/.test(n)?'impl':'';if(c)pon(x,c,'ben')});
  (DADOS.achados||[]).forEach(x=>{if(!achRec(x))return;const c=recClasse(x.situacao);if(c)pon(x,c,'ach')});
  return out}
-function indRecs(W){
- if(IND_RVERT&&!indVerts().includes(IND_RVERT))IND_RVERT='';const vch=indVChips(IND_RVERT,'data-indrvt');
- const pa=r=>String(r.a.ano||r.d.slice(0,4)),L=indRecsDados(),hj=hoje(),anoH=hj.slice(0,4),anos=[...new Set(L.map(pa))].sort(),T='Recomendações implementadas';
- if(!IND_RANO||!anos.includes(IND_RANO))IND_RANO=anos.includes(anoH)?anoH:(anos[anos.length-1]||anoH);
- const y=IND_RANO,pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%',nf=v=>v.toLocaleString('pt-BR');
- const chips=`<div class="ind-flt">${vch}<div class="ds-anos ind-anos" role="group" aria-label="Ano">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indrano="${a}" aria-pressed="${a===y}">${a}</button>`).join('')}</div></div>`;
- const Y=+y,LP=L.filter(r=>pa(r)===y),NM=indNm(LP.map(r=>indMi(r.d,Y)));
- const pts=[...Array(NM)].map((_,m)=>{const R=LP.filter(r=>Math.min(NM-1,Math.max(0,indMi(r.d,Y)))===m),soma=R.reduce((t,r)=>t+r.p,0);
-  return{m,R,n:R.length,soma,v:R.length?soma/R.length:null,cnt:k=>R.filter(r=>r.c===k).length}});
- const vals=pts.filter(p=>p.v!=null);
- const sub0=`Recomendações com resultado final — as da aba Benefícios e os achados da aba Achados marcados como recomendação (cada um = uma recomendação; os marcados "só recorrência" não entram) —, agrupadas pelo ano do PAINT da auditoria (não pelo calendário; o eixo vai ao ano seguinte quando há resultado lá), por mês, sem acumular: (Finalizado / Implementada no Preliminar + Implementada + ½ × Implementada parcialmente) ÷ total com resultado final. Mês do resultado: Envio do RF realizado (resolvidas no Preliminar) ou Término do monitoramento realizado (demais). Meta: ${Math.round(IND_RMETA*100)}%.`;
- const premR=sub0+' O número dentro da barra é a quantidade de recomendações do mês. Eixo de 80% a 100%; mês abaixo de 80% aparece com a barra mínima e o valor em cima. Barra verde: na meta; vermelha: abaixo.';
- if(!vals.length)return indPainel('inRec',T,premR,`PAINT ${y}: nenhuma recomendação com resultado final.`,chips+dshVazio('Nenhuma recomendação com resultado final no PAINT '+y+(IND_RVERT?' nas auditorias de '+IND_RVERT:'')+'.'));
- const H=260,pl=40,pr=12,pb=26,pt=22,cw=(W-pl-pr)/NM,LO=indLo(vals.map(p=>p.v)),ys=v=>pt+(H-pt-pb)*(1-(Math.max(v,LO)-LO)/(1-LO)),xs=m=>pl+cw*m+cw/2,bw=Math.min(34,cw*0.62);
- let svg=`<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Percentual mensal de recomendações implementadas, com a meta de ${Math.round(IND_RMETA*100)}%">`;
- indTicks(LO,1,indStp(1-LO)).forEach(v=>{svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-width="1"/><text class="ds-ax" x="${pl-6}" y="${ys(v)}" text-anchor="end" dominant-baseline="central">${indPctAx(v)}</text>`});
- for(let i=0;i<NM;i++)svg+=`<text class="ds-ax" x="${xs(i)}" y="${H-8}" text-anchor="middle"${NM>12?' font-size="10"':''}>${indMlab(i,Y)}</text>`;
- svg+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(IND_RMETA)}" y2="${ys(IND_RMETA)}" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 5"/><text x="${pl+4}" y="${ys(IND_RMETA)-6}" font-size="11" fill="#C0392B" font-weight="700">Meta ${Math.round(IND_RMETA*100)}%</text>`;
- vals.forEach(p=>{const ok=p.v>=IND_RMETA,top=ys(p.v),ex=p.R.filter(r=>r.c==='nao'||r.c==='parc');
-  const tip=`PAINT ${y} — ${indMtip(p.m,Y)}: ${pc(p.v)}\nRecomendações com resultado final: ${p.n}\nDa aba Benefícios: ${p.R.filter(r=>r.orig==='ben').length} · da aba Achados: ${p.R.filter(r=>r.orig==='ach').length}\nFinalizado / Implementada no Preliminar: ${p.cnt('fprel')} · Implementadas: ${p.cnt('impl')}\nImplementadas parcialmente: ${p.cnt('parc')} (valem ${nf(p.cnt('parc')/2)}) · Não implementadas: ${p.cnt('nao')}\nSoma: ${nf(p.soma)} de ${p.n}`+(ex.length?'\nNão implementadas ou parciais:\n'+ex.slice(0,15).map(r=>`• ${r.sg} – ${r.orig==='ben'?'recomendação':'achado'} ${r.x.n??'?'} (${r.c==='nao'?'não implementada':'parcial'})`).join('\n')+(ex.length>15?`\n… e mais ${ex.length-15}`:''):'');
-  svg+=`<g data-tip="${esc(tip)}"><rect x="${xs(p.m)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" fill="transparent"/><rect x="${xs(p.m)-bw/2}" y="${top}" width="${bw}" height="${Math.max(3,ys(LO)-top)}" rx="3" fill="${ok?'#2E7D4F':'#C0392B'}"/><text class="ds-vl" x="${xs(p.m)}" y="${Math.min(top,ys(LO)-3)-6}" text-anchor="middle" font-size="11" style="paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px">${Math.round(p.v*100)}%</text>${ys(LO)-top>18?`<text x="${xs(p.m)}" y="${ys(LO)-7}" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">${p.n}</text>`:''}</g>`});
- svg+='</svg>';
- const R=vals.flatMap(p=>p.R),sm=R.reduce((t,r)=>t+r.p,0);
- const sub=`PAINT ${y}${IND_RVERT?' – '+IND_RVERT:''}: <b>${nf(sm)} de ${R.length} recomendações (${pc(sm/R.length)})</b> até agora — meta ${Math.round(IND_RMETA*100)}%.`;
- return indPainel('inRec',T,premR,sub,chips+svg)}
+function indRecPar(W){const k='rec',S=IND_ST[k];if(S.vert&&!indVerts().includes(S.vert))S.vert='';
+ const pa=r=>String(r.a.ano||r.d.slice(0,4)),L=indRecsDados(S.vert),anos=[...new Set(L.map(pa))].sort(),y=indParAno(k,anos),Y=+y,lim=1-IND_TOL[k],T='Recomendações implementadas (02/DAUD)';
+ const LP=L.filter(r=>pa(r)===y),NM=indNm(LP.map(r=>indMi(r.d,Y)));
+ const pts=[...Array(NM)].map((_,m)=>{const R=LP.filter(r=>Math.min(NM-1,Math.max(0,indMi(r.d,Y)))===m),n=R.length,im=R.filter(r=>r.p).length,c=t=>R.filter(r=>r.c===t).length,ex=R.filter(r=>!r.p);
+  const tip=`PAINT ${y} — ${indMtip(m,Y)}`+(n?`: ${indPc(im/n)}`:'')+`\nCom resultado final no mês: ${n}\nImplementadas: ${im} (Finalizado / Implementada no Preliminar: ${c('fprel')} · Implementadas: ${c('impl')})\nParcialmente implementadas (valem 0): ${c('parc')} · Não implementadas: ${c('nao')}`+(ex.length?'\nNão contam:\n'+ex.slice(0,15).map(r=>`• ${r.sg} – ${r.orig==='ben'?'recomendação':'achado'} ${r.x.n??'?'} (${r.c==='nao'?'não implementada':'parcial'})`).join('\n')+(ex.length>15?`\n… e mais ${ex.length-15}`:''):'');
+  return{m,n,im,v:n?im/n:null,tip}});
+ const chips=indParChips(k,anos),vals=pts.filter(p=>p.v!=null);
+ const prem=`Recomendações com resultado final — as da aba Benefícios e os achados da aba Achados marcados como recomendação (cada um = uma recomendação; os marcados "só recorrência" não entram) —, agrupadas pelo ano do PAINT da auditoria (o eixo vai ao ano seguinte quando há resultado lá), por mês, sem acumular. Implementadas = Finalizado / Implementada no Preliminar + Implementada; parcialmente implementada e não implementada valem 0. Previstas = todas com resultado final no mês. Mês do resultado: Envio do RF realizado (resolvidas no Preliminar) ou Término do monitoramento realizado (demais). Tolerância: ${indTolTx(k)} (a partir de ${Math.round(lim*100)}%). Gráfico em %: ponto verde dentro da tolerância, vermelho fora. Gráfico em barras: previstas e implementadas, com um traço vermelho na altura da tolerância (${Math.round(lim*100)}% da barra prevista de cada mês).`;
+ if(!vals.length){const v=chips+dshVazio(`Nenhuma recomendação com resultado final no PAINT ${y}${S.vert?' nas auditorias de '+S.vert:''}.`);return indPainel('inRec',T+' — %',prem,`PAINT ${y}: nenhuma recomendação com resultado final.`,v)+indPainel('inRecB',T+' — quantidade',prem,`PAINT ${y}: nenhuma recomendação com resultado final.`,v)}
+ const n=vals.reduce((t,p)=>t+p.n,0),im=vals.reduce((t,p)=>t+p.im,0),res=`PAINT ${y}${S.vert?' – '+S.vert:''}: <b>${im} de ${n} recomendações (${indPc(im/n)})</b> até agora — tolerância ${indTolTx(k)}.`;
+ const L1=indLinhaSvg(W,{pts:vals,NM,Y,lim,aria:`Percentual mensal de recomendações implementadas, com tolerância de ${indTolTx(k)}`});
+ const B=indBarSvg(W,{pts:vals.map(p=>({m:p.m,a:p.n,b:p.im,ok:p.v>=lim-1e-9,tip:p.tip})),NM,Y,lim,seg:true,aria:'Recomendações com resultado final e implementadas, por mês, com a marca de tolerância'});
+ return indPainel('inRec',T+' — %',prem,res,chips+L1)+indPainel('inRecB',T+' — quantidade',prem,res,chips+B+indLegTol('Previstas (com resultado final)','Implementadas',Math.round(lim*100)+'%',true))}
+
+/* ---- Término do campo → Envio do RF: % = 90 ÷ dias de cada auditoria, limitado a 100% (quanto menos dias, melhor), média acumulada no PAINT;
+   barras = média acumulada de dias, com a linha de 90 dias ---- */
+function indRfPar(W){const k='rf',S=IND_ST[k];if(S.vert&&!indVerts().includes(S.vert))S.vert='';const T='Término do campo → Envio do RF',lim=1-IND_TOL[k],G=IND_RFDIAS;
+ const P=[];DADOS.auditorias.filter(a=>!a.cancelada&&kindOf(a)==='av'&&(!S.vert||vertDe(a)===S.vert)).forEach(a=>{const f=doc(a,'fim_campo').exec,e=doc(a,'rf_envio').exec;if(!f||!e)return;
+  const y=String(a.ano||e.slice(0,4)),d=dias(e,f);P.push({sg:curto(a),d,r:Math.min(1,G/Math.max(1,d)),y,e,m:Math.min(23,Math.max(0,indMi(e,+y)))})});
+ const anos=[...new Set(P.map(p=>p.y))].sort(),y=indParAno(k,anos),Y=+y,hj=hoje(),PP=P.filter(p=>p.y===y),NM=indNm(PP.map(p=>p.m)),ate=Math.min(NM-1,indMi(hj,Y)),pts=[];
+ for(let m=0;m<=ate;m++){const A=PP.filter(p=>p.m<=m);if(!A.length)continue;const md=A.reduce((t,p)=>t+p.d,0)/A.length,v=A.reduce((t,p)=>t+p.r,0)/A.length,nov=PP.filter(p=>p.m===m);
+  const tip=`PAINT ${y} — acumulado até ${indMtip(m,Y)}\nRF enviados: ${A.length}\nMédia: ${(Math.round(md*10)/10).toLocaleString('pt-BR')} dias · índice ${indPc(v)}`+(nov.length?'\nEnviados no mês:\n'+nov.map(p=>`• ${p.sg}: ${p.d} dias (${indPc(p.r)})`).join('\n'):'');
+  pts.push({m,v,md,n:A.length,tip})}
+ const chips=indParChips(k,anos);
+ const prem=`Dias entre o Término do campo e o Envio do Relatório Final (datas realizadas), nas avaliações não canceladas${S.vert?' de '+S.vert:''}, agrupados pelo ano do PAINT da auditoria (o eixo vai ao ano seguinte quando há RF enviado lá) e acumulados no PAINT pelo mês de envio do RF. Referência: ${G} dias. Gráfico em %: para cada auditoria, ${G} ÷ dias (quanto menos dias, melhor; ${G} dias ou menos = 100%, nunca acima disso); o mês mostra a média acumulada desses percentuais. Tolerância: ${indTolTx(k)} (a partir de ${Math.round(lim*100)}%). Gráfico em barras: média acumulada de dias, com a linha de ${G} dias; barra verde quando o percentual do mês está dentro da tolerância.`;
+ if(!pts.length){const v=chips+dshVazio(`Nenhuma avaliação do PAINT ${y} com Término do campo e Envio do RF realizados.`);return indPainel('inRf',T+' — %',prem,`PAINT ${y}: nenhum RF enviado.`,v)+indPainel('inRfB',T+' — dias',prem,`PAINT ${y}: nenhum RF enviado.`,v)}
+ const u=pts[pts.length-1],res=`PAINT ${y}${S.vert?' – '+S.vert:''}: <b>média de ${(Math.round(u.md*10)/10).toLocaleString('pt-BR')} dias em ${u.n} RF (${indPc(u.v)})</b> — referência ${G} dias, tolerância ${indTolTx(k)}.`;
+ const L1=indLinhaSvg(W,{pts,NM,Y,lim,aria:`Índice do prazo entre o Término do campo e o Envio do RF em relação a ${G} dias, com tolerância de ${indTolTx(k)}`});
+ const B=indBarSvg(W,{pts:pts.map(p=>({m:p.m,a:null,b:Math.round(p.md*10)/10,ok:p.v>=lim-1e-9,tip:p.tip})),NM,Y,ref:{v:G,txt:`Referência ${G} dias`},aria:`Média acumulada de dias entre o Término do campo e o Envio do RF, com a referência de ${G} dias`});
+ return indPainel('inRf',T+' — %',prem,res,chips+L1)+indPainel('inRfB',T+' — dias',prem,res,chips+B+indLegX([['#2E7D4F','Média dentro da tolerância'],['#C0392B','Fora']]))}
 /* Indicador 3 (pedido do usuário 04/12): aderência das horas ao PAINT, uma linha por fase (Planejamento, Execução e Comunicação dos
    resultados; Monitoramento fora). Avaliações não canceladas; a fase entra no mês da sua data REALIZADA de término (eqFases(a).F, real)
    e só quando TODOS os membros que contam (coordenador e auditores fora os em treinamento — eqContam) têm horas lançadas (0 vale).
@@ -3852,7 +3929,7 @@ function indHoras(W){
  if(!IND_HANO||!anos.includes(IND_HANO))IND_HANO=anos.includes(anoH)?anoH:(anos[anos.length-1]||anoH);
  const y=IND_HANO,pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%',hh=v=>Math.round(v).toLocaleString('pt-BR')+' h';
  const chips=`<div class="ind-flt">${vch}<div class="ds-anos ind-anos" role="group" aria-label="Ano do PAINT">${anos.map(a=>`<button type="button" class="ds-ano${a===y?' on':''}" data-indhano="${a}" aria-pressed="${a===y}">PAINT ${a}</button>`).join('')}</div></div>`;
- const sub0=`Horas realizadas ÷ horas previstas (HH do PAINT da fase, parte de coordenador e auditores), por fase — Planejamento, Execução e Comunicação dos resultados — das auditorias do PAINT escolhido (avaliações e consultorias; os botões mostram uma vertente só). Acumula mês a mês desde janeiro do ano do PAINT, conforme as fases terminam (término realizado, com as horas de todos os membros lançadas; 0 vale), inclusive as que terminarem no ano seguinte. Faixa adequada: ${Math.round(IND_HFX[0]*100)}% a ${Math.round(IND_HFX[1]*100)}%. Acima: gastou mais que o previsto; abaixo: menos.`;
+ const sub0=`Horas realizadas ÷ horas previstas (HH do PAINT da fase, parte de coordenador e auditores), por fase — Planejamento, Execução e Comunicação dos resultados — das auditorias do PAINT escolhido (avaliações e consultorias; os botões mostram uma vertente só). Acumula mês a mês desde janeiro do ano do PAINT, conforme as fases terminam (término realizado, com as horas de todos os membros lançadas; 0 vale), inclusive as que terminarem no ano seguinte. Tolerância: ${Math.round(IND_HFX[0]*100)}% a ${Math.round(IND_HFX[1]*100)}%. Acima: gastou mais que o previsto; abaixo: menos.`;
  const LY=L.filter(r=>pa(r)===y);
  if(!LY.length)return indPainel('inHr',T,sub0,`PAINT ${y}: nenhuma fase com término realizado e horas lançadas.`,chips+dshVazio('Nenhuma fase do PAINT '+y+(IND_HVERT?' ('+IND_HVERT+')':'')+' com término realizado e horas lançadas.'));
  /* meses: de janeiro do ano do PAINT até o maior entre dezembro do ano, o mês atual (se no ano seguinte) e o último término; no máximo 24 */
@@ -3881,7 +3958,7 @@ function indHoras(W){
   if(!linhas.length)continue;const k=MS[m],tip=`PAINT ${y} — acumulado até ${k===hj.slice(0,7)?dt(hj):DSH_MES[+k.slice(5,7)-1]+'/'+k.slice(0,4)}\n`+linhas.join('\n');
   svg+=`<g data-tip="${esc(tip)}"><rect x="${xs(m)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" fill="transparent"/></g>`}
  svg+='</svg>';
- const leg=`<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:4px 0 6px">${S.map(x=>`<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:14px;height:3px;background:${x.c};display:inline-block;border-radius:2px"></i>${esc(x.n)}</span>`).join('')}<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:14px;height:10px;background:#2E7D4F;opacity:.25;display:inline-block"></i>faixa ${Math.round(IND_HFX[0]*100)}–${Math.round(IND_HFX[1]*100)}%</span></div>`;
+ const leg=`<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:4px 0 6px">${S.map(x=>`<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:14px;height:3px;background:${x.c};display:inline-block;border-radius:2px"></i>${esc(x.n)}</span>`).join('')}<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:14px;height:10px;background:#2E7D4F;opacity:.25;display:inline-block"></i>tolerância ${Math.round(IND_HFX[0]*100)}–${Math.round(IND_HFX[1]*100)}%</span></div>`;
  const tot=S.map(x=>{const u=x.pts.filter(p=>p.v!=null).pop();return u?`${x.n} <b>${pc(u.v)}</b>`:null}).filter(Boolean).join(' · ');
  const nAud=new Set(LY.map(r=>r.a.id)).size;
  return indPainel('inHr',T,sub0,`PAINT ${y}${IND_HVERT?' – '+IND_HVERT:''}: ${tot} (${LY.length} fases de ${nAud} auditorias até agora).`,chips+leg+svg)}
@@ -3893,14 +3970,14 @@ function indHoras(W){
    realizado ÷ meta de cada auditor; mínimo, máximo e quantos sem horas ficam na dica. Mês com DADO INCOMPLETO (ponto vazado) = há fase
    de alguma auditoria não cancelada passando por ele sem as horas de todos os membros lançadas.
    Equilíbrio do ano = coeficiente de variação do realizado ÷ meta de cada auditor, somado até o mês atual. */
-const IND_OFX=[0.90,1.10],IND_CV=[0.15,0.25];let IND_OANO='',IND_OVERT='',IND_HVERT='',IND_FVERT='',IND_RVERT='',IND_RFVERT='';
+const IND_OFX=[0.90,1.10],IND_CV=[0.15,0.25];let IND_OANO='',IND_OVERT='',IND_HVERT='';
 /* v1.18.0: botões Todas / Avaliação / Consultoria (/ Apuração) dos indicadores; attr = data-* que o clique usa */
 const indVerts=()=>['Avaliação','Consultoria','Apuração'].filter(v=>(DADOS.auditorias||[]).some(a=>vertDe(a)===v));
 const indVChips=(atual,attr)=>{const VT=indVerts();return VT.length>1?`<div class="ds-anos" role="group" aria-label="Vertente">${['',...VT].map(v=>`<button type="button" class="ds-ano${v===atual?' on':''}" ${attr}="${esc(v)}" aria-pressed="${v===atual}">${v||'Todas'}</button>`).join('')}</div>`:''};
 function indOcup(W){
  const T='Ocupação da equipe e distribuição das horas',hj=hoje(),anoH=hj.slice(0,4),X0=eqAtivos().filter(x=>eqFun(x)!=='Auxiliar');
  const pc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%',hh=v=>Math.round(v).toLocaleString('pt-BR')+' h';
- const sub0=`Horas realizadas (lançadas na aba Equipe) ÷ meta de horas, por mês. Entram coordenadores e auditores com horas no ano; a meta de cada um é a meta anual cheia (a reserva entra na conta), rateada pelos dias úteis livres. 100% = na meta. Linha forte: realizado da equipe; linha fina tracejada: previsto. A meta é o realizado ficar perto do previsto: ponto verde = realizado entre ${Math.round(IND_OFX[0]*100)}% e ${Math.round(IND_OFX[1]*100)}% do previsto do mês; ponto vermelho = fora disso, com o % do previsto escrito acima. A barrinha mostra a metade do meio da equipe no realizado (do 1º ao 3º quartil) — curta = trabalho bem repartido. Ponto vazado = dado incompleto (fase em andamento ou horas ainda não lançadas). Equilíbrio do ano = coeficiente de variação do realizado entre os auditores (até ${Math.round(IND_CV[0]*100)}% bem distribuído; acima de ${Math.round(IND_CV[1]*100)}% desequilibrado).`;
+ const sub0=`Horas realizadas (lançadas na aba Equipe) ÷ meta de horas, por mês. Entram coordenadores e auditores com horas no ano; a meta de cada um é a meta anual cheia (a reserva entra na conta), rateada pelos dias úteis livres. 100% = na meta. Linha forte: realizado da equipe; linha fina tracejada: previsto. O esperado é o realizado ficar perto do previsto (tolerância): ponto verde = realizado entre ${Math.round(IND_OFX[0]*100)}% e ${Math.round(IND_OFX[1]*100)}% do previsto do mês; ponto vermelho = fora disso, com o % do previsto escrito acima. A barrinha mostra a metade do meio da equipe no realizado (do 1º ao 3º quartil) — curta = trabalho bem repartido. Ponto vazado = dado incompleto (fase em andamento ou horas ainda não lançadas). Equilíbrio do ano = coeficiente de variação do realizado entre os auditores (até ${Math.round(IND_CV[0]*100)}% bem distribuído; acima de ${Math.round(IND_CV[1]*100)}% desequilibrado).`;
  if(!X0.length)return indPainel('inOc',T,sub0,'',dshVazio('Cadastre os membros na aba Equipe.'));
  /* v1.18.0 (08/12, pedido do usuário): botões Todas / Avaliação / Consultoria — a SCAIG vê tudo; cada divisão vê só a sua vertente */
  if(IND_OVERT&&!indVerts().includes(IND_OVERT))IND_OVERT='';
@@ -3941,7 +4018,7 @@ function indOcup(W){
   svg+=`<circle cx="${xs(p.m)}" cy="${ys(p.vr)}" r="${fora?5:4}" fill="${inc?'#fff':c}" stroke="${c}" stroke-width="${inc?2.2:1.2}"/>`;
   if(fora)svg+=`<text x="${xs(p.m)}" y="${ys(p.vr)-10}" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#C0392B;paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px">${Math.round(rz*100)}%</text>`});
  pts.forEach(p=>{if(p.vp==null&&p.vr==null)return;
-  const tip=`${DSH_MES[p.m]}/${y}\nMeta da equipe: ${hh(p.cap)}`+(p.vr!=null?`\nRealizado lançado: ${hh(p.Q)} (${pc(p.vr)})`:'\nRealizado: mês ainda não chegou')+`\nPrevisto: ${hh(p.P)}${p.vp!=null?' ('+pc(p.vp)+')':''}`+(p.vr!=null&&p.P>0?`\nRealizado ÷ previsto: ${pc(p.Q/p.P)} (faixa ${Math.round(IND_OFX[0]*100)}–${Math.round(IND_OFX[1]*100)}%)`:'')+
+  const tip=`${DSH_MES[p.m]}/${y}\nMeta da equipe: ${hh(p.cap)}`+(p.vr!=null?`\nRealizado lançado: ${hh(p.Q)} (${pc(p.vr)})`:'\nRealizado: mês ainda não chegou')+`\nPrevisto: ${hh(p.P)}${p.vp!=null?' ('+pc(p.vp)+')':''}`+(p.vr!=null&&p.P>0?`\nRealizado ÷ previsto: ${pc(p.Q/p.P)} (tolerância ${Math.round(IND_OFX[0]*100)}–${Math.round(IND_OFX[1]*100)}%)`:'')+
    (p.q1!=null?`\nMetade do meio da equipe (barrinha): de ${pc(p.q1)} a ${pc(p.q3)}\nMenos ocupado: ${pc(p.mn)} · mais ocupado: ${pc(p.mx)}\nSem horas lançadas no mês: ${p.zero} de ${p.n} · acima de 100%: ${p.sob} de ${p.n}`:'')+
    (p.inc.length?`\nDADO INCOMPLETO — fase em andamento ou horas não lançadas: ${p.inc.slice(0,12).join(', ')}${p.inc.length>12?` e mais ${p.inc.length-12}`:''}`:'');
   svg+=`<g data-tip="${esc(tip)}"><rect x="${xs(p.m)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" fill="transparent"/></g>`});
@@ -3965,7 +4042,7 @@ function renderInd(){if($('pgInd').hidden)return;const el=$('inCorpo'),W=Math.ma
    y=Math.max(8,Math.min(y,innerHeight-h-8));tip.style.left=x+'px';tip.style.top=y+'px';return}
   let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px'});
  pg.addEventListener('mouseleave',()=>{tip.hidden=true});
- pg.addEventListener('click',e=>{const ia=e.target.closest('[data-indano]');if(ia){IND_FANO=ia.dataset.indano;renderInd();return}const fv=e.target.closest('[data-indfvt],[data-indrvt],[data-indrfvt]');if(fv){if(fv.dataset.indfvt!==undefined)IND_FVERT=fv.dataset.indfvt;else if(fv.dataset.indrvt!==undefined)IND_RVERT=fv.dataset.indrvt;else IND_RFVERT=fv.dataset.indrfvt;renderInd();return}const rhv=e.target.closest('[data-indhvt]');if(rhv){IND_HVERT=rhv.dataset.indhvt;renderInd();return}const rv=e.target.closest('[data-indovt]');if(rv){IND_OVERT=rv.dataset.indovt;renderInd();return}const ro=e.target.closest('[data-indoano]');if(ro){IND_OANO=ro.dataset.indoano;renderInd();return}const rh=e.target.closest('[data-indhano]');if(rh){IND_HANO=rh.dataset.indhano;renderInd();return}const rr=e.target.closest('[data-indrano]');if(rr){IND_RANO=rr.dataset.indrano;renderInd();return}const ra=e.target.closest('[data-rfano]');if(ra){DSH_RFANO=ra.dataset.rfano;renderInd()}})})();
+ pg.addEventListener('click',e=>{const ik=e.target.closest('[data-ik]');if(ik){const S=IND_ST[ik.dataset.ik];if(S){if(ik.dataset.ia!==undefined)S.ano=ik.dataset.ia;else if(ik.dataset.iv!==undefined)S.vert=ik.dataset.iv;renderInd()}return}const rhv=e.target.closest('[data-indhvt]');if(rhv){IND_HVERT=rhv.dataset.indhvt;renderInd();return}const rv=e.target.closest('[data-indovt]');if(rv){IND_OVERT=rv.dataset.indovt;renderInd();return}const ro=e.target.closest('[data-indoano]');if(ro){IND_OANO=ro.dataset.indoano;renderInd();return}const rh=e.target.closest('[data-indhano]');if(rh){IND_HANO=rh.dataset.indhano;renderInd();return}})})();
 {const ir=irPara;irPara=function(p){const r=ir(p);if(p==='indicadores')renderInd();return r}}
 {const r1=render;render=function(){const x=r1.apply(this,arguments);try{renderInd()}catch(e){}return x}}
 function dshPrazo(pz,W){
@@ -4007,10 +4084,19 @@ function dshGantt(R,uma,ref,W,anoIni){
   /* v2.0.0 (15/12, pedido do usuário): os PAINT entram no topo (tarefas da aba PAINT), só sem filtros além do ano; ano filtrado Y → PAINT Y e Y+1 */
   if((!DSH_GTVT||DSH_GTVT==='PAINT')&&!['coord','aux','aud','vert','tipo','etapa','status','assunto'].some(k=>DSH[k])&&typeof ptTars==='function'){
    const anos=[...new Set(ptTars().map(t=>String(t.paint)))].filter(a=>P0||!DSH.ano||a===String(DSH.ano)||a===String(+DSH.ano+1)).sort();
-   anos.forEach(a=>{const T=ptTars().filter(t=>String(t.paint)===a),dd=T.map(t=>({plan:t.prev,exec:t.real})),pe=T.filter(t=>!t.real&&t.prev).map(t=>({d:t.prev<ref?ref:t.prev,g:t.g||''}));
+   anos.forEach(a=>{const T=ptTars().filter(t=>String(t.paint)===a),
+     /* v2.1.0 (17/12, pedido do usuário): continuidade entre os grupos, como entre as fases das auditorias — cada grupo começa no término do anterior (maior data prevista / realizada do grupo anterior) */
+     GG=ptGruposDe(a),INI={};GG.forEach((x,k)=>{if(!k)return;const ant=GG[k-1].ts,mp=ant.map(t=>t.prev).filter(Boolean).sort().pop()||'',mr=ant.map(t=>t.real).filter(Boolean).sort().pop()||'';INI[x.g||'']={iniPlan:mp,iniExec:x.ts.some(t=>t.real)?mr:''}}),
+     tdoc=t=>Object.assign({plan:t.prev,exec:t.real},INI[t.g||'']||{}),
+     dd=T.map(tdoc),pe=T.filter(t=>!t.real&&t.prev).map(t=>({d:t.prev<ref?ref:t.prev,g:t.g||''}));
     const id='p'+a,r=Object.assign({rot:'PAINT '+a,nome:'PAINT '+a+' — '+T.length+' tarefas ('+T.filter(t=>t.real).length+' realizadas)',id,paint:a},faixa(dd,pe));if(!(r.p0||r.e0)||!temP(dd,pe))return;rows.push(r);
-    if(DSH_EXP===id)ptGruposDe(a).forEach(x=>{const xd=x.ts.map(t=>({plan:t.prev,exec:t.real})),xp=pe.filter(q=>q.g===(x.g||'')),y=Object.assign({rot:x.g||'Sem grupo',nome:'PAINT '+a+' — '+(x.g||'Sem grupo'),sub:true,ptSub:true},faixa(xd,xp));if((y.p0||y.e0||y.q0)&&temP(xd,xp))rows.push(y)})})}
-  base.forEach(r=>{rows.push(r);if(DSH_EXP===r.id)FASES.forEach(f=>{const ds=r.docs.filter(d=>d.fase===f),pf=r.pe.filter(y=>y.fase===f),x=Object.assign({rot:f,nome:r.sg+' — '+f,sub:true},faixa(ds,pf));if((x.p0||x.e0||x.q0)&&temP(ds,pf))rows.push(x)})});
+    if(DSH_EXP===id)GG.forEach(x=>{const xd=x.ts.map(tdoc),xp=pe.filter(q=>q.g===(x.g||'')),y=Object.assign({rot:x.g||'Sem grupo',nome:'PAINT '+a+' — '+(x.g||'Sem grupo'),sub:true,ptSub:true},faixa(xd,xp));if((y.p0||y.e0||y.q0)&&temP(xd,xp))rows.push(y)})})}
+  /* v2.1.0 (17/12, pedido do usuário): continuidade entre as fases — se há intervalo, a fase começa no término da anterior (maior data prevista;
+    no realizado, maior data realizada da anterior, só quando a fase já tem alguma tarefa realizada). Sobreposição continua como está. */
+  base.forEach(r=>{rows.push(r);if(DSH_EXP===r.id){let fp='',fe='';FASES.forEach(f=>{const ds=r.docs.filter(d=>d.fase===f),pf=r.pe.filter(y=>y.fase===f);if(!ds.length)return;
+   const liga=[];if(fp)liga.push({plan:fp});if(fe&&ds.some(d=>d.exec))liga.push({exec:fe});
+   const x=Object.assign({rot:f,nome:r.rot+' — '+f,sub:true},faixa(ds.concat(liga),pf));if((x.p0||x.e0||x.q0)&&temP(ds,pf))rows.push(x);
+   const mp=ds.map(d=>d.plan).filter(Boolean).sort().pop(),me=ds.map(d=>d.exec).filter(Boolean).sort().pop();if(mp)fp=mp;if(me)fe=me})}});
  }
  if(!rows.length)return dshVazio(P0||DSH_GTVT?'Nada com tarefa nesse período/vertente.':undefined);
  /* o eixo é das auditorias: as linhas do PAINT (e suas fases) não o esticam; o que passa das bordas fica cortado (as datas completas estão na dica) */
