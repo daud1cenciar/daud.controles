@@ -586,6 +586,10 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 
 .ed-2c{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}@media (max-width:760px){.ed-2c{grid-template-columns:1fr}}
 .pr-row{display:grid;grid-template-columns:80px 1fr 1fr 30px;gap:6px 8px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--ln)}.pr-row label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mu)}.pr-row>label:nth-child(2){grid-column:span 2}.pr-row .pr-w{grid-column:span 2}.pr-row .pr-w:last-child{grid-column:3 / -1}.pr-row .tf-x{margin-bottom:6px}
+.inpr-l{display:grid;gap:4px}.inpr-l label,.inpr-o{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}.inpr-l label input,.inpr-o input{width:16px;height:16px}
+#eqPrint.pr-ind{--bg:#fff;--sf:#fff;--ln:#dfe5ee;--tx:#14203a;--mu:#56627a;--g:#0b3d91;--gs:#e2eaf7;--n:#e9edf4;--card:#fff}
+#eqPrint .pri-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}#eqPrint .pri-g .ds-p{break-inside:avoid;border:1px solid #ccc;border-radius:6px;padding:8px 10px;margin:0;background:#fff;box-shadow:none}#eqPrint .pri-g .ds-p h3{font-size:12pt;margin:0 0 2px}#eqPrint .pri-g .ds-ph p{margin:0 0 4px;font-size:9.5pt}#eqPrint .pri-pr{font-size:8pt;color:#444;margin:4px 0 0;line-height:1.3}#eqPrint .pri-g svg{width:100%;height:auto}
+@media screen{html.pr-eq #eqPrint .pri-g{padding-top:12px;padding-bottom:16px}}
 .pr-mais{margin-top:8px;padding:4px 10px;font-size:12.5px}
 .prb ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}.prb li{margin:2px 0}
 .ds-pr-c{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
@@ -737,7 +741,7 @@ html.ro .pt-acoes,html.ro .pt-novo{display:none!important}html.ro .pt-tab tbody 
 </main>
 
 <main id="pgInd" data-pg="indicadores" hidden>
- <div class="ds-h"><div><h1>Indicadores</h1><p class="lead">Quadros com cálculos fixos sobre todas as auditorias não canceladas (não seguem os filtros dos Painéis de Gestão).</p></div></div>
+ <div class="ds-h"><div><h1>Indicadores</h1><p class="lead">Quadros com cálculos fixos sobre todas as auditorias não canceladas (não seguem os filtros dos Painéis de Gestão).</p></div><button type="button" class="btn" id="inPrB" title="Escolher os gráficos e imprimir ou salvar em PDF">Imprimir…</button></div>
  <div id="inCorpo"></div>
 </main>
 <main id="pgSlides" data-pg="slides" hidden>
@@ -761,6 +765,16 @@ html.ro .pt-acoes,html.ro .pt-novo{display:none!important}html.ro .pt-tab tbody 
  <div id="raeLista" class="rae-g"></div>
 </main>
 
+<dialog id="inPrD" class="dlg2" aria-labelledby="inPrT">
+ <form method="dialog" autocomplete="off">
+  <div class="ed-h"><h2 id="inPrT">Imprimir indicadores</h2><button type="button" class="ed-x" data-inpx aria-label="Fechar">×</button></div>
+  <div class="ed-c"><fieldset><legend>Gráficos</legend><p class="sub" style="margin:0 0 6px">Saem com os filtros de vertente e PAINT escolhidos em cada quadro.</p>
+   <div style="display:flex;gap:8px;margin-bottom:6px"><button type="button" class="btn" data-inpt="1">Marcar todos</button><button type="button" class="btn" data-inpt="0">Desmarcar todos</button></div>
+   <div id="inPrL" class="inpr-l"></div></fieldset>
+   <fieldset><legend>Opções</legend><label class="inpr-o"><input type="checkbox" id="inPrPrem"> Incluir as premissas abaixo de cada gráfico</label></fieldset></div>
+  <div class="ed-f"><button type="button" class="btn" data-inpx>Cancelar</button><button type="button" class="btn pri" id="inPrOk">Visualizar impressão</button></div>
+ </form>
+</dialog>
 <dialog id="ptt" class="dlg2" aria-labelledby="pttT">
  <form id="pttF" method="dialog" autocomplete="off" novalidate>
   <div class="ed-h"><h2 id="pttT">Nova tarefa do PAINT</h2><button type="button" class="ed-x" data-fecha aria-label="Fechar">×</button></div>
@@ -1125,7 +1139,7 @@ const XL= {
 
 
 /* ===== Identidade do app ===== */
-const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 2.2.0 - 22/12/2026'};
+const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 2.2.1 - 22/12/2026'};
 document.title=APP.nome;document.getElementById('appNome').textContent=APP.nome;document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Regras dos avisos por e-mail (o mesmo código roda na página e no Google Apps Script) =====
@@ -3809,8 +3823,8 @@ const IND_QUADROS=[
  W=>indFasePar(W,'fa',[PL,EX,CO],'Acompanhamento da execução do PAINT (03/DAUD)','inFa','Fases Planejamento, Execução e Comunicação dos resultados'),
  W=>indRecPar(W),
  W=>indFasePar(W,'co',[CO],'Cumprimento total do PAINT (01/DAUD)','inCo','Só a fase Comunicação dos resultados (término previsto no PAINT × realizado)'),
- W=>indScadi(W),
  W=>indRfPar(W),
+ W=>indScadi(W),
  W=>indHoras(W),
  W=>indOcup(W)
 ];
@@ -4083,6 +4097,30 @@ function indOcup(W){
    mouse. A caixa abre AO LADO do quadro (nunca por cima do gráfico dele). No subtítulo fica só o resultado. */
 const indTxt=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 function indPainel(id,tit,prem,res,corpo){return dshPainel(id,tit,res,corpo,`<button type="button" class="ind-prem" data-tip="${esc(indTxt(prem))}" aria-label="Premissas do indicador: ${esc(indTxt(prem))}">ⓘ Premissas</button>`)}
+
+/* ===== v2.2.1 (22/12, pedido do usuário): impressão dos indicadores — escolhe os gráficos; saem como estão na tela (com os filtros de cada quadro) ===== */
+function inPrAbre(){renderInd();const S=[...$('inCorpo').querySelectorAll('section.ds-p')];
+ $('inPrL').innerHTML=S.map(x=>`<label><input type="checkbox" data-inps="${esc(x.id)}" checked> ${esc((x.querySelector('h3')||{}).textContent||x.id)}</label>`).join('')||'<p class="sub">Nenhum gráfico na tela.</p>';
+ $('inPrD').showModal()}
+function inPrImprime(){const ids=[...$('inPrL').querySelectorAll('[data-inps]:checked')].map(i=>i.dataset.inps);if(!ids.length){alert('Marque ao menos um gráfico.');return}
+ const prem=$('inPrPrem').checked,agora=new Date(),dh=agora.toLocaleDateString('pt-BR')+' às '+agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ const cards=ids.map(id=>{const o=document.getElementById(id);if(!o)return'';const c=o.cloneNode(true);c.removeAttribute('id');
+  const pb=c.querySelector('.ind-prem'),tx=pb?pb.dataset.tip:'';c.querySelectorAll('.ind-flt,.ds-phd,.ds-anos,.vt-b,button').forEach(e=>e.remove());
+  c.querySelectorAll('[data-tip]').forEach(e=>e.removeAttribute('data-tip'));
+  if(prem&&tx)c.insertAdjacentHTML('beforeend',`<p class="pri-pr"><b>Premissas:</b> ${esc(tx)}</p>`);
+  /* largura inteira quando o gráfico está sozinho na tela (SCADI, Aderência, Ocupação) ou quando o par saiu incompleto */
+  return c.outerHTML}).join('');
+ $('inPrD').close();
+ let el=$('eqPrint');if(!el){el=document.createElement('div');el.id='eqPrint';document.body.appendChild(el)}el.className='pr-ind';
+ el.innerHTML=`<div class="pr-bar"><b>Pré-visualização — Indicadores</b><span class="pr-dica">Na janela de impressão, escolha "Salvar como PDF".</span><span style="flex:1"></span><button type="button" class="btn pri" data-prgo>Imprimir / salvar PDF</button><button type="button" class="btn" data-prx>Fechar</button></div>
+<header class="pr-h"><div><h1>Indicadores</h1><p>Subchefia de Auditoria Interna Governamental · ${pl(ids.length,'gráfico','gráficos')}</p></div><p class="pr-d">Impresso em ${dh}</p></header>
+<div class="pri-g">${cards}</div><style>@page{@bottom-left{content:'Indicadores · impresso em ${dh}';font-size:8pt;color:#555}@bottom-right{content:'Página ' counter(page) ' de ' counter(pages);font-size:8pt;color:#555}}</style>`;
+ document.documentElement.classList.add('pr-eq');el.scrollTop=0;
+ el.querySelector('[data-prx]').onclick=()=>{document.documentElement.classList.remove('pr-eq');el.className=''};
+ el.querySelector('[data-prgo]').onclick=()=>{const t0=Date.now();try{window.print()}catch(e){}
+  if(Date.now()-t0<300){const d=el.querySelector('.pr-dica');d.textContent='Este visualizador bloqueou a impressão. Abra o controle pelo site (GitHub Pages) para salvar o PDF — lá funciona.';d.classList.add('late')}}}
+$('inPrB').onclick=inPrAbre;$('inPrOk').onclick=inPrImprime;
+$('inPrD').addEventListener('click',e=>{const t=e.target.closest('[data-inpt]');if(t){$('inPrL').querySelectorAll('[data-inps]').forEach(i=>i.checked=t.dataset.inpt==='1');return}if(e.target.closest('[data-inpx]'))$('inPrD').close()});
 function renderInd(){if($('pgInd').hidden)return;const el=$('inCorpo'),W=Math.max(420,Math.min(760,(el.clientWidth||1100)/2-40));
  el.innerHTML=`<div class="ds-g">${IND_QUADROS.map(f=>{try{return f(W)}catch(e){return''}}).join('')}</div>`}
 (()=>{const tip=document.createElement('div');tip.className='ds-tip';tip.hidden=true;document.body.appendChild(tip);const pg=$('pgInd');
