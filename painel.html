@@ -465,7 +465,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="cap-top">
     <div class="cap-left">
       <div class="cap-id"><img class="x-logo-lg" alt="Brasão do CENCIAR">
-        <div><div class="cap-org">CENTRO DE CONTROLE INTERNO DA AERONÁUTICA</div><div class="cap-div">DIVISÃO DE AUDITORIA</div></div></div>
+        <div><div class="cap-org">CENTRO DE CONTROLE INTERNO DA AERONÁUTICA</div><div class="cap-div">SUBCHEFIA DE AUDITORIA INTERNA GOVERNAMENTAL</div></div></div>
       <div><div class="s-kicker">Plano Anual de Auditoria Interna</div>
         <h1 class="s-title cap-title">Painel PAINT <span class="x-ano">2026</span></h1></div>
       <p class="cover-take" id="takeaway"><span data-source="resumo" data-field="atrasadas" data-row="0">—</span> de <span data-source="resumo" data-field="total" data-row="0">—</span> auditorias estão com o prazo do marco atual vencido. Maior atraso: <b data-source="resumo" data-field="maior_atraso_sigla" data-row="0">—</b>, com <span data-source="resumo" data-field="maior_atraso_dias" data-row="0">—</span> dias.</p>
@@ -1745,12 +1745,12 @@ function rodapes() {
       const img = document.createElement('img'); img.src = LOGO_SM; img.alt = 'Brasão do CENCIAR';
       const t = document.createElement('div'); t.className = 's-id-t';
       const t1 = document.createElement('b'); t1.textContent = 'CENTRO DE CONTROLE INTERNO DA AERONÁUTICA';
-      const t2 = document.createElement('span'); t2.textContent = 'DIVISÃO DE AUDITORIA';
+      const t2 = document.createElement('span'); t2.textContent = 'SUBCHEFIA DE AUDITORIA INTERNA GOVERNAMENTAL';
       t.append(t1, t2);
       const r = document.createElement('span'); r.className = 's-id-r';
       id.append(img, t, r); s.prepend(id);
     }
-    const anoS = (s.id.match(/-(\d{4})$/) || [])[1] || APP.info.ano;  /* 22/12/2026: telas separadas por PAINT levam o ano delas */
+    const anoS = (s.id.match(/-(\d{4})$/) || [])[1] || anosTxt();  /* 22/12/2026: telas separadas por PAINT levam o ano delas */
     const idr = s.querySelector('.s-id-r'); if (idr) idr.textContent = `PAINT ${anoS} · posição em ${PT.fd(APP.info.ref)}${APP.info.hora ? ' às ' + APP.info.hora : ''}`;
     const foot = document.createElement('div'); foot.className = 's-foot';
     const l = document.createElement('span'); l.textContent = `CENCIAR · Subchefia de Auditoria Interna Governamental · PAINT ${anoS} · ${window.__BASE ? 'Posição da base em' : 'Posição da planilha em'} ${PT.fd(APP.info.ref)}${APP.info.hora ? ' às ' + APP.info.hora : ''}`;
@@ -1774,23 +1774,34 @@ function fixarTextoSvg() {
 /* 22/12/2026 (pedido do usuário): telas 3 a 7 (Onde está cada auditoria, Mapa, Prazos, Cronograma, Diárias e passagens)
    separadas por PAINT — uma de cada para cada ano de PAINT com auditorias cadastradas. Desenha com os dados só daquele PAINT,
    copia as telas prontas e, no fim, volta os dados completos (as telas originais ficam escondidas). Com um só PAINT, nada muda. */
+
+const anosTxt = () => { const L = (APP.info && APP.info.anos) || []; return L.length > 1 ? L.slice(0, -1).join(', ') + ' e ' + L[L.length - 1] : (APP.info ? APP.info.ano : ''); };
+/* 22/12/2026: aplica os números fixos de um PAINT (textos, ano, objetivos) */
+function aplicaPF(PF) {
+  window.__PF = PF; PAINT_OBJ = (PF && PF.objetivos) || [];
+  document.querySelectorAll('.x-pano').forEach((e) => { e.textContent = PF && PF.ano ? PF.ano : ''; });
+  document.querySelectorAll('[data-pf]').forEach((e) => { e.innerHTML = PF && PF.textos ? (PF.textos[e.dataset.pf] || '') : ''; });
+}
 function porPaint(info) {
   document.querySelectorAll('#deck .x-pp').forEach((t) => t.remove());
-  const IDS = ['s-pipe', 's-mapa', 's-prazo', 's-gantt', 's-orc'];
+  const IDS = ['s-paint', 's-pipe', 's-mapa', 's-prazo', 's-gantt', 's-orc'];  /* 22/12/2026: tela 2 (PAINT em números) também por PAINT */
   const secs = IDS.map((id) => document.getElementById(id)), th = secs.map((s) => s && (s.closest('.app-thumb') || s));
-  th.forEach((t, i) => { if (t) { t.hidden = false; delete secs[i].dataset.semDados; } });
+  const PF0 = window.__PF, PFS = window.__PFS || {};
+  th.forEach((t, i) => { if (t && !(IDS[i] === 's-paint' && !PF0)) { t.hidden = false; delete secs[i].dataset.semDados; } });
   const A = info.data.auditorias || [], anos = [...new Set(A.map((a) => a.ano).filter(Boolean))].sort();
   if (anos.length < 2 || th.some((t) => !t)) return;
-  const PF = window.__PF, leg = () => document.getElementById('leg-status2').replaceChildren(...[...document.getElementById('leg-status').children].map((n) => n.cloneNode(true)));
+  const leg = () => document.getElementById('leg-status2').replaceChildren(...[...document.getElementById('leg-status').children].map((n) => n.cloneNode(true)));
   let depois = th[th.length - 1];
   try {
     anos.forEach((y) => {
       const S = new Set(A.filter((a) => a.ano === y).map((a) => a.sigla));
       window.__DATA = Object.assign({}, info.data, { auditorias: A.filter((a) => a.ano === y), marcos: (info.data.marcos || []).filter((m) => S.has(m.sigla)), cronograma: (info.data.cronograma || []).filter((c) => S.has(c.sigla)) });
-      PT.sel = null; dash._run(); desenharMapa(); leg();
+      const PFy = PFS[y] || null; aplicaPF(PFy);
+      PT.sel = null; dash._run(); desenharMapa(); desenharPaint(); leg();
       th.forEach((t, i) => {
+        if (IDS[i] === 's-paint' && !PFy) return;  /* PAINT sem números fixos cadastrados: sem essa tela */
         const c = t.cloneNode(true); c.classList.add('x-pp'); c.hidden = false;
-        if (IDS[i] === 's-orc' && !(PF && String(PF.ano) === y)) {
+        if (IDS[i] === 's-orc' && !PFy) {
           const k = c.querySelector('#ch-p-orc'); const card = k && k.closest('.pt-card'); if (card) card.remove();
           const sub = c.querySelector('.s-sub'); if (sub) sub.textContent = 'Valores previstos e executados por auditoria de avaliação, conforme a base do controle.';
         }
@@ -1807,14 +1818,14 @@ function porPaint(info) {
         }
         c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
         const s = c.querySelector('.slide') || c; s.id = IDS[i] + '-' + y; delete s.dataset.semDados;
-        const kk = s.querySelector('.s-kicker'); if (kk) kk.textContent += ' · PAINT ' + y;
-        const tt = s.querySelector('.s-title'); if (tt) { const sp = document.createElement('span'); sp.className = 'x-pp-ano'; sp.textContent = ' — PAINT ' + y; tt.append(sp); }
+        const kk = s.querySelector('.s-kicker'); if (kk && IDS[i] !== 's-paint') kk.textContent += ' · PAINT ' + y;
+        const tt = s.querySelector('.s-title'); if (tt && IDS[i] !== 's-paint') { const sp = document.createElement('span'); sp.className = 'x-pp-ano'; sp.textContent = ' — PAINT ' + y; tt.append(sp); }
         depois.after(c); depois = c;
       });
     });
     th.forEach((t, i) => { t.hidden = true; secs[i].dataset.semDados = '1'; });
   } finally {
-    window.__DATA = info.data; PT.sel = null; dash._run(); desenharMapa(); leg();
+    window.__DATA = info.data; aplicaPF(PF0); PT.sel = null; dash._run(); desenharMapa(); desenharPaint(); leg();
   }
 }
 function desenhar() {
@@ -1823,6 +1834,10 @@ function desenhar() {
   info.data.auditorias.forEach((a) => { if (a.fase && !PT.FASES.some((f) => f[0] === a.fase)) PT.FASES.splice(PT.FASES.length - 1, 0, [a.fase, a.fase.charAt(0) + a.fase.slice(1).toLowerCase()]); });
   $('#app-empty').hidden = true; $('#deck').hidden = false;
   document.querySelectorAll('.x-ano').forEach((n) => { n.textContent = info.ano; });
+  /* 22/12/2026: com mais de um PAINT, a capa não leva o ano no título; o subtítulo lista os PAINT */
+  { const multi = (info.anos || []).length > 1, cap = document.getElementById('s-capa');
+    if (cap) { const xa = cap.querySelector('.cap-title .x-ano'); if (xa) xa.textContent = multi ? '' : info.ano;
+      const k = cap.querySelector('.s-kicker'); if (k) k.textContent = multi ? 'Planos Anuais de Auditoria Interna · PAINT ' + anosTxt() : 'Plano Anual de Auditoria Interna'; } }
   aplicarFoto();
   document.querySelectorAll('.x-ref').forEach((n) => { n.textContent = PT.fd(info.ref) + (info.hora ? ' às ' + info.hora : ''); });
   PT.sel = null;
@@ -2050,7 +2065,7 @@ function deBase(P) {
   // achados cadastrados na base (aba Catalogação de Achados) no formato da planilha de catalogação
   const AL = (P.achados || []).filter((x) => SIG.has(x.aud)).map((x) => ({ objeto: SIG.get(x.aud), sistema: x.sistema || '—', n: String(x.n), assunto: x.assunto, sintese: x.sintese, criterio: x.criterio || '', situacao: x.situacao || '—', ano: String(x.ano || ''), prox: x.prox || '', atr: !!x.atr }));
   window.__ACH_BASE = AL.length ? { linhas: AL, oficios: P.nOficios || null } : null;
-  return { ref, hora: P.hora || '', ano, aba: 'base', data: { auditorias: A, marcos: M, cronograma: C, hh: [...hh].map(([atividade, v]) => ({ atividade, hh: v })) } };
+  return { ref, hora: P.hora || '', ano, anos: [...new Set(anos)].sort(), aba: 'base', data: { auditorias: A, marcos: M, cronograma: C, hh: [...hh].map(([atividade, v]) => ({ atividade, hh: v })) } };
 }
 
 /* ajustes de tela que dependem dos dados (chamado por desenhar, antes dos rodapés) */
@@ -2074,6 +2089,7 @@ function usarBase(pac) {
     window.__BASE = true; window.__GANTT_FASES = GANTT_FASES;
     /* dados fixos do PAINT (objetivos, números do plano, cronograma do PAINT seguinte): só da base */
     const PF = pac.paint && typeof pac.paint === 'object' ? pac.paint : null; window.__PF = PF;
+    window.__PFS = pac.paints && typeof pac.paints === 'object' ? pac.paints : (PF && PF.ano ? { [PF.ano]: PF } : {});
     PAINT_OBJ = (PF && PF.objetivos) || []; PAINT27 = (PF && PF.p27) || [];
     document.querySelectorAll('.x-pano').forEach((e) => { e.textContent = PF && PF.ano ? PF.ano : ''; });
     document.querySelectorAll('.x-pano1').forEach((e) => { e.textContent = PF && PF.ano ? +PF.ano + 1 : ''; });
