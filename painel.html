@@ -1799,8 +1799,15 @@ function porPaint(info) {
       const PFy = PFS[y] || null; aplicaPF(PFy);
       PT.sel = null; dash._run(); desenharMapa(); desenharPaint(); leg();
       th.forEach((t, i) => {
-        if (IDS[i] === 's-paint' && !PFy) return;  /* PAINT sem números fixos cadastrados: sem essa tela */
-        const c = t.cloneNode(true); c.classList.add('x-pp'); c.hidden = false;
+        const c = t.cloneNode(true);
+        /* PAINT sem números fixos cadastrados: a tela de resumo sai com os números das auditorias cadastradas (os mesmos quadros da capa) */
+        if (IDS[i] === 's-paint' && !PFy) {
+          const sub = c.querySelector('.s-sub'); if (sub) sub.textContent = `Números fixos do PAINT ${y} ainda não cadastrados (Slides › PAINT do ano…). Abaixo, a situação das auditorias do PAINT ${y} já cadastradas.`;
+          const kk0 = c.querySelector('.s-kicker'); if (kk0) kk0.textContent = 'Plano Anual de Auditoria Interna';
+          c.querySelectorAll('.x-pano').forEach((e) => { e.textContent = y; });
+          const fit = c.querySelector('.s-fit'), kp = document.querySelector('#s-capa .cover-kpis');
+          if (fit && kp) { const k2 = kp.cloneNode(true); k2.querySelectorAll('[data-source]').forEach((e) => { e.removeAttribute('data-source'); e.removeAttribute('data-field'); e.removeAttribute('data-row'); }); fit.replaceChildren(k2); }
+        } c.classList.add('x-pp'); c.hidden = false;
         if (IDS[i] === 's-orc' && !PFy) {
           const k = c.querySelector('#ch-p-orc'); const card = k && k.closest('.pt-card'); if (card) card.remove();
           const sub = c.querySelector('.s-sub'); if (sub) sub.textContent = 'Valores previstos e executados por auditoria de avaliação, conforme a base do controle.';
@@ -1816,6 +1823,8 @@ function porPaint(info) {
               g.append(...col.querySelectorAll('.pt-chip')); col.append(g); });
           }
         }
+        /* a cópia fica fixa: tira as marcas que a volta dos dados completos reescreveria (ano e textos do PAINT principal) */
+        c.querySelectorAll('.x-pano, .x-pano1, .x-ano').forEach((e) => e.classList.remove('x-pano', 'x-pano1', 'x-ano')); c.querySelectorAll('[data-pf]').forEach((e) => e.removeAttribute('data-pf'));
         c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
         const s = c.querySelector('.slide') || c; s.id = IDS[i] + '-' + y; delete s.dataset.semDados;
         const kk = s.querySelector('.s-kicker'); if (kk && IDS[i] !== 's-paint') kk.textContent += ' · PAINT ' + y;
