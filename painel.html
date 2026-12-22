@@ -1750,9 +1750,10 @@ function rodapes() {
       const r = document.createElement('span'); r.className = 's-id-r';
       id.append(img, t, r); s.prepend(id);
     }
-    const idr = s.querySelector('.s-id-r'); if (idr) idr.textContent = `PAINT ${APP.info.ano} · posição em ${PT.fd(APP.info.ref)}${APP.info.hora ? ' às ' + APP.info.hora : ''}`;
+    const anoS = (s.id.match(/-(\d{4})$/) || [])[1] || APP.info.ano;  /* 22/12/2026: telas separadas por PAINT levam o ano delas */
+    const idr = s.querySelector('.s-id-r'); if (idr) idr.textContent = `PAINT ${anoS} · posição em ${PT.fd(APP.info.ref)}${APP.info.hora ? ' às ' + APP.info.hora : ''}`;
     const foot = document.createElement('div'); foot.className = 's-foot';
-    const l = document.createElement('span'); l.textContent = `CENCIAR · Subchefia de Auditoria Interna Governamental · PAINT ${APP.info.ano} · ${window.__BASE ? 'Posição da base em' : 'Posição da planilha em'} ${PT.fd(APP.info.ref)}${APP.info.hora ? ' às ' + APP.info.hora : ''}`;
+    const l = document.createElement('span'); l.textContent = `CENCIAR · Subchefia de Auditoria Interna Governamental · PAINT ${anoS} · ${window.__BASE ? 'Posição da base em' : 'Posição da planilha em'} ${PT.fd(APP.info.ref)}${APP.info.hora ? ' às ' + APP.info.hora : ''}`;
     const r = document.createElement('span'); r.textContent = `${i + 1} / ${all.length}`;
     foot.append(l, r); s.append(foot);
     const body = s.querySelector('.s-body'), fit = body.querySelector('.s-fit') || body.firstElementChild;
@@ -1769,6 +1770,53 @@ function fixarTextoSvg() {
     ['font-size', 'font-family', 'font-weight', 'fill', 'font-variant-numeric'].forEach((k) => t.style.setProperty(k, cs.getPropertyValue(k)));
   });
 }
+
+/* 22/12/2026 (pedido do usuário): telas 3 a 7 (Onde está cada auditoria, Mapa, Prazos, Cronograma, Diárias e passagens)
+   separadas por PAINT — uma de cada para cada ano de PAINT com auditorias cadastradas. Desenha com os dados só daquele PAINT,
+   copia as telas prontas e, no fim, volta os dados completos (as telas originais ficam escondidas). Com um só PAINT, nada muda. */
+function porPaint(info) {
+  document.querySelectorAll('#deck .x-pp').forEach((t) => t.remove());
+  const IDS = ['s-pipe', 's-mapa', 's-prazo', 's-gantt', 's-orc'];
+  const secs = IDS.map((id) => document.getElementById(id)), th = secs.map((s) => s && (s.closest('.app-thumb') || s));
+  th.forEach((t, i) => { if (t) { t.hidden = false; delete secs[i].dataset.semDados; } });
+  const A = info.data.auditorias || [], anos = [...new Set(A.map((a) => a.ano).filter(Boolean))].sort();
+  if (anos.length < 2 || th.some((t) => !t)) return;
+  const PF = window.__PF, leg = () => document.getElementById('leg-status2').replaceChildren(...[...document.getElementById('leg-status').children].map((n) => n.cloneNode(true)));
+  let depois = th[th.length - 1];
+  try {
+    anos.forEach((y) => {
+      const S = new Set(A.filter((a) => a.ano === y).map((a) => a.sigla));
+      window.__DATA = Object.assign({}, info.data, { auditorias: A.filter((a) => a.ano === y), marcos: (info.data.marcos || []).filter((m) => S.has(m.sigla)), cronograma: (info.data.cronograma || []).filter((c) => S.has(c.sigla)) });
+      PT.sel = null; dash._run(); desenharMapa(); leg();
+      th.forEach((t, i) => {
+        const c = t.cloneNode(true); c.classList.add('x-pp'); c.hidden = false;
+        if (IDS[i] === 's-orc' && !(PF && String(PF.ano) === y)) {
+          const k = c.querySelector('#ch-p-orc'); const card = k && k.closest('.pt-card'); if (card) card.remove();
+          const sub = c.querySelector('.s-sub'); if (sub) sub.textContent = 'Valores previstos e executados por auditoria de avaliação, conforme a base do controle.';
+        }
+        /* coluna da carteira com muitas auditorias (ex.: todas aguardando início) vira várias subcolunas, para não encolher a tela */
+        const pipe = IDS[i] === 's-pipe' && c.querySelector('.pt-pipe');
+        if (pipe) {
+          const cols = [...pipe.children], sp = cols.map((col) => Math.max(1, Math.ceil(col.querySelectorAll('.pt-chip').length / 12)));
+          if (sp.some((n) => n > 1)) {
+            pipe.style.gridTemplateColumns = `repeat(${sp.reduce((t, n) => t + n, 0)}, minmax(0, 1fr))`;
+            cols.forEach((col, j) => { if (sp[j] < 2) return; col.style.gridColumn = 'span ' + sp[j];
+              const g = document.createElement('div'); g.style.cssText = `display:grid;grid-template-columns:repeat(${sp[j]},minmax(0,1fr));gap:inherit;column-gap:6px;row-gap:inherit`;
+              g.append(...col.querySelectorAll('.pt-chip')); col.append(g); });
+          }
+        }
+        c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+        const s = c.querySelector('.slide') || c; s.id = IDS[i] + '-' + y; delete s.dataset.semDados;
+        const kk = s.querySelector('.s-kicker'); if (kk) kk.textContent += ' · PAINT ' + y;
+        const tt = s.querySelector('.s-title'); if (tt) { const sp = document.createElement('span'); sp.className = 'x-pp-ano'; sp.textContent = ' — PAINT ' + y; tt.append(sp); }
+        depois.after(c); depois = c;
+      });
+    });
+    th.forEach((t, i) => { t.hidden = true; secs[i].dataset.semDados = '1'; });
+  } finally {
+    window.__DATA = info.data; PT.sel = null; dash._run(); desenharMapa(); leg();
+  }
+}
 function desenhar() {
   const info = APP.info; if (!info) return;
   window.__DATA = info.data; window.__REF = info.ref; window.__ANO = info.ano;
@@ -1782,6 +1830,7 @@ function desenhar() {
   desenharMapa();
   desenharPaint();
   document.getElementById('leg-status2').replaceChildren(...[...document.getElementById('leg-status').children].map((n) => n.cloneNode(true)));
+  porPaint(info);
   montarExtras($('#opt-fichas').value);
   montarAchados();
   if (window.__posBase) window.__posBase();
@@ -1972,7 +2021,7 @@ function deBase(P) {
     const m = String(a.local || '').match(/(-?\d+(?:[.,]\d+)?)\s*[,;]\s*(-?\d+(?:[.,]\d+)?)/);
     const ini = (a.docs[0] || {});
     A.push({
-      sigla: s, auditoria: a.titulo, tipo: a.tipo || '—', nup: a.nup || '—', coordenador: titulo(a.coordenador),
+      sigla: s, ano: String(a.ano || ''), auditoria: a.titulo, tipo: a.tipo || '—', nup: a.nup || '—', coordenador: titulo(a.coordenador),
       fase, fase_ordem: BASE_FASES.findIndex((f) => f[0] === fase), status, prazo_dias: a.cancelada || a.concluida ? null : prazo,
       situacao: a.cancelada ? 'Cancelada' : a.concluida ? 'Concluída' : a.proximo ? 'PRÓXIMO: ' + a.proximo.nome.toUpperCase() : a.etapa,
       inicio: ini.exec || ini.plan || null, prorrogada: 'NÃO', fase_prorrogacao: null,
