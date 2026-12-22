@@ -552,7 +552,7 @@ td.eq-c{text-align:center;font-variant-numeric:tabular-nums;min-width:42px;borde
 .eq-imp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mu)}.eq-imp label{display:flex;align-items:center;gap:6px}.eq-imp input{width:auto}
 .rlin.rsub td:first-child{padding-left:30px}.rlin.rcat td:first-child b{font-weight:700}
 .la-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.la-ct{border:1px solid var(--ln);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}.la-ct .la-ch{display:flex;gap:6px;align-items:center}.la-ct .la-ch b{min-width:22px;color:var(--mu)}.la-ct .la-ch .in{flex:1}.la-ct textarea{min-height:96px}
-.ta-b{margin:2px 0 0}.ta-w{position:relative;display:inline-block}.ta-m{position:absolute;left:0;top:calc(100% + 4px);z-index:20;display:flex;flex-direction:column;min-width:210px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:4px}.ta-m[hidden]{display:none}.ta-m button{all:unset;cursor:pointer;padding:9px 12px;border-radius:7px;font-size:14px}.ta-m button:hover,.ta-m button:focus-visible{background:var(--n)}.vt-b{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.ab-al{margin-left:6px;font-weight:700}.ab-al.am{color:#b26a00}.ab-al.vm{color:#B3261E}.ben-pend{margin:0 0 12px;font-size:13.5px;line-height:1.7}.ben-pend button{border:0;background:none;padding:0 2px;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.ben-pend .am{color:#b26a00}.ben-pend .vm{color:#B3261E}.ri-tab td{vertical-align:top}.ri-tab input.in{width:100%;min-width:260px}.ri-tab td.ri-tx{max-width:360px;font-size:12px}#recImp label.ck{display:flex;align-items:center;gap:8px;flex-direction:row}
+.ta-b{margin:2px 0 0}.ta-w{position:relative;display:inline-block}.ta-m{position:absolute;left:0;top:calc(100% + 4px);z-index:20;display:flex;flex-direction:column;min-width:210px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:4px}.ta-m[hidden]{display:none}.ta-m button{all:unset;cursor:pointer;padding:9px 12px;border-radius:7px;font-size:14px}.ta-m button:hover,.ta-m button:focus-visible{background:var(--n)}.vt-b{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px;padding:6px 0;border:2px solid transparent;border-radius:12px}.vt-fl{font-size:13px;color:var(--mu,#666)}.vt-b.ativo{background:var(--gs);border-color:var(--g);padding:8px 10px}.vt-fa{font-weight:700;font-size:13px;margin-right:4px;color:var(--g)}.vt-b.ativo .chip:not(.on){opacity:.55}.vt-b .chip.on{background:var(--g);color:var(--gt);border-color:var(--g)}.vt-b .vt-x{margin-left:2px;font-weight:700}.vt-b .vt-tod{margin-left:auto;padding:4px 12px;font-size:13px}.ab-al{margin-left:6px;font-weight:700}.ab-al.am{color:#b26a00}.ab-al.vm{color:#B3261E}.ben-pend{margin:0 0 12px;font-size:13.5px;line-height:1.7}.ben-pend button{border:0;background:none;padding:0 2px;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.ben-pend .am{color:#b26a00}.ben-pend .vm{color:#B3261E}.ri-tab td{vertical-align:top}.ri-tab input.in{width:100%;min-width:260px}.ri-tab td.ri-tx{max-width:360px;font-size:12px}#recImp label.ck{display:flex;align-items:center;gap:8px;flex-direction:row}
 #eqPrint{display:none}
 @media print{
  html.pr-eq body>*:not(#eqPrint){display:none!important}
@@ -931,7 +931,7 @@ html.ro .pt-acoes,html.ro .pt-novo{display:none!important}html.ro .pt-tab tbody 
     <label>Nome curto<input class="in" data-f="sigla" maxlength="40" placeholder="Ex.: sigla da unidade"></label>
     <label>Vertente<select class="in" data-f="vertente" id="eVert"><option>Avaliação</option><option>Consultoria</option><option>Apuração</option></select></label>
     <label id="eTipoL">Tipo<select class="in" data-f="tipo" id="eTipo"></select></label>
-    <label>Nº da AD<input class="in" data-f="ad" placeholder="AD 01/CENCIAR/SCAIG"><span class="ad-av" id="edAdAv" hidden></span></label>
+    <label>Nº da AD<input class="in" data-f="ad" placeholder="AD 01/SCAIG-CENCIAR/2026"><span class="ad-av" id="edAdAv" hidden></span></label>
     <label>Unidade auditada<input class="in" data-f="unidade"></label>
     <label class="s2">Coordenador<input class="in" data-f="coordenador" list="coordList" placeholder="Ex.: CEL FULANO"><datalist id="coordList"></datalist></label>
     <label class="s2">Auxiliar Técnico<input class="in" data-f="auxiliar" list="auxList" placeholder="Ex.: SO FULANO"><datalist id="auxList"></datalist></label>
@@ -1125,7 +1125,7 @@ const XL= {
 
 
 /* ===== Identidade do app ===== */
-const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 2.1.0 - 20/12/2026'};
+const APP={id:'controle-auditorias',nome:'Subchefia de Auditoria Interna Governamental - Controles',arquivo:'controle-auditorias.json',versao:'Versão 2.2.0 - 22/12/2026'};
 document.title=APP.nome;document.getElementById('appNome').textContent=APP.nome;document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Regras dos avisos por e-mail (o mesmo código roda na página e no Google Apps Script) =====
@@ -1147,6 +1147,14 @@ function AV_soma(iso, n) { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(
 function AV_norm(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toUpperCase().replace(/\s+/g, ' '); }
 /* datas esperadas de cada documento: realizada, se houver; senão a do documento-base + prazo.
    piso (opcional): nenhuma fase ainda não realizada acontece antes dessa data (usado na estimativa do fim). */
+/* v2.2.0 (22/12, pedido do usuário): dias de prorrogação que valem para uma fase — a prorrogação atinge a fase em que foi
+   solicitada e todas as seguintes */
+var AV_FASES = ['PREPARATORIA', 'PLANEJAMENTO', 'EXECUCAO', 'COMUNICACAO DOS RESULTADOS', 'MONITORAMENTO', 'ENCERRAMENTO'];
+function AV_faseIdx(f) { const t = AV_norm(f).replace(/^FASE /, ''); return AV_FASES.indexOf(t); }
+function AV_prorrog(a, fase) {
+  const L = (a && a.prorrog) || [], fi = AV_faseIdx(fase); if (!L.length || fi < 0) return 0;
+  return L.reduce(function (s, p) { const pi = AV_faseIdx(p.etapa), n = Number(p.dias); return s + (pi >= 0 && pi <= fi && n > 0 ? n : 0); }, 0);
+}
 function AV_esperadas(a, DOCSL, piso) {
   const docs = a.docs || {}, r = {}, idx = {};
   DOCSL.forEach(function (d, i) {
@@ -1159,6 +1167,10 @@ function AV_esperadas(a, DOCSL, piso) {
       const b = r[d.base || DOCSL[i - 1].k], n = Number(x.prazo);
       v = b && b.d && x.prazo !== '' && x.prazo != null && isFinite(n) ? AV_soma(b.d, n) : (x.plan || '');
     }
+    /* v2.2.0 (22/12): com prorrogação formalizada na fase desta tarefa ou numa anterior, a esperada é a MAIOR entre
+       (prevista + dias prorrogados) e (tarefa-base + prazo) */
+    const P = AV_prorrog(a, d.fase);
+    if (P && x.plan) { const pp = AV_soma(x.plan, P); if (!v || pp > v) v = pp; }
     if (piso && v && v < piso) v = piso;
     r[d.k] = { d: v, real: false };
   });
@@ -1717,9 +1729,13 @@ function recalcular0(a){
 
 /* Previsão das datas realizadas: realizada quando preenchida; senão realizada/previsão da base + prazo.
    As datas previstas nunca mudam com isso. */
-function projetar(ancora,prazos,execs){const r={};DOCS.forEach((d,i)=>{const e=execs[d.k];if(e){r[d.k]={d:e,prev:false};return}
- if(!i){r[d.k]={d:ancora||'',prev:true};return}const b=r[d.base].d,n=prazos[d.k];r[d.k]={d:b&&Number.isFinite(n)?somaDias(b,n):'',prev:true}});return r}
-function realAud(a){if(ehSimples(a))return{};usaLista(kindOf(a));const pr={},ex={};DOCS.forEach(d=>{const x=doc(a,d.k);pr[d.k]=x.prazo;ex[d.k]=x.exec});return projetar(doc(a,D0).plan,pr,ex)}
+/* v2.2.0 (22/12, pedido do usuário): ext={plans,prorrog} — com prorrogação na fase da tarefa ou numa anterior, a previsão é a maior entre
+   (prevista + dias prorrogados) e (base + prazo) */
+function projetar(ancora,prazos,execs,ext){const r={},pa={prorrog:(ext&&ext.prorrog)||[]},PL=(ext&&ext.plans)||{};DOCS.forEach((d,i)=>{const e=execs[d.k];if(e){r[d.k]={d:e,prev:false};return}
+ let v;if(!i)v=ancora||'';else{const b=r[d.base].d,n=prazos[d.k];v=b&&Number.isFinite(n)?somaDias(b,n):''}
+ const P=AV_prorrog(pa,d.fase),pl0=i?PL[d.k]:ancora;if(P&&pl0){const pp=somaDias(pl0,P);if(!v||pp>v)v=pp}
+ r[d.k]={d:v,prev:true}});return r}
+function realAud(a){if(ehSimples(a))return{};usaLista(kindOf(a));const pr={},ex={},pl={};DOCS.forEach(d=>{const x=doc(a,d.k);pr[d.k]=x.prazo;ex[d.k]=x.exec;pl[d.k]=x.plan});return projetar(doc(a,D0).plan,pr,ex,{plans:pl,prorrog:a.prorrog})}
 /* Atraso de um documento: realizado (realizada − prevista) ou pendente (hoje − prevista) */
 function atraso(x){
  if(x.exec&&x.plan){const d=dias(x.exec,x.plan);return d>0?{t:pl(d,'dia','dias')+' de atraso',c:'late'}:d<0?{t:pl(-d,'dia','dias')+' antes',c:'ok'}:{t:'No prazo',c:'ok'}}
@@ -1850,7 +1866,9 @@ function render(){
  if(FILTRO.ano&&!anos.includes(FILTRO.ano))anos.unshift(FILTRO.ano);
  const q=norm(FILTRO.q).trim().split(/\s+/).filter(Boolean);
  const VTS=['Avaliação','Consultoria','Apuração'].filter(v=>A.some(a=>vertDe(a)===v&&(!FILTRO.ano||String(a.ano)===FILTRO.ano)));if(FILTRO.vert&&!VTS.includes(FILTRO.vert))FILTRO.vert='';
- $('audVert').innerHTML=VTS.map(v=>{const n=A.filter(a=>vertDe(a)===v&&(!FILTRO.ano||String(a.ano)===FILTRO.ano)).length;return`<button type="button" class="chip${FILTRO.vert===v?' on':''}" data-vt="${esc(v)}" aria-pressed="${FILTRO.vert===v}">${esc(v)} <b>${n}</b></button>`}).join('');
+ /* v2.2.0 (22/12, pedido do usuário): filtro de vertente ativo fica evidente — faixa destacada, ✓ e ✕ no botão escolhido e "Mostrar todas" */
+ $('audVert').classList.toggle('ativo',!!FILTRO.vert);
+ $('audVert').innerHTML=(FILTRO.vert?`<span class="vt-fa">Filtro ativo:</span>`:'<span class="vt-fl">Vertente:</span>')+VTS.map(v=>{const n=A.filter(a=>vertDe(a)===v&&(!FILTRO.ano||String(a.ano)===FILTRO.ano)).length,on=FILTRO.vert===v;return`<button type="button" class="chip${on?' on':''}" data-vt="${esc(v)}" aria-pressed="${on}" title="${on?'Clique para tirar o filtro':'Mostrar só '+esc(v)}">${on?'✓ ':''}${esc(v)} <b>${n}</b>${on?' <span class="vt-x" aria-hidden="true">✕</span>':''}</button>`}).join('')+(FILTRO.vert?`<button type="button" class="btn vt-tod" data-vt="${esc(FILTRO.vert)}">Mostrar todas</button>`:'');
  const porAno=A.filter(a=>!FILTRO.ano||String(a.ano)===FILTRO.ano).filter(a=>!FILTRO.vert||vertDe(a)===FILTRO.vert).filter(a=>{if(!q.length)return true;const t=textoBusca(a);return q.every(w=>t.includes(w))});
  if(FILTRO.aud&&!A.some(a=>String(a.id)===FILTRO.aud))FILTRO.aud='';
  const so=FILTRO.aud?A.find(a=>String(a.id)===FILTRO.aud):null;
@@ -1933,8 +1951,8 @@ function recalcEditor(){if(EDK_L==='cs')return;edL();
  const anc=valEd(D0,'plan').value,pr=prazosEditor();
  DOCS.forEach((d,i)=>{if(!i)return;const p=padrao(d.k,edTipo()),v=pr[d.k];
   const inp=valEd(d.k,'prazo'),b=$('edC').querySelector(`[data-volta="${d.k}"]`),dif=Number.isFinite(v)&&v!==p;inp.classList.toggle('altd',dif);b.hidden=!dif;b.title='Voltar ao padrão ('+pl(p,'dia','dias')+')';inp.title=dif?'Alterado: o padrão é '+pl(p,'dia','dias'):'Padrão: '+pl(p,'dia','dias')});
- const ex={};DOCS.forEach(d=>ex[d.k]=valEd(d.k,'exec').value);
- const R=projetar(anc,pr,ex);
+ const ex={},pl={};DOCS.forEach(d=>{ex[d.k]=valEd(d.k,'exec').value;pl[d.k]=valEd(d.k,'plan').value});
+ const R=projetar(anc,pr,ex,{plans:pl,prorrog:prLerSil()});
  DOCS.forEach(d=>{const r=R[d.k];$('edC').querySelector(`[data-prevr="${d.k}"]`).innerHTML=ex[d.k]?'':r.d?'<span class="prev">previsão: '+dt(r.d)+'</span>':''});
  guardaPlanos();
 }
@@ -1987,15 +2005,18 @@ let editando=null;
 /* ===== Prorrogações (26/11, pedido do usuário): a.prorrog=[{dias,fase,obs,link}] — cadastradas no editor, ao lado das Observações gerais ===== */
 const prRow=(p={})=>`<div class="pr-row"><label>Dias<input class="in" type="number" min="1" step="1" inputmode="numeric" data-pr="dias" value="${esc(p.dias||'')}"></label><label>Fase em que foi solicitada<select class="in" data-pr="etapa"><option value=""></option>${FASES.map(f=>`<option${f===p.etapa?' selected':''}>${esc(f)}</option>`).join('')}</select></label><button type="button" class="tf-x" data-prx title="Remover prorrogação">×</button><label class="pr-w">Observações<input class="in" data-pr="obs" value="${esc(p.obs||'')}"></label><label class="pr-w">Link do documento de solicitação<input class="in" type="url" data-pr="link" value="${esc(p.link||'')}" placeholder="https://"></label></div>`;
 function prMonta(L){$('edPr').innerHTML=L.map(prRow).join('')}
+/* v2.1.0: leitura sem avisos, para a previsão do editor acompanhar as prorrogações enquanto são digitadas */
+function prLerSil(){const R=[];for(const r of $('edPr').querySelectorAll('.pr-row')){const g=k=>r.querySelector(`[data-pr="${k}"]`),n=parseInt(g('dias').value,10),e=g('etapa').value;if(n>0&&e)R.push({dias:n,etapa:e})}return R}
 function prLer(){const R=[];for(const r of $('edPr').querySelectorAll('.pr-row')){const g=k=>r.querySelector(`[data-pr="${k}"]`),d=g('dias').value.trim(),e=g('etapa').value,ob=g('obs').value.trim(),lk=g('link').value.trim();
   if(!d&&!e&&!ob&&!lk)continue;const n=parseInt(d,10);
   if(!(n>0)||String(n)!==d){g('dias').focus();g('dias').setCustomValidity('Informe quantos dias foram prorrogados (número inteiro).');g('dias').reportValidity();g('dias').setCustomValidity('');return null}
   if(!e){g('etapa').focus();g('etapa').setCustomValidity('Escolha a fase em que a prorrogação foi solicitada.');g('etapa').reportValidity();g('etapa').setCustomValidity('');return null}
   const o={dias:n,etapa:e};if(ob)o.obs=ob;if(lk)o.link=safeUrl(lk)||lk;R.push(o)}return R}
 function prHtml(a){const L=a.prorrog||[];if(!L.length)return'';const t=L.reduce((s,p)=>s+(+p.dias||0),0);
- return`<div class="obsb prb"><dt>Prorrogações <span class="sub">(${L.length} · ${t} dia${t===1?'':'s'})</span></dt><ul>${L.map(p=>`<li><b>${p.dias} dia${p.dias==1?'':'s'}</b> · ${esc(faseNorm(p.etapa)||'')}${p.obs?` — ${esc(p.obs)}`:''}${p.link?` <a href="${esc(safeUrl(p.link)||'#')}" target="_blank" rel="noopener">documento</a>`:''}</li>`).join('')}</ul></div>`}
+ return`<div class="obsb prb"><dt>Prorrogações <span class="sub">(${L.length} · ${t} dia${t===1?'':'s'})</span></dt><ul>${L.map(p=>`<li><b>${p.dias} dia${p.dias==1?'':'s'}</b> · ${esc(faseNorm(p.etapa)||'')}${p.obs?` — ${esc(p.obs)}`:''}${p.link?' '+lnk(p.link,'Abrir o documento de solicitação'):''}</li>`).join('')}</ul></div>`}
 $('edPrAdd').onclick=()=>{$('edPr').insertAdjacentHTML('beforeend',prRow());$('edPr').lastElementChild.querySelector('input').focus()};
-$('edPr').onclick=e=>{const b=e.target.closest('[data-prx]');if(b)b.closest('.pr-row').remove()};
+$('edPr').onclick=e=>{const b=e.target.closest('[data-prx]');if(b){b.closest('.pr-row').remove();recalcEditor()}};
+$('edPr').oninput=$('edPr').onchange=e=>{if(e.target.matches('[data-pr="dias"],[data-pr="etapa"]'))recalcEditor()};  /* v2.1.0: previsão acompanha as prorrogações */
 function abrir(id){
  const a=id?DADOS.auditorias.find(x=>x.id===id):null;
  editando=a?a.id:null;
@@ -2026,7 +2047,7 @@ function chaveAD(v){v=String(v||'').trim();if(!v)return '';const m=v.match(/\d+/
 function adRepetido(a){const k=chaveAD(a.ad);return !!k&&DADOS.auditorias.some(x=>x.id!==a.id&&String(x.ano)===String(a.ano)&&chaveAD(x.ad)===k)}
 function proximoAD(ano){
  const ns=DADOS.auditorias.filter(x=>String(x.ano)===String(ano))  /* uma sequência só para avaliações e consultorias (pedido do usuário 14/11) */.map(x=>parseInt((String(x.ad||'').match(/AD\s*(\d+)/i)||[])[1],10)).filter(Number.isFinite);
- return ano?'AD '+String((ns.length?Math.max(...ns):0)+1).padStart(2,'0')+'/CENCIAR/SCAIG':'';
+ return ano?'AD '+String((ns.length?Math.max(...ns):0)+1).padStart(2,'0')+'/SCAIG-CENCIAR/'+ano:'';  /* v2.2.0 (22/12, pedido do usuário): AD NN/SCAIG-CENCIAR/AAAA */
 }
 function fechar(){$('ed').close()}
 $('novo').onclick=()=>abrir(null);
@@ -3788,6 +3809,7 @@ const IND_QUADROS=[
  W=>indFasePar(W,'fa',[PL,EX,CO],'Acompanhamento da execução do PAINT (03/DAUD)','inFa','Fases Planejamento, Execução e Comunicação dos resultados'),
  W=>indRecPar(W),
  W=>indFasePar(W,'co',[CO],'Cumprimento total do PAINT (01/DAUD)','inCo','Só a fase Comunicação dos resultados (término previsto no PAINT × realizado)'),
+ W=>indScadi(W),
  W=>indRfPar(W),
  W=>indHoras(W),
  W=>indOcup(W)
@@ -3810,8 +3832,8 @@ const indMi=(d,y)=>(+d.slice(0,4)-y)*12+(+d.slice(5,7)-1),
    à direita as barras em valor absoluto (previsto × realizado). "Meta" passa a se chamar "tolerância".
    Execução do PAINT: tolerância 15% · Recomendações: 5% (parcial passa a valer 0) · Término do campo → RF: 10% sobre 90 dias ·
    Comunicação dos resultados (novo): 10%. Cada par tem os mesmos filtros (vertente e PAINT), que valem para os dois gráficos. */
-const IND_TOL={fa:0.15,rec:0.05,rf:0.10,co:0.10},IND_RFDIAS=90;
-const IND_ST={fa:{ano:'',vert:''},rec:{ano:'',vert:''},rf:{ano:'',vert:''},co:{ano:'',vert:''}};
+const IND_TOL={fa:0.15,rec:0.05,rf:0.10,co:0.10,sc:0.10},IND_RFDIAS=90;
+const IND_ST={fa:{ano:'',vert:''},rec:{ano:'',vert:''},rf:{ano:'',vert:''},co:{ano:'',vert:''},sc:{ano:'',vert:''}};
 const indPc=v=>(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%',indTolTx=k=>Math.round(IND_TOL[k]*100)+'%';
 /* filtros de um par: vertente (esquerda) e PAINT (direita) */
 function indParChips(k,anos){const S=IND_ST[k];if(S.vert&&!indVerts().includes(S.vert))S.vert='';
@@ -3871,6 +3893,36 @@ function indFasePar(W,k,fases,tit,id,descr){
  const B=indBarSvg(W,{pts:vals.map(p=>({m:p.m,a:p.X,b:p.Yc,ok:p.v>=lim-1e-9,tip:p.tip})),NM,Y,lim,aria:`${tit}: fases previstas e concluídas, acumulado por mês, com a linha de tolerância`});
  return indPainel(id,tit+' — %',prem,res,chips+L1)+indPainel(id+'B',tit+' — quantidade',prem,res,chips+B+indLegTol('Previstas','Concluídas',Math.round(lim*100)+'%'))}
 
+
+/* ===== v2.2.0 (22/12, pedido do usuário): SCADI — média mensal de três indicadores: Acompanhamento da execução do PAINT (03/DAUD),
+   Recomendações implementadas (02/DAUD) e Término do campo → Envio do RF. Mês sem dado de algum deles: esse sai da conta do mês.
+   Ocupa a largura dos dois gráficos. As séries seguem as mesmas regras dos quadros de cada indicador. */
+function indSerFa(vert,y){const Y=+y,hj=hoje(),L=indFasesDados([PL,EX,CO]).filter(x=>(!vert||vertDe(x.a)===vert)&&String(x.a.ano||x.prev.slice(0,4))===y),
+  NM=indNm(L.map(x=>indMi(x.prev,Y))),hi=indMi(hj,Y),o={};
+ for(let m=0;m<=Math.min(NM-1,hi);m++){const fim=m===hi?hj:indMfim(m,Y),due=L.filter(x=>x.prev<=fim),ok=due.filter(x=>x.real&&x.real<=fim);if(due.length)o[m]={v:ok.length/due.length,t:`${ok.length} de ${due.length} fases`}}
+ return{o,NM}}
+function indSerRec(vert,y){const Y=+y,L=indRecsDados(vert).filter(r=>String(r.a.ano||r.d.slice(0,4))===y),NM=indNm(L.map(r=>indMi(r.d,Y))),o={};
+ for(let m=0;m<NM;m++){const R=L.filter(r=>Math.min(NM-1,Math.max(0,indMi(r.d,Y)))===m),im=R.filter(r=>r.p).length;if(R.length)o[m]={v:im/R.length,t:`${im} de ${R.length} recomendações`}}
+ return{o,NM}}
+function indSerRf(vert,y){const Y=+y,G=IND_RFDIAS,P=[];DADOS.auditorias.filter(a=>!a.cancelada&&kindOf(a)==='av'&&(!vert||vertDe(a)===vert)).forEach(a=>{const f=doc(a,'fim_campo').exec,e=doc(a,'rf_envio').exec;if(!f||!e)return;
+  if(String(a.ano||e.slice(0,4))!==y)return;const d=dias(e,f);P.push({d,r:Math.min(1,G/Math.max(1,d)),m:Math.min(23,Math.max(0,indMi(e,Y)))})});
+ const NM=indNm(P.map(p=>p.m)),o={};for(let m=0;m<=Math.min(NM-1,indMi(hoje(),Y));m++){const A=P.filter(p=>p.m<=m);if(A.length)o[m]={v:A.reduce((t,p)=>t+p.r,0)/A.length,t:`média de ${(Math.round(A.reduce((t,p)=>t+p.d,0)/A.length*10)/10).toLocaleString('pt-BR')} dias em ${A.length} RF`}}
+ return{o,NM}}
+function indScadi(W0){const k='sc',S=IND_ST[k];if(S.vert&&!indVerts().includes(S.vert))S.vert='';const T='SCADI',lim=1-IND_TOL[k];
+ const W=Math.max(W0,Math.min(1560,(($('inCorpo')||{}).clientWidth||1100)-40));
+ const anos=[...new Set([...indFasesDados([PL,EX,CO]).filter(x=>!S.vert||vertDe(x.a)===S.vert).map(x=>String(x.a.ano||x.prev.slice(0,4))),
+  ...indRecsDados(S.vert).map(r=>String(r.a.ano||r.d.slice(0,4))),
+  ...DADOS.auditorias.filter(a=>!a.cancelada&&kindOf(a)==='av'&&(!S.vert||vertDe(a)===S.vert)&&doc(a,'fim_campo').exec&&doc(a,'rf_envio').exec).map(a=>String(a.ano||doc(a,'rf_envio').exec.slice(0,4)))])].sort();
+ const y=indParAno(k,anos),Y=+y,SR=[['Acompanhamento da execução do PAINT (03/DAUD)',indSerFa(S.vert,y)],['Recomendações implementadas (02/DAUD)',indSerRec(S.vert,y)],['Término do campo → Envio do RF',indSerRf(S.vert,y)]];
+ const NM=Math.max(...SR.map(x=>x[1].NM)),pts=[];
+ for(let m=0;m<NM;m++){const C=SR.map(([n,x])=>[n,x.o[m]]).filter(c=>c[1]);if(!C.length)continue;const v=C.reduce((t,c)=>t+c[1].v,0)/C.length;
+  pts.push({m,v,n:C.length,tip:`PAINT ${y} — ${indMtip(m,Y)}: SCADI ${indPc(v)} (média de ${C.length} indicador${C.length>1?'es':''})\n`+SR.map(([n,x])=>`• ${n}: ${x.o[m]?indPc(x.o[m].v)+' ('+x.o[m].t+')':'sem dado no mês — fora da conta'}`).join('\n')})}
+ const chips=indParChips(k,anos);
+ const prem=`Média, em cada mês, de três indicadores do PAINT ${y}${S.vert?' (auditorias de '+S.vert+')':''}: Acompanhamento da execução do PAINT (03/DAUD), Recomendações implementadas (02/DAUD) e Término do campo → Envio do RF (em %). Cada um segue as regras do seu próprio quadro (agrupado pelo ano do PAINT da auditoria; Execução e RF acumulados no PAINT, Recomendações mês a mês). Quando um indicador não tem dado no mês, ele sai da conta daquele mês e a média é feita com os demais. Tolerância: ${indTolTx(k)} (a partir de ${Math.round(lim*100)}%). Ponto verde dentro da tolerância, vermelho fora.`;
+ const wrap=h=>h.replace('<section class="ds-p"','<section class="ds-p" style="grid-column:1/-1"');
+ if(!pts.length)return wrap(indPainel('inSc',T,prem,`PAINT ${y}: sem dados dos três indicadores.`,chips+dshVazio(`Nenhum dado dos três indicadores no PAINT ${y}${S.vert?' nas auditorias de '+S.vert:''}.`)));
+ const u=pts[pts.length-1],res=`PAINT ${y}${S.vert?' – '+S.vert:''}, ${indMtip(u.m,Y)}: <b>${indPc(u.v)}</b> (média de ${u.n} indicador${u.n>1?'es':''}) — tolerância ${indTolTx(k)}.`;
+ return wrap(indPainel('inSc',T,prem,res,chips+indLinhaSvg(W,{pts,NM,Y,lim,aria:`SCADI: média mensal dos indicadores 03/DAUD, 02/DAUD e Término do campo → Envio do RF, com tolerância de ${indTolTx(k)}`})))}
 /* ---- recomendações implementadas (mensal, sem acumular); v2.1.0: parcialmente implementada vale 0 ---- */
 const recClasse=s=>{const n=norm(s||'');if(!n)return'';if(/nao implementad/.test(n))return'nao';if(/parcial/.test(n))return'parc';if(/implementad/.test(n))return'impl';if(sitTipo(s)==='fprel')return'fprel';return''};
 function indRecsDados(vert){const out=[];
