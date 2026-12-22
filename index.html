@@ -1749,7 +1749,7 @@ function projetar(ancora,prazos,execs,ext){const r={},pa={prorrog:(ext&&ext.pror
  let v;if(!i)v=ancora||'';else{const b=r[d.base].d,n=prazos[d.k];v=b&&Number.isFinite(n)?somaDias(b,n):''}
  const P=AV_prorrog(pa,d.fase),pl0=i?PL[d.k]:ancora;if(P&&pl0){const pp=somaDias(pl0,P);if(!v||pp>v)v=pp}
  r[d.k]={d:v,prev:true}});return r}
-function realAud(a){if(ehSimples(a))return{};usaLista(kindOf(a));const pr={},ex={},pl={};DOCS.forEach(d=>{const x=doc(a,d.k);pr[d.k]=x.prazo;ex[d.k]=x.exec;pl[d.k]=x.plan});return projetar(doc(a,D0).plan,pr,ex,{plans:pl,prorrog:a.prorrog})}
+function realAud(a){if(ehSimples(a))return{};usaLista(kindOf(a));const pr={},ex={},plR={};DOCS.forEach(d=>{const x=doc(a,d.k);pr[d.k]=x.prazo;ex[d.k]=x.exec;plR[d.k]=x.plan});return projetar(doc(a,D0).plan,pr,ex,{plans:plR,prorrog:a.prorrog})}
 /* Atraso de um documento: realizado (realizada − prevista) ou pendente (hoje − prevista) */
 function atraso(x){
  if(x.exec&&x.plan){const d=dias(x.exec,x.plan);return d>0?{t:pl(d,'dia','dias')+' de atraso',c:'late'}:d<0?{t:pl(-d,'dia','dias')+' antes',c:'ok'}:{t:'No prazo',c:'ok'}}
@@ -1964,8 +1964,8 @@ function recalcEditor(){if(EDK_L==='cs')return;edL();
  const anc=valEd(D0,'plan').value,pr=prazosEditor();
  DOCS.forEach((d,i)=>{if(!i)return;const p=padrao(d.k,edTipo()),v=pr[d.k];
   const inp=valEd(d.k,'prazo'),b=$('edC').querySelector(`[data-volta="${d.k}"]`),dif=Number.isFinite(v)&&v!==p;inp.classList.toggle('altd',dif);b.hidden=!dif;b.title='Voltar ao padrão ('+pl(p,'dia','dias')+')';inp.title=dif?'Alterado: o padrão é '+pl(p,'dia','dias'):'Padrão: '+pl(p,'dia','dias')});
- const ex={},pl={};DOCS.forEach(d=>{ex[d.k]=valEd(d.k,'exec').value;pl[d.k]=valEd(d.k,'plan').value});
- const R=projetar(anc,pr,ex,{plans:pl,prorrog:prLerSil()});
+ const ex={},plE={};DOCS.forEach(d=>{ex[d.k]=valEd(d.k,'exec').value;plE[d.k]=valEd(d.k,'plan').value});
+ const R=projetar(anc,pr,ex,{plans:plE,prorrog:prLerSil()});
  DOCS.forEach(d=>{const r=R[d.k];$('edC').querySelector(`[data-prevr="${d.k}"]`).innerHTML=ex[d.k]?'':r.d?'<span class="prev">previsão: '+dt(r.d)+'</span>':''});
  guardaPlanos();
 }
